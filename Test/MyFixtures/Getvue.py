@@ -16,6 +16,9 @@ def get_vue(qtbot):
         elif name == "import":
             qtbot.mouseClick(win.menu.ImportButton, Qt.LeftButton)
             return win.import_view
+        elif name=="filter":
+            qtbot.mouseClick(win.menu.FiltresButton,Qt.LeftButton)
+            return win.filterview
         else:
             raise ValueError(f"Vue inconnue : {name}")
 

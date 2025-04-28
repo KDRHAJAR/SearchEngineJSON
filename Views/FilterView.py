@@ -116,7 +116,7 @@ class FilterView(QWidget):
     #     Save_data(self,donnees)
     def save(self):
         """
-        Sauvegarde les données visibles en utilisant uniquement la méthode data et le QINDEX  pour extraire les données du modèle.
+        Sauvegarde les données visibles en utilisant uniquement la méthode data et le QINDEX pour extraire les données du modèle.
         """
 
         donne = []
@@ -134,9 +134,26 @@ class FilterView(QWidget):
         for row, ligne in enumerate(donne):
             nom = ligne.get("nom", "")
             valeur = ligne.get("valeur", "")
+            operation = ligne.get("operation", "")
+            on_off = ligne.get("on_off", "")
+
             if not nom.strip() and not valeur.strip():
                 show_message("Avertissement",
                              f"La ligne {row + 1} est invalide : nom ou valeur doit être rempli.",
+                             QMessageBox.Icon.Warning)
+                return
+
+            if on_off not in ("On", "Off"):
+                show_message("Avertissement",
+                             f"La ligne {row + 1} a un état On/Off invalide : '{on_off}'.",
+                             QMessageBox.Icon.Warning)
+                return
+
+            operations_valides = ["Equal", "Not Equal", "Greater Than", "Less Than", "Contains", "Starts With",
+                                  "Ends With"]
+            if operation not in operations_valides:
+                show_message("Avertissement",
+                             f"La ligne {row + 1} a une opération invalide : '{operation}'.",
                              QMessageBox.Icon.Warning)
                 return
 

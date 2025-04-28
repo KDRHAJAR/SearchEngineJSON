@@ -40,14 +40,19 @@ class FilterModel(QAbstractTableModel):
 
         return Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsEditable
 
-    def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
-        if not index.isValid() :
-            return False
+    def setData(self, index, value, role=Qt.EditRole):
+        if role == Qt.EditRole:
+            column = index.column()
+            if column == 1:  # Colonne "Nom"
+                if not isinstance(value, str):
+                    return False  # Bloquer si ce n'est pas du texte
 
-        row, column = index.row(), index.column()
-        self._data[row][column] = value
-        self.dataChanged.emit(index, index, [role])
-        return True
+            # Si tu veux aussi valider "on_off", "operation", etc., tu peux ajouter d'autres conditions ici
+
+            self._data[index.row()][index.column()] = value
+            self.dataChanged.emit(index, index)
+            return True
+        return False
 
     def insertRows(self, position, rows=1, parent=QModelIndex()):
         self.beginInsertRows(parent, position, position + rows - 1)

@@ -10,7 +10,7 @@ def test_upload_invalid_config(monkeypatch, get_vue, qtbot):
 
     data = {"size_max_file": 10000, "number_max_files": 456}
 
-    invalid_file = Path(__file__).parent / "DataSet" / "bad_config.json"
+    invalid_file = Path("../DataSet") / "bad_config.json"
     invalid_file.write_text(json.dumps(data), encoding="utf-8")
 
 

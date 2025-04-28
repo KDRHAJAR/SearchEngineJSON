@@ -1,0 +1,16 @@
+[
+    {
+        "lien": "AND",
+        "nom": "Brand",
+        "operation": "Equal",
+        "valeur": "Clarins",
+        "on_off": "On"
+    },
+    {
+        "lien": "OR",
+        "nom": "Category",
+        "operation": "Contains",
+        "valeur": "Beauty",
+        "on_off": "Off"
+    }
+]

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QFileDialog
 from Test.MyFixtures.Getvue import get_vue
-import Utils.Show_Message
+
 import Views.ConfigurationView
 
 
@@ -20,7 +20,7 @@ def test_save_valid_data(monkeypatch, get_vue, qtbot, tmp_path):
     config_view.number_max_files.setText("456")
 
 
-    save_path = Path(__file__).parent / "DataSet"   / "config_saved.json"
+    save_path = Path("../DataSet")  / "config_saved.json"
     monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **kw: (str(save_path), ""))
 
 
