@@ -1,0 +1,38 @@
+#closeButton {
+    background-color: transparent;
+    border: none;
+    color: black;
+    font-size: 16px;
+    padding: 4px;
+
+    border-radius: 16px;
+}
+
+#closeButton:hover {
+    background-color: #E81123;
+    color: black;
+}
+
+#closeButton:pressed {
+    background-color: #C50F1F;
+    color: black;
+}
+
+#normalButton {
+    border: none;
+    background-color: transparent;
+    color: #444;
+    font-size: 16px;
+    padding: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+}
+
+#normalButton:hover {
+    background-color: #E0E0E0;
+}
+
+#normalButton:pressed {
+    background-color: #D0D0D0;
+}

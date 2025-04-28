@@ -1,0 +1,23 @@
+[
+    {
+        "lien": "AND",
+        "nom": "Brand",
+        "operation": "eq",
+        "valeur": "Clarins",
+        "on_off": "ON"
+    },
+    {
+        "lien": "AND",
+        "nom": "Price",
+        "operation": "eq",
+        "valeur": "100",
+        "on_off": ""
+    },
+    {
+        "lien": "AND",
+        "nom": "Type",
+        "operation": "eq",
+        "valeur": "SkinCare",
+        "on_off": ""
+    }
+]

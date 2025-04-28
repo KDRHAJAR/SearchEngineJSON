@@ -1,0 +1,50 @@
+#line_edit_style {
+    border: 1px solid #E0E0E0;
+    background-color: #F5F5F5;
+    padding: 6px;
+    border-radius: 4px;
+    }
+#line_edit_style:focus {
+   border: 1px solid #0078d7;
+    }
+
+#button_style {
+    background-color: white;
+    color: black;
+    font-family: 'Segoe UI';  /* ou 'Arial' */
+    font-size: 14px;
+    border: 1.2px solid black;
+    padding: 6px 12px;
+    border-radius: 6px;
+    }
+#button_style:hover {
+    background-color: #E0E0E0;
+     }
+
+QTableView {
+    background-color: white;
+    border: none;
+    border-spacing: 0;
+    gridline-color: white;
+    font-family: 'Inter';
+    font-size: 13px;
+    selection-background-color: transparent;
+    selection-color: black;
+}
+
+QHeaderView::section {
+    background-color: white;
+    padding: 6px;
+    border-top: none;
+    border-bottom: 1px solid #E0E0E0;
+    border-left: none;
+    border-right: none;
+}
+
+QTableView::item {
+    border-top: 1px solid #E0E0E0;
+    border-bottom: 1px solid #E0E0E0;
+    border-left: none;
+    border-right: none;
+}
+

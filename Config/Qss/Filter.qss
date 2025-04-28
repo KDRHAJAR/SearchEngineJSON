@@ -1,0 +1,84 @@
+
+#button {
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 4px 12px;
+    background-color: white;
+    font-family: 'Segoe UI';
+    font-size: 13px;
+}
+#button:hover {
+    background-color: #f0f0f0;
+}
+
+
+#lbl {
+    font-size: 13px;
+    background-color: black;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: 'Segoe UI';
+
+}
+
+
+QTableView {
+    border: none;
+    background-color: white;
+    gridline-color: transparent;
+    font-family: 'Segoe UI';
+    font-size: 13px;
+    selection-background-color: transparent;
+    selection-color: black;
+}
+
+
+QHeaderView::section {
+    font-weight: bold;
+    font-size: 13px;
+    background-color: white;
+    border: none;
+    padding: 6px;
+    color: black;
+}
+
+
+QTableView::item {
+    border: none;
+    padding: 4px;
+}
+
+
+QTableCornerButton::section {
+    background-color: white;
+    border: none;
+}
+
+/* === Champs de formulaire (QLineEdit et QComboBox) === */
+QLineEdit#form_field, QComboBox#form_field {
+    background-color: white;
+    border: 1px solid #D0D0D0;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-family: 'Segoe UI';
+}
+QLineEdit#form_field:focus, QComboBox#form_field:focus {
+    border: 1px solid #0078D7;
+    background-color: #F9F9F9;
+}
+
+QComboBox QAbstractItemView {
+    background-color: white;
+    padding: 4px;
+    font-size: 12px;
+    font-family: 'Segoe UI';
+    font-weight: normal;
+    color: #555555; /* gris foncé */
+    selection-background-color: #f0f0f0; /* gris clair sur sélection */
+    selection-color: black;
+}
+
+
+

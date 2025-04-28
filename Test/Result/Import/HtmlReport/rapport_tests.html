@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>rapport_tests.xml</title>
+    <style type="text/css">
+        body {
+    background-color: white;
+    padding-bottom: 20em;
+    margin: 0;
+    min-height: 15cm;
+}
+
+h1, h2, h3, h4, h5, h6, h7 {
+    font-family: sans-serif;
+}
+
+h1 {
+    background-color: #007acc;
+    color: white;
+    padding: 3mm;
+    margin-top: 0;
+    margin-bottom: 1mm;
+}
+
+.footer {
+    font-style: italic;
+    font-size: small;
+    text-align: right;
+    padding: 1em;
+}
+
+.testsuite {
+    padding-bottom: 2em;
+    margin-left: 1em;
+}
+
+.proplist {
+    width: 100%;
+    margin-bottom: 2em;
+    border-collapse: collapse;
+    border: 1px solid grey;
+}
+
+.proplist th {
+    background-color: silver;
+    width: 5em;
+    padding: 2px;
+    padding-right: 1em;
+    text-align: left;
+}
+
+.proplist td {
+    padding: 2px;
+    word-break: break-all;
+}
+
+.index-table {
+    width: 90%;
+    margin-left: 1em;
+}
+
+.index-table td {
+    vertical-align: top;
+    max-width: 200px;
+    word-wrap: break-word;
+}
+
+.failure-index {
+
+}
+
+.toc {
+    margin-bottom: 2em;
+    font-family: monospace;
+}
+
+.stdio, pre {
+    min-height: 1em;
+    background-color: #1e1e1e;
+    color: silver;
+    padding: 0.5em;
+}
+.tdpre {
+    background-color: #1e1e1e;
+}
+
+.test {
+    margin-left: 0.5cm;
+}
+
+.toc {
+    list-style: none;
+}
+
+.toc li.outcome {
+    list-style: none;
+}
+
+.toc li.outcome::before {
+    content: "\2022";
+    color: black;
+    font-weight: bold;
+    display: inline-block;
+    width: 1.27em;
+    margin-left: -1.27em;
+    font-size: 1.2em;
+}
+
+.toc li.outcome-failed {
+    background-color: lightcoral;
+}
+
+.toc li.outcome-failed::before {
+    color: red;
+}
+
+.toc li.outcome-passed::before {
+    color: green;
+}
+
+.toc li.outcome-skipped::before {
+    color: orange;
+}
+
+.testcases .outcome {
+    border-left: 1em;
+    padding: 2px;
+}
+
+.testcases .outcome-failed {
+    border-left: 1em solid lightcoral;
+}
+
+
+.outcome-passed {
+    border-left: 1em solid lightgreen;
+}
+
+.outcome-skipped {
+    border-left: 1em dotted silver;
+}
+
+.testcases .outcome-passed {
+    border-left: 1em solid lightgreen;
+}
+
+.testcases .outcome-skipped {
+    border-left: 1em solid #FED8B1;
+}
+
+.stats-table {
+}
+
+.stats-table td {
+    min-width: 4em;
+    text-align: right;
+}
+
+.stats-table .failed {
+    background-color: lightcoral;
+}
+
+.stats-table .passed {
+    background-color: lightgreen;
+}
+
+.matrix-table {
+    table-layout: fixed;
+    border-spacing: 0;
+    width: available;
+    margin-left: 1em;
+}
+
+.matrix-table td {
+    vertical-align: center;
+}
+
+.matrix-table td:last-child {
+    width: 0;
+}
+
+.matrix-table tr:hover {
+    background-color: yellow;
+}
+
+.matrix-axis-name {
+    white-space: nowrap;
+    padding-right: 0.5em;
+    border-left: 1px solid black;
+    border-top: 1px solid black;
+    text-align: right;
+}
+
+.matrix-axis-line {
+    border-left: 1px solid black;
+    width: 0.5em;
+}
+
+.matrix-classname {
+    text-align: left;
+    width: 100%;
+    border-top: 2px solid grey;
+    border-bottom: 1px solid silver;
+}
+
+.matrix-casename {
+    text-align: left;
+    font-weight: normal;
+    font-style: italic;
+    padding-left: 1em;
+    border-bottom: 1px solid silver;
+}
+
+.matrix-result {
+    display: block;
+    width: 1em;
+    text-align: center;
+    padding: 1mm;
+    margin: 0;
+}
+
+.matrix-result-combined {
+    white-space: nowrap;
+    padding-right: 0.2em;
+    text-align: right;
+}
+
+.matrix-result-failed {
+    background-color: lightcoral;
+}
+
+.matrix-result-passed {
+    background-color: lightgreen;
+}
+
+.matrix-result-skipped {
+    background-color: lightyellow;
+}
+
+.matrix-even {
+    background-color: lightgray;
+}
+    </style>
+</head>
+<body>
+    
+<h1>
+    Test Report : rapport_tests.xml
+</h1>
+
+
+<a id="toc"></a>
+<table class="index-table">
+    <tr>
+        <td>
+            <ul class="toc">
+            
+                
+                <li>Test.Configuration.test_sauvegarde
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#47ea556c-5b52-42a8-b8a0-a62a8e745946">test_save_valid_data</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#246397d4-a4bb-4b7a-ab38-315ab7a0fd1a">test_save_empty_fields</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#32eb36fb-f4e0-473b-ab5e-e2c20af1ec3a">test_save_and_reload</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Configuration.test_upload_config_echec
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#61483eb6-8c36-4004-86aa-795e94fefb6e">test_upload_invalid_config</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Configuration.test_upload_valid_config
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#07fa6f24-4079-48cc-b3a4-07129c4e8bb3">test_upload_config_success</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_1_nombre_valide_emet_signal
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#d0a450b4-6abb-463b-b5d2-d4272d5ba255">test_nombre_valide_emet_signal[1]</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#b98f2540-9842-4594-99a7-92e9230f679b">test_nombre_valide_emet_signal[2000]</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_2_nombre_0
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#dbe58319-25f7-461d-a17a-87d865171d80">test_nombre_0</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_3_taille_valide_emet_signal
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#f04e6f56-e8bf-44c7-aebc-afe7a098cd47">test_taille_valide_emet_signal[1]</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#36f9ba31-7099-48ab-be62-406dad50a75b">test_taille_valide_emet_signal[1000]</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_4_taille_1001
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#959b239f-c6d5-45f3-a2c6-3f208f70642b">test_taille_1001</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_5_import_fichier_valide
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#fbb2df12-d4ad-40ee-ba80-040afe6da5d6">test_import_fichier_valide_45mb</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#6507d1b8-f8fd-4353-b2d7-4a85535cfae6">test_import_taille_depassee</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_6_import_taille_depassee
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#0717d98f-edac-4b10-bdf3-2d982e2e2bbb">test_import_taille_depassee</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Non_fonctionnel.Test_Demarage
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#f766a23a-b7d6-41da-9f7e-9e9bc56eb7a5">test_startup_speed</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Non_fonctionnel.Test_Memory
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#933e9bea-4b7e-44dd-9ad9-0cbe4606f0e8">test_memory_usage_on_startup</a></li>
+                    
+                </ul>
+                </li>
+                
+            
+            </ul>
+        </td>
+        <td class="failure-index">
+            <ul class="toc">
+            
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+            
+            </ul>
+        </td>
+    </tr>
+</table>
+
+
+
+    <div class="testsuite">
+        <h2>Test Suite: pytest</h2>
+        <a id="25e9ad87-e7ad-4f75-9cd4-96958cb0a8de"></a>
+        
+        
+        <h3>Results</h3>
+        <table class="proplist">
+            <tr>
+                <th>Duration</th><td>15.476 sec</td>
+            </tr>
+            <tr>
+                <th>Tests</th><td>16</td>
+            </tr>
+            <tr>
+                <th>Failures</th><td>0</td>
+            </tr>
+        </table>
+
+        <div class="testclasses">
+            <h3>Tests</h3>
+            
+            <div class="testclass">
+                <h4>Test.Configuration.test_sauvegarde</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="47ea556c-5b52-42a8-b8a0-a62a8e745946"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_valid_data</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>9.163 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="246397d4-a4bb-4b7a-ab38-315ab7a0fd1a"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_empty_fields</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.118 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="32eb36fb-f4e0-473b-ab5e-e2c20af1ec3a"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_and_reload</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>2.376 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Configuration.test_upload_config_echec</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="61483eb6-8c36-4004-86aa-795e94fefb6e"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_upload_invalid_config</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.145 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Configuration.test_upload_valid_config</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="07fa6f24-4079-48cc-b3a4-07129c4e8bb3"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_upload_config_success</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.134 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_1_nombre_valide_emet_signal</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="d0a450b4-6abb-463b-b5d2-d4272d5ba255"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_nombre_valide_emet_signal[1]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.135 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="b98f2540-9842-4594-99a7-92e9230f679b"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_nombre_valide_emet_signal[2000]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.161 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_2_nombre_0</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="dbe58319-25f7-461d-a17a-87d865171d80"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_nombre_0</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.155 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_3_taille_valide_emet_signal</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="f04e6f56-e8bf-44c7-aebc-afe7a098cd47"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_taille_valide_emet_signal[1]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.167 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="36f9ba31-7099-48ab-be62-406dad50a75b"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_taille_valide_emet_signal[1000]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.161 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_4_taille_1001</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="959b239f-c6d5-45f3-a2c6-3f208f70642b"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_taille_1001</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.22 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_5_import_fichier_valide</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="fbb2df12-d4ad-40ee-ba80-040afe6da5d6"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_import_fichier_valide_45mb</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.321 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="6507d1b8-f8fd-4353-b2d7-4a85535cfae6"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_import_taille_depassee</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.278 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_6_import_taille_depassee</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="0717d98f-edac-4b10-bdf3-2d982e2e2bbb"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_import_taille_depassee</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.256 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Non_fonctionnel.Test_Demarage</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="f766a23a-b7d6-41da-9f7e-9e9bc56eb7a5"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_startup_speed</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.139 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Non_fonctionnel.Test_Memory</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="933e9bea-4b7e-44dd-9ad9-0cbe4606f0e8"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_memory_usage_on_startup</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.177 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+
+
+
+<p class="footer">
+    Generated by junit2html
+</p>
+</body>
+</html>

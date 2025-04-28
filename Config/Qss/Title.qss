@@ -1,0 +1,12 @@
+#titlestyle {
+     font-family: 'Inter';
+     font-size: 34px;
+     font-weight: 600;
+     color: #000000;
+}
+
+#subtitlestyle {
+     font-family: 'Inter';
+     font-size: 12px;
+     color: #454545;
+}
