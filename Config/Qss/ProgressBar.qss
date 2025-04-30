@@ -1,0 +1,11 @@
+QProgressBar {
+    border: none;
+    border-radius: 10px;  /* coins arrondis */
+    background-color: #E0E0E0;
+    padding: 2px;  /* Très petit padding pour maximiser la hauteur du chunk */
+}
+
+QProgressBar::chunk {
+    background-color: #3498db;
+    border-radius: 10px;
+}

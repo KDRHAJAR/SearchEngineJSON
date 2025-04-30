@@ -8,8 +8,7 @@ class ComposantFermer(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.parent = parent
-        self.style_sheet = load_qss("ComposantFermer.qss") #Static Function look on directory utils
-        self.setStyleSheet(self.style_sheet)
+        self.setStyleSheet( load_qss("ComposantFermer.qss"))
         self.setup_ui()
 
 

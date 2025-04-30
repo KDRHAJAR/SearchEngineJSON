@@ -30,8 +30,7 @@ class FilterTableDelegate(QStyledItemDelegate):
             icon = QIcon(os.path.join(self.icons_path, "trash.svg"))
             icon_size = 25
 
-            # Définition de la position des element
-            x = option.rect.left() + (option.rect.width()-icon_size)//2  # décalage à gauche
+            x = option.rect.left() + (option.rect.width()-icon_size)//12 # décalage à gauche
             y = option.rect.top() + (option.rect.height() - icon_size) // 2
 
             target_rect = QRect(x, y, icon_size, icon_size)

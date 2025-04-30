@@ -1,12 +1,15 @@
 from PySide6.QtGui import  Qt
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QTableView, QHeaderView, QMessageBox
+    QWidget, QVBoxLayout, QHBoxLayout, QTableView, QHeaderView, QMessageBox, QSizePolicy
 )
+
+from Config.FilterConf.Filter_ComboBox_Values import *
 from Delegate.FilterTableDelegate import FilterTableDelegate
 from Models.FilterModel import FilterModel
 from Utils.Create_Button import cree_button
 from Utils.Create_subtitle import create_subtitle
 from Utils.Create_title import create_title
+from Utils.CustomProgressBar import CustomProgressBar
 from Utils.Load_Qss import load_qss
 from Utils.Open_Json_File import open_json_file
 from Utils.Save_Data import Save_data
@@ -25,18 +28,29 @@ class FilterView(QWidget):
         main_layout = QVBoxLayout()
         main_layout.setContentsMargins(10, 0, 50, 0)
         self.setLayout(main_layout)
+
         main_layout.addWidget(create_title("Filter"))
         main_layout.addSpacing(5)
         main_layout.addWidget(create_subtitle("Edit your filter"))
-        main_layout.addSpacing(60)
+        main_layout.addSpacing(20)
+
+        table = self.create_table()
+        main_layout.addWidget(table)
+        main_layout.setStretchFactor(table, 8)
 
         main_layout.addSpacing(20)
-        main_layout.addWidget(self.create_table())
-        main_layout.addStretch(450)
-        main_layout.addWidget(self.cree_buttom_controll())
 
+        buttons = self.cree_Widget_Filter_buttom()
+        main_layout.addWidget(buttons)
+        main_layout.setStretchFactor(buttons, 1)
 
+        main_layout.addSpacing(4)
 
+        progress = self.cree_progress_bar()
+        main_layout.addWidget(progress)
+        main_layout.setStretchFactor(progress, 1)
+
+        main_layout.addStretch()
 
     def create_table(self):
         table = QWidget()
@@ -55,16 +69,7 @@ class FilterView(QWidget):
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
         )
 
-        # Largeur des colonnes
-        self.table.setColumnWidth(0, 120)
-        self.table.setColumnWidth(1, 150)
-        self.table.setColumnWidth(2, 160)
-        self.table.setColumnWidth(3, 170)
-        self.table.setColumnWidth(4, 120)
-        self.table.setColumnWidth(5, 80)
-
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
-        self.table.setFixedWidth(1000)
+        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
 
         delegate = FilterTableDelegate(self.table)
         delegate.deleteRequested.connect(self.delete_row)  #je connecter mon slot a la focntion qui supprime
@@ -73,22 +78,61 @@ class FilterView(QWidget):
         layout.addWidget(self.table)
         return table
 
-
-    def cree_buttom_controll(self):
+    def cree_Widget_Filter_buttom(self):
+        """Creation du Qwidget qui  contient le Filtre et le qwidget(add ,save,upload)  """
         container = QWidget()
-        layout =QHBoxLayout(container)
-        save=cree_button("save","save.svg",118,24)
+        container.setContentsMargins(0,0,0,0)
+        main_layout_container = QHBoxLayout(container)  # Layout principal horizontal
+
+        # Bouton apply à gauche
+        apply_button = cree_button("Apply", "filterApply.svg", 118, 24)
+        main_layout_container.addWidget(apply_button)
+
+        main_layout_container.addStretch()
+
+        # Layout pour les boutons Save, Upload, Add
+
+        action_button=self.cree_Action_button()
+        main_layout_container.addWidget(action_button)
+
+        return container
+
+
+    def cree_Action_button(self):
+        """Creation des boutons save, upload , add """
+        container=QWidget()
+        container.setContentsMargins(0,0,0,0)
+        right_buttons_layout = QHBoxLayout()
+
+
+        save = cree_button("Save", "save.svg", 118, 24)
         save.clicked.connect(self.save)
-        layout.addWidget(save)
-        upload=cree_button("upload","upload.svg",118,24)
+        right_buttons_layout.addWidget(save)
+
+        upload = cree_button("Upload", "upload.svg", 118, 24)
         upload.clicked.connect(self.load)
-        layout.addWidget(upload)
-        add=cree_button("add","add.svg",86,23)
+        right_buttons_layout.addWidget(upload)
+
+        add = cree_button("Add", "add.svg", 86, 23)
         add.clicked.connect(self.add_filter_row)
-        layout.addWidget(add)
-        return (container)
+        right_buttons_layout.addWidget(add)
+        container.setLayout(right_buttons_layout)
+        return container
 
 
+    def cree_progress_bar(self):
+        container = QWidget()
+        container.setContentsMargins(0, 0, 0, 0)
+        layout = QHBoxLayout(container)  # Associer directement le layout au container
+        self.progress_bar = CustomProgressBar()
+        self.progress_bar.setValue(80)
+        self.progress_bar.setFixedHeight(15)  # Hauteur reste fixe
+        self.progress_bar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)  # Largeur flexible, hauteur fixe
+
+        layout.addWidget(self.progress_bar)
+        container.setFixedHeight(40)  # Hauteur du container si besoin (optionnel)
+
+        return container
 
     def delete_row(self, row):
         self.model.removeRows(row, 1)
@@ -143,14 +187,13 @@ class FilterView(QWidget):
                              QMessageBox.Icon.Warning)
                 return
 
-            if on_off not in ("On", "Off"):
+            if on_off not in On_Off:
                 show_message("Avertissement",
                              f"La ligne {row + 1} a un état On/Off invalide : '{on_off}'.",
                              QMessageBox.Icon.Warning)
                 return
 
-            operations_valides = ["Equal", "Not Equal", "Greater Than", "Less Than", "Contains", "Starts With",
-                                  "Ends With"]
+            operations_valides = Operation
             if operation not in operations_valides:
                 show_message("Avertissement",
                              f"La ligne {row + 1} a une opération invalide : '{operation}'.",

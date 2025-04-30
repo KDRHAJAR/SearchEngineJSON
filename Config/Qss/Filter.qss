@@ -71,7 +71,7 @@ QLineEdit#form_field:focus, QComboBox#form_field:focus {
 
 QComboBox QAbstractItemView {
     background-color: white;
-    padding: 4px;
+    padding: 0px;
     font-size: 12px;
     font-family: 'Segoe UI';
     font-weight: normal;
@@ -79,6 +79,30 @@ QComboBox QAbstractItemView {
     selection-background-color: #f0f0f0; /* gris clair sur sélection */
     selection-color: black;
 }
+QScrollBar:vertical {
+    border: none;
+    background: #F0F0F0;  /* Fond clair */
+    width: 6px;           /* Épaisseur fine */
+    margin: 0px 0px 0px 0px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #3498db;  /* Bleu clair pour la poignée */
+    min-height: 20px;
+    border-radius: 4px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+    background: none;
+    border: none;
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}
+
 
 
 
