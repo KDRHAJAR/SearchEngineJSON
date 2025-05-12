@@ -178,6 +178,6 @@ class ImportView(QWidget):
             self.model.setData(index_ref, ref, Qt.ItemDataRole.EditRole)
             self.model.setData(index_name, name, Qt.ItemDataRole.EditRole)
 
-        self.selected_files = None
+
         self.table.setModel(self.model)
 

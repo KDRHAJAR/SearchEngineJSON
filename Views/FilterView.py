@@ -1,3 +1,4 @@
+from PySide6.QtCore import Signal, Slot
 from PySide6.QtGui import  Qt
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QTableView, QHeaderView, QMessageBox, QSizePolicy
@@ -17,6 +18,7 @@ from Utils.Show_Message import show_message
 
 
 class FilterView(QWidget):
+    filters_applied = Signal(list)
     def __init__(self):
         super().__init__()
         self.current_loaded_file=None
@@ -40,13 +42,13 @@ class FilterView(QWidget):
 
         main_layout.addSpacing(20)
 
-        buttons = self.cree_Widget_Filter_buttom()
+        buttons = self.create_button_panel()
         main_layout.addWidget(buttons)
         main_layout.setStretchFactor(buttons, 1)
 
-        main_layout.addSpacing(4)
+        main_layout.addSpacing(0)
 
-        progress = self.cree_progress_bar()
+        progress = self.create_progress_bar_container()
         main_layout.addWidget(progress)
         main_layout.setStretchFactor(progress, 1)
 
@@ -78,59 +80,71 @@ class FilterView(QWidget):
         layout.addWidget(self.table)
         return table
 
-    def cree_Widget_Filter_buttom(self):
-        """Creation du Qwidget qui  contient le Filtre et le qwidget(add ,save,upload)  """
-        container = QWidget()
-        container.setContentsMargins(0,0,0,0)
-        main_layout_container = QHBoxLayout(container)  # Layout principal horizontal
+    def create_button_panel(self) -> QWidget:
+        """
+        Crée le panneau de contrôle supérieur avec :
+        - bouton 'Apply' à gauche
+        - boutons 'Save', 'Upload', 'Add' à droite
+        """
+        panel = QWidget()
+        layout = QHBoxLayout(panel)
+        layout.setContentsMargins(0, 0, 0, 10)  # marge basse pour séparer de la progress bar
 
-        # Bouton apply à gauche
+
+        # Bouton "Apply" aligné à gauche
         apply_button = cree_button("Apply", "filterApply.svg", 118, 24)
-        main_layout_container.addWidget(apply_button)
+        apply_button.clicked.connect(self.on_apply_clicked)
 
-        main_layout_container.addStretch()
+        layout.addWidget(apply_button)
 
-        # Layout pour les boutons Save, Upload, Add
+        layout.addStretch()  # pousse les boutons suivants à droite
 
-        action_button=self.cree_Action_button()
-        main_layout_container.addWidget(action_button)
+        # Ajouter les boutons de droite (Save, Upload, Add)
+        layout.addWidget(self.create_action_buttons())
 
-        return container
+        return panel
 
-
-    def cree_Action_button(self):
-        """Creation des boutons save, upload , add """
-        container=QWidget()
-        container.setContentsMargins(0,0,0,0)
-        right_buttons_layout = QHBoxLayout()
-
-
-        save = cree_button("Save", "save.svg", 118, 24)
-        save.clicked.connect(self.save)
-        right_buttons_layout.addWidget(save)
-
-        upload = cree_button("Upload", "upload.svg", 118, 24)
-        upload.clicked.connect(self.load)
-        right_buttons_layout.addWidget(upload)
-
-        add = cree_button("Add", "add.svg", 86, 23)
-        add.clicked.connect(self.add_filter_row)
-        right_buttons_layout.addWidget(add)
-        container.setLayout(right_buttons_layout)
-        return container
-
-
-    def cree_progress_bar(self):
+    def create_action_buttons(self) -> QWidget:
+        """
+        Crée le groupe des boutons d'action à droite :
+        - Save, Upload, Add
+        """
         container = QWidget()
-        container.setContentsMargins(0, 0, 0, 0)
-        layout = QHBoxLayout(container)  # Associer directement le layout au container
+        layout = QHBoxLayout(container)
+        layout.setContentsMargins(0, 0, 0, 0)
+
+
+        save_btn = cree_button("Save", "save.svg", 118, 24)
+        save_btn.clicked.connect(self.save)
+        layout.addWidget(save_btn)
+
+        upload_btn = cree_button("Upload", "upload.svg", 118, 24)
+        upload_btn.clicked.connect(self.load)
+        layout.addWidget(upload_btn)
+
+        add_btn = cree_button("Add", "add.svg", 86, 23)
+        add_btn.clicked.connect(self.add_filter_row)
+        layout.addWidget(add_btn)
+
+        return container
+
+    def create_progress_bar_container(self) -> QWidget:
+        """
+        Crée un conteneur pour la barre de progression centrée et redimensionnable.
+        """
+        container = QWidget()
+        layout = QHBoxLayout(container)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+
         self.progress_bar = CustomProgressBar()
         self.progress_bar.setValue(80)
-        self.progress_bar.setFixedHeight(15)  # Hauteur reste fixe
-        self.progress_bar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)  # Largeur flexible, hauteur fixe
+        self.progress_bar.setFixedHeight(15)
+        self.progress_bar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
         layout.addWidget(self.progress_bar)
-        container.setFixedHeight(40)  # Hauteur du container si besoin (optionnel)
+        container.setFixedHeight(40)  # hauteur totale du bloc
 
         return container
 
@@ -222,4 +236,21 @@ class FilterView(QWidget):
         for ligne in contenu:
             self.insert_row_into_model(ligne)
 
+    @Slot()
+    def on_apply_clicked(self):
+        if self.model.rowCount() == 0:
+            print("⚠️ Aucun filtre défini.")
+            return
 
+        filters = []
+        for row in range(self.model.rowCount()):
+            filtre = {
+                "lien": self.model.data(self.model.index(row, 0)),
+                "nom": self.model.data(self.model.index(row, 1)),
+                "operation": self.model.data(self.model.index(row, 2)),
+                "valeur": self.model.data(self.model.index(row, 3)),
+                "on_off": self.model.data(self.model.index(row, 4)),
+            }
+            filters.append(filtre)
+
+        self.filters_applied.emit(filters)

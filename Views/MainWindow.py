@@ -1,13 +1,18 @@
-from PySide6.QtCore import Qt
+from typing import List
+
+from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
-    QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QFrame, QStackedWidget
+    QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QFrame, QStackedWidget, QMessageBox
 )
 
+from Utils.Show_Message import show_message
+from Utils.rechercher_dans_plusieurs_fichiers import rechercher_dans_plusieurs_fichiers
 from Views.ComposantFermer import ComposantFermer
 from Views.ConfigurationView import ConfigurationView
 from Views.FilterView import FilterView
 from Views.ImportView import ImportView
 from Views.SidebarView import SideBarView
+from Views.VisualisationView import VisualisationView
 
 
 class MainWindow(QMainWindow):
@@ -63,10 +68,12 @@ class MainWindow(QMainWindow):
         self.import_view = ImportView()
         self.config_view = ConfigurationView()
         self.filterview = FilterView()
+        self.visualisation_view = VisualisationView()
 
-        self.stacked_widget.addWidget(self.import_view)  # Index 0
-        self.stacked_widget.addWidget(self.config_view)  # Index 1
+        self.stacked_widget.addWidget(self.import_view)
+        self.stacked_widget.addWidget(self.config_view)
         self.stacked_widget.addWidget(self.filterview)
+        self.stacked_widget.addWidget(self.visualisation_view)
 
         layout.addWidget(self.stacked_widget)
 
@@ -74,7 +81,7 @@ class MainWindow(QMainWindow):
         # cnfigurationView emet des valeurs pour importView
         self.config_view.configSizeSignal.connect(self.import_view.set_max_file_size)
         self.config_view.configNumberSignal.connect(self.import_view.set_max_file_count)
-
+        self.filterview.filters_applied.connect(self.appliquer_filtre_aux_fichiers)
         # la navigation dnas  le sidebar
         self.menu.ImportButton.clicked.connect(
             lambda: self.stacked_widget.setCurrentWidget(self.import_view)
@@ -85,6 +92,10 @@ class MainWindow(QMainWindow):
         self.menu.FiltresButton.clicked.connect(
             lambda: self.stacked_widget.setCurrentWidget(self.filterview)
         )
+        self.menu.VisualizationButton.clicked.connect(
+            lambda: self.stacked_widget.setCurrentWidget(self.visualisation_view)
+        )
+
     def toggle_maximize(self):
         if self.isMaximized():
             self.showNormal()
@@ -103,3 +114,19 @@ class MainWindow(QMainWindow):
 
     def mouseReleaseEvent(self, event):
         self.old_pos = None
+
+    @Slot(list)
+    def appliquer_filtre_aux_fichiers(self, filtres):
+        fichiers = self.import_view.selected_files  # ✅ accès direct
+        if not fichiers:
+            show_message("Fichiers manquants", "Veuillez importer des fichiers avant d'appliquer un filtre.",
+                         parent=self)
+            return
+
+        try:
+            result = rechercher_dans_plusieurs_fichiers(fichiers, filtres)
+            df = result.collect()
+            self.visualisation_view.afficher_resultat(df)
+            self.stacked_widget.setCurrentWidget(self.visualisation_view)
+        except Exception as e:
+            show_message("Erreur de filtrage", str(e), icon=QMessageBox.Critical, parent=self)
