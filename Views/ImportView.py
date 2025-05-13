@@ -9,6 +9,8 @@ import os
 from Config.ConfigurationConf.config import SIZE_MAX_FILE_DEFAULT, NUMBER_MAX_FILES_DEFAULT
 from Models.ImportModel import ImportModel
 from Utils.Create_Button import cree_button
+from Utils.Create_subtitle import create_subtitle
+from Utils.Create_title import create_title
 from Utils.Load_Qss import load_qss
 
 
@@ -30,9 +32,9 @@ class ImportView(QWidget):
         main_layout = QVBoxLayout()
         main_layout.setContentsMargins(10, 0, 50, 0)
 
-        main_layout.addWidget(self.create_title("Import"))
+        main_layout.addWidget(create_title("Import"))
         main_layout.addSpacing(5)
-        main_layout.addWidget(self.create_subtitle("List"))
+        main_layout.addWidget(create_subtitle("List"))
         main_layout.addSpacing(60)
         main_layout.addWidget(self.create_import_form())
         main_layout.addWidget(self.create_table())
@@ -40,17 +42,9 @@ class ImportView(QWidget):
 
         self.setLayout(main_layout)
 
-    def create_title(self, text):
-        label = QLabel(text)
-        label.setObjectName("titlestyle")
-        label.setStyleSheet(self.title_style)
-        return label
 
-    def create_subtitle(self, text):
-        label = QLabel(text)
-        label.setObjectName("subtitlestyle")
-        label.setStyleSheet(self.title_style)
-        return label
+
+
 
     def create_import_form(self):
         container = QWidget()
