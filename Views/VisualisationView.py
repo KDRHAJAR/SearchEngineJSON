@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QTableView, QFileDialog
 )
-from fpdf import FPDF
+
 
 from Models.FilteredData import FilteredData
 from Utils.ColumnSelectionDialog import ColumnSelectionDialog
