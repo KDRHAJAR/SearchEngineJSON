@@ -44,8 +44,10 @@ class VisualisationView(QWidget):
     def afficher_resultat(self, df, colonnes=None):
         self._df = df
         if colonnes:
-            df = df.select(colonnes)
-        model = FilteredData(df)
+            self._df_visible = df.select(colonnes)
+        else:
+            self._df_visible = df
+        model = FilteredData(self._df_visible)
         self.table.setModel(model)
 
     def ouvrir_selection_colonnes(self):
@@ -61,7 +63,7 @@ class VisualisationView(QWidget):
             self.afficher_resultat(self._df, colonnes=dialog.selected_columns)
 
     def exporter_fichier(self):
-        if self._df is None or self._df.is_empty():
+        if self._df_visible is None or self._df_visible.is_empty():
             show_message("Aucun résultat", "Aucune donnée à exporter.", parent=self)
             return
 
@@ -69,7 +71,7 @@ class VisualisationView(QWidget):
             self,
             "Enregistrer sous...",
             "",
-            "Excel (*.xlsx);;JSON (*.json);;PDF (*.pdf)"
+            "Excel (*.xlsx);;JSON (*.json);;NDJSON (*.ndjson);;CSV (*.csv);;PDF (*.pdf)"
         )
 
         if not chemin:
@@ -77,9 +79,13 @@ class VisualisationView(QWidget):
 
         try:
             if chemin.endswith(".json"):
-                self._df.write_json(chemin, pretty=True)
+                self._df_visible.write_json(chemin, pretty=True)
+            elif chemin.endswith(".ndjson"):
+                self._df_visible.write_ndjson(chemin)
             elif chemin.endswith(".xlsx"):
-                self._df.write_excel(chemin)
+                self._df_visible.write_excel(chemin)
+            elif chemin.endswith(".csv"):
+                self._df_visible.write_csv(chemin)
             elif chemin.endswith(".pdf"):
                 self.export_pdf(chemin)
             else:
@@ -91,31 +97,7 @@ class VisualisationView(QWidget):
         except Exception as e:
             show_message("Erreur d'export", str(e), parent=self)
 
+
+
     
 
-    def export_pdf(self, chemin):
-        try:
-            dfp = self._df.to_pandas()
-
-            pdf = FPDF()
-            pdf.add_page()
-            pdf.set_font("Arial", size=10)
-
-            col_widths = [40] * len(dfp.columns)
-            row_height = 6
-
-            # En-têtes
-            for col in dfp.columns:
-                pdf.cell(40, row_height, str(col), border=1)
-            pdf.ln()
-
-            # Données
-            for _, row in dfp.iterrows():
-                for item in row:
-                    pdf.cell(40, row_height, str(item)[:40], border=1)  # tronque long texte
-                pdf.ln()
-
-            pdf.output(chemin)
-
-        except Exception as e:
-            raise RuntimeError("Erreur lors de l'export PDF : " + str(e))

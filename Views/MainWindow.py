@@ -102,7 +102,8 @@ class MainWindow(QMainWindow):
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
-            self.old_pos = event.globalPosition().toPoint()
+            self.old_pos = event.globalPos()
+
 
     def mouseMoveEvent(self, event):
         if self.old_pos:

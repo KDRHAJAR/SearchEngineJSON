@@ -1,9 +1,9 @@
 [
     {
         "lien": "And",
-        "nom": "Brand",
+        "nom": "country",
         "operation": "eq",
-        "valeur": "Clarins",
+        "valeur": "USA",
         "on_off": "Off"
     }
 ]
