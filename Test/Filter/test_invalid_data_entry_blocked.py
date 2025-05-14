@@ -1,11 +1,8 @@
 
-from PySide6.QtCore import Qt
 from PySide6.QtGui import QValidator
 
 from Test.MyFixtures.Getvue import get_vue
 
-from PySide6.QtWidgets import QLineEdit
-from Test.MyFixtures.Getvue import get_vue
 
 def test_invalid_input_blocked_by_validator(monkeypatch, qtbot, get_vue):
     """Test que le validateur empêche de saisir un nombre dans 'Nom'."""
@@ -33,4 +30,4 @@ def test_invalid_input_blocked_by_validator(monkeypatch, qtbot, get_vue):
 
 
 
-    assert state == QValidator.Invalid, "Le validateur aurait dû bloquer la saisie numérique."
+    assert state == QValidator.State.Invalid, "Le validateur aurait dû bloquer la saisie numérique."

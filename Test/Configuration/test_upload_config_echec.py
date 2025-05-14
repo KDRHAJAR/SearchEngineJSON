@@ -17,7 +17,7 @@ def test_upload_invalid_config(monkeypatch, get_vue, qtbot):
     monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **kw: (str(invalid_file), ""))
 
     messages = []
-    def mock_show_message(title, text, icon=None, parent=None):
+    def mock_show_message(title, text):
         print(">> Message affiché :", title, text)
         messages.append((title, text))
 

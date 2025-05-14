@@ -20,7 +20,7 @@ def test_upload_config_success(monkeypatch, get_vue, qtbot, tmp_path):
 
     messages = []
 
-    def mock_show_message(title, text, icon=None, parent=None):
+    def mock_show_message(title, text):
         print(">> Message affiché :", title, text)
         messages.append((title, text))
 

@@ -54,8 +54,8 @@ def test_save_filter_when_file_exists(monkeypatch, qtbot, get_vue):
     monkeypatch.setattr(Utils.Save_Data, "show_message", lambda *args, **kwargs: None)
     monkeypatch.setattr(QMessageBox, "information", lambda *args, **kwargs: None)
 
-    # Monkeypatch QMessageBox.question pour simuler que l'utilisateur clique "Yes"
-    monkeypatch.setattr(QMessageBox, "question", lambda *args, **kwargs: QMessageBox.Yes)
+    # Monkeypatch QMessageBox question pour simuler que l'utilisateur clique "Yes"
+    monkeypatch.setattr(QMessageBox, "question", lambda *args, **kwargs: QMessageBox.StandardButton.Yes)
 
     filter_view = get_vue("filter")
     qtbot.addWidget(filter_view)

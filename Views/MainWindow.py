@@ -1,5 +1,3 @@
-from typing import List
-
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
     QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QFrame, QStackedWidget, QMessageBox
@@ -129,4 +127,4 @@ class MainWindow(QMainWindow):
             self.visualisation_view.afficher_resultat(df)
             self.stacked_widget.setCurrentWidget(self.visualisation_view)
         except Exception as e:
-            show_message("Erreur de filtrage", str(e), icon=QMessageBox.Critical, parent=self)
+            show_message("Erreur de filtrage", str(e), icon=QMessageBox.Icon.Critical, parent=self)

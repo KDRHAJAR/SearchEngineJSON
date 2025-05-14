@@ -17,8 +17,8 @@ class FilterTableDelegate(QStyledItemDelegate):
 
     def editorEvent(self, event, model, option, index):
         if (
-            event.type() == QEvent.MouseButtonRelease
-            and event.button() == Qt.LeftButton
+            event.type() == QEvent.Type.MouseButtonRelease
+            and event.button() == Qt.MouseButton.LeftButton
             and index.column() == 5
         ):
             self.deleteRequested.emit(index.row())

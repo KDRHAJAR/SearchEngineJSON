@@ -50,7 +50,7 @@ def test_save_empty_fields(monkeypatch, get_vue, qtbot):
 
 
     messages = []
-    def mock_show_message(title, text, icon=None, parent=None):
+    def mock_show_message(title, text):
         messages.append((title, text))
 
     monkeypatch.setattr(Views.ConfigurationView, "show_message", mock_show_message)
