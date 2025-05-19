@@ -118,15 +118,20 @@ class MainWindow(QMainWindow):
 
     @Slot(list)
     def appliquer_filtre_aux_fichiers(self, filtres):
-        fichiers = self.import_view.selected_files  # ✅ accès direct
+        #on selectionne en premier les fichier importés
+        fichiers = self.import_view.selected_files
+
         if not fichiers:
             show_message("Fichiers manquants", "Veuillez importer des fichiers avant d'appliquer un filtre.",
                          parent=self)
             return
 
         try:
+            #application de focntion panda
             result = rechercher_dans_plusieurs_fichiers(fichiers, filtres)
             df = result.collect()
+
+            # la partie  visualisation de la data
             self.visualisation_view.afficher_resultat(df)
             self.stacked_widget.setCurrentWidget(self.visualisation_view)
         except Exception as e:

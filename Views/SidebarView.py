@@ -53,8 +53,7 @@ class SideBarView(QWidget):
         self.FiltresButton = cree_button("Filtre", "filter.svg",240,40)
         self.FiltresButton.setObjectName("style")
 
-        self.DataButton = cree_button("Data", "data.svg",240,40)
-        self.DataButton.setObjectName("style")
+
 
         for btn in [
             self.ConfigurationButton,
@@ -62,7 +61,7 @@ class SideBarView(QWidget):
             self.StatisticsButton,
             self.VisualizationButton,
             self.FiltresButton,
-            self.DataButton
+
         ]:
             btn.setStyleSheet(self.style_sheet)
             btn.setIconSize(QSize(24, 24))

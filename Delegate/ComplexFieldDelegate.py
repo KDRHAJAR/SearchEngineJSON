@@ -1,29 +1,58 @@
 from PySide6.QtWidgets import QStyledItemDelegate
 from PySide6.QtGui import QTextDocument, QAbstractTextDocumentLayout, QPainter
 from PySide6.QtCore import QSize, QRect
+import json
+
 
 class ComplexFieldDelegate(QStyledItemDelegate):
     def displayText(self, value, locale):
-        import json
-        if isinstance(value, dict):
-            rows = "".join([f"<tr><td><b>{k}</b></td><td>{v}</td></tr>" for k, v in value.items()])
-            return f"<table>{rows}</table>"
-        elif isinstance(value, list):
-            parts = []
-            for item in value:
-                if isinstance(item, dict):
-                    rows = "".join([f"<tr><td><b>{k}</b></td><td>{v}</td></tr>" for k, v in item.items()])
-                    parts.append(f"<table>{rows}</table>")
-            return "<br>".join(parts)
-        elif isinstance(value, str) and value.strip().startswith("{"):
-            try:
-                parsed = json.loads(value)
-                return self.displayText(parsed, locale)
-            except:
-                return value
-        return str(value)
+        """
+        Formate les objets complexes (dict, list, json string) pour affichage HTML dans la cellule.
+        """
+        try:
+            # Si valeur en JSON string, tenter de parser
+            if isinstance(value, str) and value.strip().startswith(("{", "[")):
+                try:
+                    value = json.loads(value)
+                except json.JSONDecodeError:
+                    return value
+
+            # Cas dictionnaire
+            if isinstance(value, dict):
+                return self.format_dict(value)
+
+            # Cas liste (ex. liste de dicts)
+            elif isinstance(value, list):
+                return "<hr>".join([
+                    self.format_dict(item) if isinstance(item, dict)
+                    else f"<div>{str(item)}</div>"
+                    for item in value
+                ])
+
+            return str(value)
+        except Exception as e:
+            return f"<i>Erreur</i>: {e}"
+
+    def format_dict(self, d):
+        """Affiche un dictionnaire en tableau HTML (supporte valeurs imbriquées)"""
+        rows = []
+        for k, v in d.items():
+            # Sous-table si v est un dict
+            if isinstance(v, dict):
+                v_formatted = self.format_dict(v)
+            elif v is None:
+                v_formatted = "<i>None</i>"
+            else:
+                v_formatted = str(v)
+
+            # Clé stylée : bleu + gras
+            key_html = f"<span style='color:#3498db; font-weight:bold;'>{k}</span>"
+            rows.append(f"<tr><td>{key_html}</td><td>{v_formatted}</td></tr>")
+
+        return f"<table cellspacing='4'>{''.join(rows)}</table>"
 
     def paint(self, painter, option, index):
+        """Rendu HTML dans cellule"""
         painter.save()
         doc = QTextDocument()
         doc.setHtml(self.displayText(index.data(), None))
@@ -34,7 +63,8 @@ class ComplexFieldDelegate(QStyledItemDelegate):
         painter.restore()
 
     def sizeHint(self, option, index):
+        """Calcule la taille requise en fonction du contenu HTML"""
         doc = QTextDocument()
         doc.setHtml(self.displayText(index.data(), None))
         doc.setTextWidth(option.rect.width())
-        return QSize(option.rect.width(), int(doc.size().height()))
+        return QSize(int(doc.size().width()), int(doc.size().height()))

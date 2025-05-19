@@ -5,10 +5,12 @@ from PySide6.QtWidgets import (
 from Delegate.ComplexFieldDelegate import ComplexFieldDelegate
 from Models.FilteredData import FilteredData
 from Utils.ColumnSelectionDialog import ColumnSelectionDialog
+from Utils.ComplexViewerDialog import ComplexViewerDialog
 from Utils.Create_Button import cree_button
 from Utils.Create_subtitle import create_subtitle
 from Utils.Create_title import create_title
 from Utils.Load_Qss import load_qss
+
 from Utils.Show_Message import show_message
 from Utils.decode_json_columns import decode_json_columns
 import polars as pl
@@ -18,6 +20,7 @@ class VisualisationView(QWidget):
         super().__init__()
         self.title_style = load_qss("Title.qss")
         self._df = None
+
         self.setup_ui()
 
     def setup_ui(self):
@@ -39,6 +42,7 @@ class VisualisationView(QWidget):
         layout.addSpacing(20)
 
         self.table = QTableView()
+        self.table.doubleClicked.connect(self.on_cell_double_clicked)
         self.table.setItemDelegate(ComplexFieldDelegate())
 
         layout.addWidget(self.table)
@@ -53,8 +57,10 @@ class VisualisationView(QWidget):
             self._df_visible = df
         model = FilteredData(self._df_visible)
         self.table.setModel(model)
+
         self.table.resizeRowsToContents()
         self.table.resizeColumnsToContents()
+
 
         self.label_count.setText(f"Nombre de lignes : {self._df_visible.height}")
 
@@ -102,8 +108,7 @@ class VisualisationView(QWidget):
                 self._df_visible.write_excel(chemin)
             elif chemin.endswith(".csv"):
                 self._df_visible.write_csv(chemin)
-            elif chemin.endswith(".pdf"):
-                self.export_pdf(chemin)
+
             else:
                 show_message("Format invalide", "Extension non reconnue.", parent=self)
                 return
@@ -112,6 +117,11 @@ class VisualisationView(QWidget):
 
         except Exception as e:
             show_message("Erreur d'export", str(e), parent=self)
+
+    def on_cell_double_clicked(self, index):
+        value = index.data()
+        dialog = ComplexViewerDialog(value, self)
+        dialog.exec()
 
 
 

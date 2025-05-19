@@ -2,19 +2,28 @@ import json
 import polars as pl
 
 def load_lazy_ndjson(file_path: str) -> pl.LazyFrame:
+    """cette focntion a pour but de faire un prétraitement en mode lazy:
+        les colonnes ndjson complex sont formatées
+         safe_serialize() permet de formatée une seule colonne
+    """
     lf = pl.scan_ndjson(file_path)
+    #je recupère le schema du fichier
     schema = lf.collect_schema()
 
-    def safe_serialize(x):
+    def safe_serialize(colonne):
+        """traitement des colonnes complexes"""
         try:
-            if isinstance(x, list):
-                return json.dumps([dict(item) if hasattr(item, "__iter__") and not isinstance(item, str) else item for item in x], ensure_ascii=False)
-            elif hasattr(x, "to_dict"):
-                return json.dumps(x.to_dict(as_series=False), ensure_ascii=False)
+            if isinstance(colonne, pl.Series):
+                return json.dumps(colonne.to_list(), ensure_ascii=False)
+            elif isinstance(colonne, list):
+                return json.dumps([dict(item) if hasattr(item, "__iter__") and not isinstance(item, str) else item for item in colonne], ensure_ascii=False)
+            elif hasattr(colonne, "to_dict"):
+                return json.dumps(colonne.to_dict(as_series=False), ensure_ascii=False)
             else:
-                return json.dumps(x, ensure_ascii=False)
+                return json.dumps(colonne, ensure_ascii=False)
         except Exception:
-            return str(x)
+            print(f"je suis là :{colonne}")
+            return str(colonne)
 
     casted = []
     for col, dtype in schema.items():
@@ -23,8 +32,9 @@ def load_lazy_ndjson(file_path: str) -> pl.LazyFrame:
                 pl.col(col).map_elements(safe_serialize, return_dtype=pl.Utf8).alias(col)
             )
         elif dtype not in (pl.Int64, pl.Float64, pl.Utf8, pl.Boolean):
+        #pour les types qui ne sont pas a polars
             casted.append(pl.col(col).cast(pl.Utf8).alias(col))
         else:
             casted.append(pl.col(col))
-
+    #je mets toute ma data dans un lazyframe apres les transformations des champs complexes
     return lf.select(casted)

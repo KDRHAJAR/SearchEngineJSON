@@ -6,13 +6,13 @@ from Utils.build_filter_expression import build_filter_expression
 from Utils.load_lazy_ndjson import load_lazy_ndjson
 
 
-def rechercher_dans_plusieurs_fichiers(json_files: List[str], filters: List[dict]) -> pl.LazyFrame:
+def rechercher_dans_plusieurs_fichiers(Fichier: List[str], filters: List[dict]) -> pl.LazyFrame:
 
 
 
     all_lazyframes = []
 
-    for json_file in json_files:
+    for json_file in Fichier:
         ndjson_file = json_file.replace(".json", ".ndjson")
         array_json_vers_ndjson(json_file)
 

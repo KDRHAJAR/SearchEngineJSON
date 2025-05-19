@@ -1,9 +1,7 @@
 from PySide6.QtCore import Signal, Slot
 from PySide6.QtGui import  Qt
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QTableView, QHeaderView, QMessageBox, QSizePolicy
-)
-
+    QWidget, QVBoxLayout, QHBoxLayout, QTableView, QHeaderView, QMessageBox, QSizePolicy)
 from Config.FilterConf.Filter_ComboBox_Values import *
 from Delegate.FilterTableDelegate import FilterTableDelegate
 from Models.FilterModel import FilterModel
@@ -217,6 +215,7 @@ class FilterView(QWidget):
         Save_data(self, donne)
 
     def insert_row_into_model(self, ligne: dict):
+        """permet d'insere les donne dans le model """
         row_position = self.model.rowCount()
         self.model.insertRows(row_position)
         self.model.setData(self.model.index(row_position, 0), ligne.get("lien", ""))
@@ -235,6 +234,7 @@ class FilterView(QWidget):
         self.model.clear()
         for ligne in contenu:
             self.insert_row_into_model(ligne)
+
 
     @Slot()
     def on_apply_clicked(self):
