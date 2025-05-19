@@ -1,8 +1,8 @@
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QTableView, QFileDialog
+    QWidget, QVBoxLayout, QTableView, QFileDialog, QLabel
 )
 
-
+from Delegate.ComplexFieldDelegate import ComplexFieldDelegate
 from Models.FilteredData import FilteredData
 from Utils.ColumnSelectionDialog import ColumnSelectionDialog
 from Utils.Create_Button import cree_button
@@ -10,7 +10,8 @@ from Utils.Create_subtitle import create_subtitle
 from Utils.Create_title import create_title
 from Utils.Load_Qss import load_qss
 from Utils.Show_Message import show_message
-
+from Utils.decode_json_columns import decode_json_columns
+import polars as pl
 
 class VisualisationView(QWidget):
     def __init__(self):
@@ -33,10 +34,13 @@ class VisualisationView(QWidget):
         btn_export = cree_button("Save", None, 100, 24)
         btn_export.clicked.connect(self.exporter_fichier)
         layout.addWidget(btn_export)
-
+        self.label_count = QLabel("Nombre de lignes : 0")
+        layout.addWidget(self.label_count)
         layout.addSpacing(20)
 
         self.table = QTableView()
+        self.table.setItemDelegate(ComplexFieldDelegate())
+
         layout.addWidget(self.table)
 
         self.setLayout(layout)
@@ -49,6 +53,10 @@ class VisualisationView(QWidget):
             self._df_visible = df
         model = FilteredData(self._df_visible)
         self.table.setModel(model)
+        self.table.resizeRowsToContents()
+        self.table.resizeColumnsToContents()
+
+        self.label_count.setText(f"Nombre de lignes : {self._df_visible.height}")
 
     def ouvrir_selection_colonnes(self):
         if self._df is None:
@@ -71,7 +79,7 @@ class VisualisationView(QWidget):
             self,
             "Enregistrer sous...",
             "",
-            "Excel (*.xlsx);;JSON (*.json);;NDJSON (*.ndjson);;CSV (*.csv);;PDF (*.pdf)"
+            "Excel (*.xlsx);;JSON (*.json);;NDJSON (*.ndjson);;CSV (*.csv)"
         )
 
         if not chemin:
@@ -81,7 +89,15 @@ class VisualisationView(QWidget):
             if chemin.endswith(".json"):
                 self._df_visible.write_json(chemin, pretty=True)
             elif chemin.endswith(".ndjson"):
-                self._df_visible.write_ndjson(chemin)
+                colonnes_complexes = [
+                    col for col in self._df_visible.columns
+                    if self._df_visible[col].dtype == pl.Utf8
+                       and self._df_visible.select(pl.col(col).str.contains(r"^\s*\{").fill_null(False))[0, 0]
+                ]
+
+                df_clean = decode_json_columns(self._df_visible, colonnes_complexes)
+                df_clean.write_ndjson(chemin)
+
             elif chemin.endswith(".xlsx"):
                 self._df_visible.write_excel(chemin)
             elif chemin.endswith(".csv"):

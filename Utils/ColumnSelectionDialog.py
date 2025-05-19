@@ -1,5 +1,8 @@
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QDialog, QVBoxLayout, QListWidget, QListWidgetItem, QPushButton
+from PySide6.QtWidgets import (
+    QDialog, QVBoxLayout, QHBoxLayout,
+    QListWidget, QListWidgetItem, QPushButton
+)
 
 class ColumnSelectionDialog(QDialog):
     def __init__(self, colonnes, colonnes_visibles):
@@ -17,9 +20,20 @@ class ColumnSelectionDialog(QDialog):
 
         layout.addWidget(self.list_widget)
 
+
+        button_layout = QHBoxLayout()
+
+
         btn_ok = QPushButton("Valider")
         btn_ok.clicked.connect(self.valider)
-        layout.addWidget(btn_ok)
+        button_layout.addWidget(btn_ok)
+
+
+        btn_clear = QPushButton("Désélectionner tout")
+        btn_clear.clicked.connect(self.deselctionner_tout)
+        button_layout.addWidget(btn_clear)
+
+        layout.addLayout(button_layout)
 
     def valider(self):
         self.selected_columns = [
@@ -28,3 +42,7 @@ class ColumnSelectionDialog(QDialog):
             if self.list_widget.item(i).checkState() == Qt.Checked
         ]
         self.accept()
+
+    def deselctionner_tout(self):
+        for i in range(self.list_widget.count()):
+            self.list_widget.item(i).setCheckState(Qt.Unchecked)

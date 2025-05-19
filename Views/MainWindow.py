@@ -93,6 +93,8 @@ class MainWindow(QMainWindow):
         self.menu.VisualizationButton.clicked.connect(
             lambda: self.stacked_widget.setCurrentWidget(self.visualisation_view)
         )
+        self.import_view.fichiers_importes.connect(self.filterview.mettre_a_jour_colonnes)
+
 
     def toggle_maximize(self):
         if self.isMaximized():

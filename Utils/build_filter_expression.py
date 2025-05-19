@@ -24,7 +24,7 @@ def build_filter_expression(filters: List[dict], available_columns: List[str]) -
 
     for f in active_filters:
         if f["nom"] not in available_columns:
-            print(f"⚠️ Colonne '{f['nom']}' absente — filtre ignoré")
+            print(f"Colonne '{f['nom']}' absente — filtre ignoré")
             continue
 
         col_expr = pl.col(f["nom"]).cast(pl.Utf8)

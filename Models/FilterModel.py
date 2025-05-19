@@ -89,6 +89,11 @@ class FilterModel(QAbstractTableModel):
         self._data.clear()
         self.endResetModel()
 
+    def set_available_columns(self, colonnes):
+        self.colonnes_disponibles = colonnes
+        if self.rowCount() > 0:
+            self.dataChanged.emit(self.index(0, 1), self.index(self.rowCount() - 1, 1))
+
 
 
 

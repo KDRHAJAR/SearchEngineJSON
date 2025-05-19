@@ -3,7 +3,7 @@ from PySide6.QtWidgets import (
     QFormLayout, QTableView, QFileDialog, QMessageBox
 )
 
-from PySide6.QtCore import QSize, Qt, Slot
+from PySide6.QtCore import QSize, Qt, Slot, Signal
 import os
 
 from Config.ConfigurationConf.config import SIZE_MAX_FILE_DEFAULT, NUMBER_MAX_FILES_DEFAULT
@@ -11,10 +11,13 @@ from Models.ImportModel import ImportModel
 from Utils.Create_Button import cree_button
 from Utils.Create_subtitle import create_subtitle
 from Utils.Create_title import create_title
+from Utils.Detect_Columns import detect_columns_from_files
 from Utils.Load_Qss import load_qss
 
 
 class ImportView(QWidget):
+    fichiers_importes = Signal(list)
+
     def __init__(self):
         super().__init__()
         self.selected_files = None
@@ -25,8 +28,6 @@ class ImportView(QWidget):
 
         self.setStyleSheet("background-color: white;")
         self.setup_ui()
-
-
 
     def setup_ui(self):
         main_layout = QVBoxLayout()
@@ -42,10 +43,6 @@ class ImportView(QWidget):
 
         self.setLayout(main_layout)
 
-
-
-
-
     def create_import_form(self):
         container = QWidget()
         layout = QHBoxLayout(container)
@@ -57,7 +54,6 @@ class ImportView(QWidget):
         form_layout.setContentsMargins(0, 0, 0, 0)
         form_layout.setHorizontalSpacing(40)
 
-        # Champ de texte sans taille fixe
         self.field = QLineEdit()
         self.field.setObjectName("line_edit_style")
         self.field.setStyleSheet(self.style_sheet)
@@ -69,7 +65,6 @@ class ImportView(QWidget):
 
         layout.addWidget(form_widget, stretch=8)
 
-        # Boutons avec stretch plus petit
         import_button = cree_button("", "import.svg", 79, 28)
         import_button.setIconSize(QSize(20, 20))
         import_button.setObjectName("button_style")
@@ -93,7 +88,6 @@ class ImportView(QWidget):
         self.table.horizontalHeader().setDefaultAlignment(
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
         )
-
         return self.table
 
     @Slot(int)
@@ -104,14 +98,11 @@ class ImportView(QWidget):
     def set_max_file_count(self, maxcount):
         self._valeurs_config = (maxcount, self._valeurs_config[1])
 
-
-
     def affichage_popimport(self):
         fichiers, _ = QFileDialog.getOpenFileNames(self, "Choisir des fichiers à importer")
         if fichiers:
             try:
                 nombre_max, taille_max_mo = self._valeurs_config
-                print(self._valeurs_config)
             except ValueError:
                 QMessageBox.critical(self, "Erreur", "Configuration invalide.")
                 return
@@ -135,20 +126,23 @@ class ImportView(QWidget):
         if self.selected_files is None:
             QMessageBox.warning(self, "Avertissement", "Veuillez sélectionner au moins un fichier.")
             return
-        fichiers_valides =[]
+
+        fichiers_valides = []
         headers = ["File", "Name of The file"]
-        #
         self.model = ImportModel([], headers)
+
         nombre_max, taille_max_mo = self._valeurs_config
         taille_max_mo = float(taille_max_mo)
-        print(">>> valeurs config :", self._valeurs_config)
+
         for f in self.selected_files:
             taille_mo = os.path.getsize(f) / (1024 * 1024)
             if taille_mo <= taille_max_mo:
                 fichiers_valides.append(f)
+
         if not fichiers_valides:
             QMessageBox.warning(self, "Aucun fichier accepté", "Aucun fichier ne respecte la taille permise.")
             return
+
         data = []
         for i, fichier in enumerate(fichiers_valides):
             ref = f"FIL-{i}"
@@ -158,9 +152,6 @@ class ImportView(QWidget):
         self.table.setModel(self.model)
         self.table.setColumnWidth(0, 70)
         self.table.setColumnWidth(1, 900)
-        # self.model.beginResetModel()
-        # self.model._data.clear()
-        # self.model.endResetModel()
 
         for ref, name in data:
             row_position = self.model.rowCount()
@@ -172,6 +163,8 @@ class ImportView(QWidget):
             self.model.setData(index_ref, ref, Qt.ItemDataRole.EditRole)
             self.model.setData(index_name, name, Qt.ItemDataRole.EditRole)
 
-
         self.table.setModel(self.model)
 
+        self.fichiers_valides = fichiers_valides[:10]
+        colonnes = detect_columns_from_files(self.fichiers_valides)
+        self.fichiers_importes.emit(colonnes)

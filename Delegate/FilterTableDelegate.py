@@ -47,12 +47,13 @@ class FilterTableDelegate(QStyledItemDelegate):
                 combo = QComboBox(parent)
                 combo.addItems(Lien)
                 return combo
-            case 1:  # nom (alphabet uniquement)
-                line = QLineEdit(parent)
-                format = QRegularExpression(regex_Filter_Name)
-                valideur = QRegularExpressionValidator(format)
-                line.setValidator(valideur)
-                return line
+            case 1:  # nom
+                combo = QComboBox(parent)
+                model = index.model()
+                colonnes = getattr(model, "colonnes_disponibles", [])
+                combo.addItems(colonnes)
+                return combo
+
             case 2:  # opération
                 combo = QComboBox(parent)
                 combo.addItems(Operation)

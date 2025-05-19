@@ -157,7 +157,7 @@ class FilterView(QWidget):
         self.model.insertRows(position)
         self.model.setData(self.model.index(position, 0), "And")
         self.model.setData(self.model.index(position, 2), "eq")
-        self.model.setData(self.model.index(position, 4), "Off")
+        self.model.setData(self.model.index(position, 4), "On")
         self.model.setData(self.model.index(position, 5), "Delete")
     # def save(self):
     #
@@ -239,7 +239,7 @@ class FilterView(QWidget):
     @Slot()
     def on_apply_clicked(self):
         if self.model.rowCount() == 0:
-            print("⚠️ Aucun filtre défini.")
+            print("Aucun filtre défini.")
             return
 
         filters = []
@@ -254,3 +254,8 @@ class FilterView(QWidget):
             filters.append(filtre)
 
         self.filters_applied.emit(filters)
+
+    @Slot(list)
+    def mettre_a_jour_colonnes(self, colonnes):
+        self.model.set_available_columns(colonnes)
+
