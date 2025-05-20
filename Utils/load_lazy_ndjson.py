@@ -10,16 +10,21 @@ def load_lazy_ndjson(file_path: str) -> pl.LazyFrame:
     #je recupère le schema du fichier
     schema = lf.collect_schema()
 
+
     def safe_serialize(colonne):
         """traitement des colonnes complexes"""
         try:
             if isinstance(colonne, pl.Series):
+                print("colonne", colonne)
                 return json.dumps(colonne.to_list(), ensure_ascii=False)
             elif isinstance(colonne, list):
+                print("list colonne", colonne)
                 return json.dumps([dict(item) if hasattr(item, "__iter__") and not isinstance(item, str) else item for item in colonne], ensure_ascii=False)
             elif hasattr(colonne, "to_dict"):
+                print("dic colonne", colonne)
                 return json.dumps(colonne.to_dict(as_series=False), ensure_ascii=False)
             else:
+                print("else colonne", colonne)
                 return json.dumps(colonne, ensure_ascii=False)
         except Exception:
             print(f"je suis là :{colonne}")
@@ -36,5 +41,6 @@ def load_lazy_ndjson(file_path: str) -> pl.LazyFrame:
             casted.append(pl.col(col).cast(pl.Utf8).alias(col))
         else:
             casted.append(pl.col(col))
+
     #je mets toute ma data dans un lazyframe apres les transformations des champs complexes
     return lf.select(casted)

@@ -21,13 +21,12 @@ class ComplexFieldDelegate(QStyledItemDelegate):
             if isinstance(value, dict):
                 return self.format_dict(value)
 
-            # Cas liste (ex. liste de dicts)
-            elif isinstance(value, list):
-                return "<hr>".join([
-                    self.format_dict(item) if isinstance(item, dict)
-                    else f"<div>{str(item)}</div>"
-                    for item in value
-                ])
+
+            if isinstance(value, list):
+                first = value[0] if value else {}
+                if isinstance(first, dict):
+                    return self.format_dict(first)
+                return str(first)
 
             return str(value)
         except Exception as e:
@@ -63,8 +62,15 @@ class ComplexFieldDelegate(QStyledItemDelegate):
         painter.restore()
 
     def sizeHint(self, option, index):
-        """Calcule la taille requise en fonction du contenu HTML"""
         doc = QTextDocument()
         doc.setHtml(self.displayText(index.data(), None))
-        doc.setTextWidth(option.rect.width())
-        return QSize(int(doc.size().width()), int(doc.size().height()))
+
+        # ✅ Ici on donne la largeur exacte de la colonne
+        width = option.rect.width()
+        if width <= 0:  # Qt bug parfois ici
+            width = 300  # valeur par défaut raisonnable
+
+        doc.setTextWidth(width)
+        return QSize(int(doc.idealWidth()), int(doc.size().height()))
+
+

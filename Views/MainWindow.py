@@ -1,9 +1,12 @@
+import os
+
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
     QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QFrame, QStackedWidget, QMessageBox
 )
 
 from Utils.Show_Message import show_message
+from Utils.array_json_vers_ndjson import array_json_vers_ndjson
 from Utils.rechercher_dans_plusieurs_fichiers import rechercher_dans_plusieurs_fichiers
 from Views.ComposantFermer import ComposantFermer
 from Views.ConfigurationView import ConfigurationView
@@ -118,7 +121,6 @@ class MainWindow(QMainWindow):
 
     @Slot(list)
     def appliquer_filtre_aux_fichiers(self, filtres):
-        #on selectionne en premier les fichier importés
         fichiers = self.import_view.selected_files
 
         if not fichiers:
@@ -126,13 +128,32 @@ class MainWindow(QMainWindow):
                          parent=self)
             return
 
+        fichiers_json = [f for f in fichiers if f.endswith(".json")]
+        fichiers_ndjson_existent = [f for f in fichiers_json if os.path.isfile(f.replace(".json", ".ndjson"))]
+        fichiers_ndjson_absents = [f for f in fichiers_json if not os.path.isfile(f.replace(".json", ".ndjson"))]
+
+        reconvertir = False
+        if fichiers_ndjson_existent:
+            reponse = QMessageBox.question(
+                self,
+                "NDJSON déjà existants",
+                f"{len(fichiers_ndjson_existent)} fichier(s) NDJSON existent déjà.\n"
+                f"Voulez-vous les reconvertir ?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+            )
+            reconvertir = reponse == QMessageBox.StandardButton.Yes
+
+
+        fichiers_a_convertir = fichiers_ndjson_absents + (fichiers_ndjson_existent if reconvertir else [])
+        for f in fichiers_a_convertir:
+            array_json_vers_ndjson(f)
+
         try:
-            #application de focntion panda
             result = rechercher_dans_plusieurs_fichiers(fichiers, filtres)
             df = result.collect()
 
-            # la partie  visualisation de la data
             self.visualisation_view.afficher_resultat(df)
             self.stacked_widget.setCurrentWidget(self.visualisation_view)
+
         except Exception as e:
             show_message("Erreur de filtrage", str(e), icon=QMessageBox.Icon.Critical, parent=self)

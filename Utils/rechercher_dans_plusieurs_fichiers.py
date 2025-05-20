@@ -14,9 +14,10 @@ def rechercher_dans_plusieurs_fichiers(Fichier: List[str], filters: List[dict]) 
 
     for json_file in Fichier:
         ndjson_file = json_file.replace(".json", ".ndjson")
-        array_json_vers_ndjson(json_file)
+
 
         lf = load_lazy_ndjson(ndjson_file)
+
         available_columns = list(load_lazy_ndjson(ndjson_file).collect_schema().keys())
         filter_expr = build_filter_expression(filters, available_columns)
         filtered = lf.filter(filter_expr)
