@@ -3,8 +3,8 @@ from typing import List
 import polars as pl
 def build_filter_expression(filters: List[dict], available_columns: List[str]) -> pl.Expr:
     ops_map = {
-        "eq": lambda col, val: col == val,
-        "not eq": lambda col, val: col != val,
+        "eq": lambda col, val: col.is_null() if val in [None, "None", "null", ""] else col == val,
+        "not eq": lambda col, val: col.is_not_null() if val in [None, "None", "null", ""] else col != val,
         "gt": lambda col, val: col > val,
         "gte": lambda col, val: col >= val,
         "lt": lambda col, val: col < val,

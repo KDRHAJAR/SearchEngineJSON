@@ -1,103 +1,99 @@
 import os
-
+import sys
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
-    QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QFrame, QStackedWidget, QMessageBox
+    QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QFrame,
+    QStackedWidget, QMessageBox, QApplication
 )
 
 from Utils.Show_Message import show_message
-from Utils.array_json_vers_ndjson import array_json_vers_ndjson
 from Utils.rechercher_dans_plusieurs_fichiers import rechercher_dans_plusieurs_fichiers
-from Views.ComposantFermer import ComposantFermer
+from Utils.array_json_vers_ndjson import array_json_vers_ndjson
+from Views.SidebarView import SideBarView
+from Views.ImportView import ImportView
 from Views.ConfigurationView import ConfigurationView
 from Views.FilterView import FilterView
-from Views.ImportView import ImportView
-from Views.SidebarView import SideBarView
 from Views.VisualisationView import VisualisationView
-
+from Views.StatisticsView import StatisticsView
+from Views.ComposantFermer import ComposantFermer
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.old_pos = None
-        geometry=self.screen().availableGeometry()
-        self.screen().availableGeometry()
-        self.setFixedSize(int(geometry.width() * 0.9),
-                          int(geometry.height() * 0.95))  # dimension basée sur la taille de l'écran
-
+        geometry = self.screen().availableGeometry()
+        self.setFixedSize(int(geometry.width() * 0.9), int(geometry.height() * 0.95))
         self.setWindowFlags(Qt.FramelessWindowHint)
 
-        self.init_ui() #cette focntion qui contruit l'architecture de la page
-
-    def init_ui(self):
         self.central_widget = QWidget()
         self.setCentralWidget(self.central_widget)
-        self.central_widget.setStyleSheet("background-color: white;")
+        self.main_layout = QHBoxLayout(self.central_widget)
+        self.init_ui()
 
-        main_layout = QVBoxLayout()
-        main_layout.setContentsMargins(0, 0, 0, 0)
-        self.central_widget.setLayout(main_layout)
+    def init_ui(self):
+        sidebar_widget = self.create_sidebar_widget()
+        self.main_layout.addWidget(sidebar_widget)
 
-        # la fermeture
-        self.closetab = ComposantFermer(self)
-        self.closetab.setFixedWidth(150)
-        main_layout.addWidget(self.closetab, alignment=Qt.AlignmentFlag.AlignRight)
 
-        # Partie inférieure qui est [menu + contenu]
-        down_layout = QHBoxLayout()
-        main_layout.addLayout(down_layout)
 
-        self.setup_sidebar(down_layout)
-        self.setup_separator(down_layout)
-        self.setup_views(down_layout)
+
+        central_widget = self.create_central_widget()
+        self.main_layout.addWidget(central_widget)
+
         self.connect_signals()
 
-    def setup_sidebar(self, layout):  #focntion qui permet d'ajouter un qwidget à un layout
+    def create_sidebar_widget(self):
+        sidebar_widget = QWidget()
+        sidebar_widget.setStyleSheet("background-color: white;")
+        sidebar_layout = QVBoxLayout(sidebar_widget)
         self.menu = SideBarView()
-        layout.addWidget(self.menu)
+        sidebar_layout.addWidget(self.menu)
+        return sidebar_widget
 
-    def setup_separator(self, layout): #le qwidget est separateur ici
-        separator = QFrame()
-        separator.setFrameShape(QFrame.Shape.VLine)
-        separator.setFrameShadow(QFrame.Shadow.Sunken)
-        separator.setStyleSheet("background-color: #d0d0d0;")
-        separator.setFixedWidth(1)
-        layout.addWidget(separator)
 
-    def setup_views(self, layout):
+
+    def create_central_widget(self):
+        self.right_container = QWidget()
+        self.right_layout = QVBoxLayout(self.right_container)
+        self.right_container.setStyleSheet("background-color: white;")
+
+        self.closetab = ComposantFermer(self)
+        self.closetab.setFixedWidth(150)
+        self.right_layout.addWidget(self.closetab, alignment=Qt.AlignmentFlag.AlignRight)
+
         self.stacked_widget = QStackedWidget()
         self.import_view = ImportView()
         self.config_view = ConfigurationView()
         self.filterview = FilterView()
         self.visualisation_view = VisualisationView()
+        self.statistic_view = StatisticsView()
 
         self.stacked_widget.addWidget(self.import_view)
         self.stacked_widget.addWidget(self.config_view)
         self.stacked_widget.addWidget(self.filterview)
         self.stacked_widget.addWidget(self.visualisation_view)
+        self.stacked_widget.addWidget(self.statistic_view)
 
-        layout.addWidget(self.stacked_widget)
+        self.right_layout.addWidget(self.stacked_widget)
+        return self.right_container
 
-    def connect_signals(self): #j'affect a chaque bouton son signal
-        # cnfigurationView emet des valeurs pour importView
+    def connect_signals(self):
         self.config_view.configSizeSignal.connect(self.import_view.set_max_file_size)
         self.config_view.configNumberSignal.connect(self.import_view.set_max_file_count)
         self.filterview.filters_applied.connect(self.appliquer_filtre_aux_fichiers)
-        # la navigation dnas  le sidebar
-        self.menu.ImportButton.clicked.connect(
-            lambda: self.stacked_widget.setCurrentWidget(self.import_view)
-        )
-        self.menu.ConfigurationButton.clicked.connect(
-            lambda: self.stacked_widget.setCurrentWidget(self.config_view)
-        )
-        self.menu.FiltresButton.clicked.connect(
-            lambda: self.stacked_widget.setCurrentWidget(self.filterview)
-        )
-        self.menu.VisualizationButton.clicked.connect(
-            lambda: self.stacked_widget.setCurrentWidget(self.visualisation_view)
-        )
+
+        self.menu.ImportButton.clicked.connect(lambda: self.switch_view(self.import_view))
+        self.menu.ConfigurationButton.clicked.connect(lambda: self.switch_view(self.config_view))
+        self.menu.FiltresButton.clicked.connect(lambda: self.switch_view(self.filterview))
+        self.menu.VisualizationButton.clicked.connect(lambda: self.switch_view(self.visualisation_view))
+        self.menu.StatisticsButton.clicked.connect(lambda: self.switch_view(self.statistic_view, grey=True))
+
         self.import_view.fichiers_importes.connect(self.filterview.mettre_a_jour_colonnes)
 
+    def switch_view(self, widget, grey=False):
+        self.stacked_widget.setCurrentWidget(widget)
+        color = "#f2f2f2" if grey else "white"
+        self.right_container.setStyleSheet(f"background-color: {color};")
 
     def toggle_maximize(self):
         if self.isMaximized():
@@ -108,7 +104,6 @@ class MainWindow(QMainWindow):
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
             self.old_pos = event.globalPos()
-
 
     def mouseMoveEvent(self, event):
         if self.old_pos:
@@ -124,8 +119,7 @@ class MainWindow(QMainWindow):
         fichiers = self.import_view.selected_files
 
         if not fichiers:
-            show_message("Fichiers manquants", "Veuillez importer des fichiers avant d'appliquer un filtre.",
-                         parent=self)
+            show_message("Fichiers manquants", "Veuillez importer des fichiers avant d'appliquer un filtre.", parent=self)
             return
 
         fichiers_json = [f for f in fichiers if f.endswith(".json")]
@@ -137,12 +131,10 @@ class MainWindow(QMainWindow):
             reponse = QMessageBox.question(
                 self,
                 "NDJSON déjà existants",
-                f"{len(fichiers_ndjson_existent)} fichier(s) NDJSON existent déjà.\n"
-                f"Voulez-vous les reconvertir ?",
+                f"{len(fichiers_ndjson_existent)} fichier(s) NDJSON existent déjà.\nVoulez-vous les reconvertir ?",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
             )
             reconvertir = reponse == QMessageBox.StandardButton.Yes
-
 
         fichiers_a_convertir = fichiers_ndjson_absents + (fichiers_ndjson_existent if reconvertir else [])
         for f in fichiers_a_convertir:
@@ -151,9 +143,7 @@ class MainWindow(QMainWindow):
         try:
             result = rechercher_dans_plusieurs_fichiers(fichiers, filtres)
             df = result.collect()
-
             self.visualisation_view.afficher_resultat(df)
             self.stacked_widget.setCurrentWidget(self.visualisation_view)
-
         except Exception as e:
             show_message("Erreur de filtrage", str(e), icon=QMessageBox.Icon.Critical, parent=self)

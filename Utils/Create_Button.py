@@ -9,7 +9,7 @@ def cree_button(name, icone, width, height):
     if icone:
         button.setIcon(QIcon(os.path.join(icons_path, icone)))
         button.setIconSize(QSize(width, height))
-    button.setFixedSize(width + 20, height + 10)  # pour laisser la place au texte
+    button.setFixedSize(width + 20, height + 10)
     return button
 
 

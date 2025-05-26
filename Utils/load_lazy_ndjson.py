@@ -8,7 +8,9 @@ def load_lazy_ndjson(file_path: str) -> pl.LazyFrame:
     """
     lf = pl.scan_ndjson(file_path)
     #je recupère le schema du fichier
+    #ici execute
     schema = lf.collect_schema()
+    print(schema)
 
 
     def safe_serialize(colonne):

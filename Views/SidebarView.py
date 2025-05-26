@@ -10,13 +10,13 @@ from Utils.Load_Qss import load_qss
 class SideBarView(QWidget):
     def __init__(self):
         super().__init__()
-
+        self.setStyleSheet("background-color: white;")
         self.style_sheet = load_qss("Sidebar.qss")
         self.setStyleSheet(self.style_sheet)
         self.setup_ui()
 
     def setup_ui(self):
-        self.setStyleSheet("background-color: white;")
+
         main_layout = QVBoxLayout()
 
         main_layout.addWidget(self.Logo_Create())
@@ -30,7 +30,7 @@ class SideBarView(QWidget):
         logo = QLabel()
         chemin_logo = os.path.join(image_path, "Logo.pdf")
         logo.setPixmap(QPixmap(chemin_logo))
-        logo.setFixedSize(164, 52)
+        logo.setFixedSize(164,70)
         logo.setScaledContents(True)
         return logo
 
