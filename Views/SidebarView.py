@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
 from PySide6.QtGui import QPixmap
 from PySide6.QtCore import QSize, Qt
@@ -70,8 +72,12 @@ class SideBarView(QWidget):
         button_widget.setLayout(layout)
         return button_widget
 
+
+
     def create_footer(self):
-        footer = QLabel("©2025 Groupe Onepoint. Tous droits réservés.")
+        current_year = datetime.now().year  # ← récupère l’année actuelle
+        footer = QLabel(f"©{current_year} Groupe Onepoint. Tous droits réservés.")
         footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
         footer.setStyleSheet(self.style_sheet)
         return footer
+

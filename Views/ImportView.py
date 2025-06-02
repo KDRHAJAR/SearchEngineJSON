@@ -11,12 +11,14 @@ from Models.ImportModel import ImportModel
 from Utils.Create_Button import cree_button
 from Utils.Create_subtitle import create_subtitle
 from Utils.Create_title import create_title
-from Utils.Detect_Columns import detect_columns_from_files
+from Utils.Detect_Columns import detect_columns_from_files, detect_schemas_from_files
 from Utils.Load_Qss import load_qss
 
 
 class ImportView(QWidget):
     fichiers_importes = Signal(list)
+    files_name_signal=Signal(list)
+    schemas_detectes = Signal(list)
 
     def __init__(self):
         super().__init__()
@@ -167,4 +169,7 @@ class ImportView(QWidget):
 
         self.fichiers_valides = fichiers_valides[:10]
         colonnes = detect_columns_from_files(self.fichiers_valides)
+        schemas = detect_schemas_from_files(self.fichiers_valides)
         self.fichiers_importes.emit(colonnes)
+        self.files_name_signal.emit(self.selected_files)
+        self.schemas_detectes.emit(schemas)

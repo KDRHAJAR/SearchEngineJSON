@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QDialog, QVBoxLayout, QTextEdit, QPushButton
-from PySide6.QtCore import Qt
+
 import json
 
 

@@ -1,34 +1,40 @@
+/* Fond global */
 #main {
-    background-color: #f0f0f0; /* gris clair global */
+    background-color: #f0f0f0;
     padding: 10px;
 }
 
+/* Carte générique */
 #card {
     background-color: #ffffff;
-    border-radius: 10px;
     border: 1px solid #ddd;
+    border-radius: 0; /* angles droits */
     padding: 10px;
 }
 
+/* Titres / textes */
 QLabel {
     font-family: Arial;
     font-size: 13px;
 }
 
-QLabel#title {
-    font-size: 24px;
+/* Label de pourcentage coloré */
+#percent_label {
+    color: #0088CC;
     font-weight: bold;
 }
 
-QLabel#subtitle {
-    font-size: 15px;
-    color: #888;
+/* Liste sans bordure */
+QListWidget {
+    border: none;
+    background-color: transparent;
 }
 
+/* Boutons */
 QPushButton {
-     background-color: white;
+    background-color: white;
     color: black;
-    font-family: 'Segoe UI';  /* ou 'Arial' */
+    font-family: 'Segoe UI';
     font-size: 14px;
     border: 1.2px solid black;
     padding: 6px 12px;
@@ -39,25 +45,17 @@ QPushButton:hover {
     background-color: #E0E0E0;
 }
 
+
 QTableWidget {
     background-color: #ffffff;
-    border-radius: 10px;
     border: 1px solid #ddd;
+    border-radius: 10px;
     gridline-color: #ddd;
 }
+
 
 QHeaderView::section {
     background-color: #eaeaea;
     padding: 4px;
     border: none;
-}
-
-QListWidget {
-    border-radius: 8px;
-    background-color: #fff;
-    border: 1px solid #ddd;
-}
-#percent_label {
-    color: #0088CC;
-    font-weight: bold;
 }
