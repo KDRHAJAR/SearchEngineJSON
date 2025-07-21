@@ -1,50 +1,121 @@
-#line_edit_style {
-    border: 1px solid #E0E0E0;
-    background-color: #F5F5F5;
-    padding: 6px;
-    border-radius: 4px;
-    }
-#line_edit_style:focus {
-   border: 1px solid #0078d7;
-    }
-
-#button_style {
-    background-color: white;
-    color: black;
-    font-family: 'Segoe UI';  /* ou 'Arial' */
+/* Styles généraux */
+QWidget {
+    background-color: #f2f2f2;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 14px;
-    border: 1.2px solid black;
-    padding: 6px 12px;
-    border-radius: 6px;
-    }
-#button_style:hover {
-    background-color: #E0E0E0;
-     }
+}
 
-QTableView {
-    background-color: white;
+/* ScrollArea sans bord */
+QScrollArea {
     border: none;
-    border-spacing: 0;
-    gridline-color: white;
-    font-family: 'Inter';
-    font-size: 13px;
-    selection-background-color: transparent;
-    selection-color: black;
+    background: transparent;
+}
+
+/* Cartes principales */
+QFrame#import_card, QFrame#results_card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+/* Titres de section */
+QLabel#section_title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 5px;
+}
+
+/* Description du formulaire */
+QLabel#form_description {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 5px;
+}
+
+/* Champ de saisie des fichiers */
+QLineEdit#file_input {
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f9fafb;
+    color: #374151;
+}
+
+QLineEdit#file_input:focus {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+}
+
+QLineEdit#file_input:hover {
+    border-color: #cbd5e1;
+}
+
+/* Bouton de navigation */
+QPushButton#browse_button {
+    background-color: #f8fafc;
+    color: #374151;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QPushButton#browse_button:hover {
+    background-color: #f1f5f9;
+    border-color: #d1d5db;
+}
+
+QPushButton#browse_button:pressed {
+    background-color: #e2e8f0;
+}
+
+/* Bouton d'import */
+QPushButton#import_button {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QPushButton#import_button:hover {
+    background-color: #2563eb;
+}
+
+QPushButton#import_button:pressed {
+    background-color: #1d4ed8;
+}
+
+/* Labels d'information */
+QLabel#info_label {
+    font-size: 12px;
+    color: #6b7280;
+    background-color: #f3f4f6;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+}
+
+/* Tableau amélioré */
+QTableView#enhanced_table {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    gridline-color: #f3f4f6;
+    selection-background-color: #eff6ff;
+    alternate-background-color: #f9fafb;
 }
 
 QHeaderView::section {
-    background-color: white;
-    padding: 6px;
-    border-top: none;
-    border-bottom: 1px solid #E0E0E0;
-    border-left: none;
-    border-right: none;
+    background-color: #f8fafc;
+    color: #374151;
+    padding: 12px;
+    border-bottom: 2px solid #e5e7eb;
+    font-weight: 600;
+    font-size: 13px;
 }
-
-QTableView::item {
-    border-top: 1px solid #E0E0E0;
-    border-bottom: 1px solid #E0E0E0;
-    border-left: none;
-    border-right: none;
-}
-

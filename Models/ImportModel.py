@@ -72,7 +72,8 @@ class ImportModel(QAbstractTableModel):
     def insertRows(self, position, rows=1, parent=QModelIndex()):
         self.beginInsertRows(parent, position, position + rows - 1)
         for _ in range(rows):
-            self._data.insert(position, ["", ""])  #j'ajoute un ligne vide
+            new_row = [""] * self.columnCount()  # Crée une ligne avec le bon nombre de colonnes
+            self._data.insert(position, new_row)
         self.endInsertRows()
         return True
 

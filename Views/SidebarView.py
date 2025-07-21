@@ -39,12 +39,17 @@ class SideBarView(QWidget):
     def create_menu_buttons(self):
         button_widget = QWidget()
         layout = QVBoxLayout()
+        label=QLabel("Outils")
+        layout.addWidget(label)
+        layout.addSpacing(3)
 
         self.ConfigurationButton = cree_button("Configuration", "configuration.svg",240,40)
         self.ConfigurationButton.setObjectName("style")
 
         self.ImportButton = cree_button("Import", "import.svg",240,40)
         self.ImportButton.setObjectName("style")
+
+
 
         self.StatisticsButton = cree_button("Statistics", "statistics.svg",240,40)
         self.StatisticsButton.setObjectName("style")
@@ -54,12 +59,19 @@ class SideBarView(QWidget):
 
         self.FiltresButton = cree_button("Filtre", "filter.svg",240,40)
         self.FiltresButton.setObjectName("style")
-
-
-
         for btn in [
             self.ConfigurationButton,
-            self.ImportButton,
+            self.ImportButton]:
+            btn.setStyleSheet(self.style_sheet)
+            btn.setIconSize(QSize(24, 24))
+            layout.addWidget(btn)
+
+        layout.addSpacing(30)
+        label = QLabel("Analyse")
+        layout.addWidget(label)
+        layout.addSpacing(3)
+
+        for btn in [
             self.StatisticsButton,
             self.VisualizationButton,
             self.FiltresButton,

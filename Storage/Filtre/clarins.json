@@ -1,9 +1,10 @@
 [
+
     {
         "lien": "And",
-        "nom": "contactEmail",
-        "operation": "contains",
-        "valeur": "aina.yurina@gmail.com",
+        "nom": " nouveaute",
+        "operation": "eq",
+        "valeur": "ImNEW",
         "on_off": "On"
     }
 ]

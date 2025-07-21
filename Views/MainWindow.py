@@ -1,14 +1,16 @@
 import os
 import sys
+import time
+
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
     QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QFrame,
-    QStackedWidget, QMessageBox, QApplication, QSizePolicy
+    QStackedWidget,  QSizePolicy
 )
 
 from Utils.Show_Message import show_message
-from Utils.rechercher_dans_plusieurs_fichiers import rechercher_dans_plusieurs_fichiers
-from Utils.array_json_vers_ndjson import array_json_vers_ndjson
+
+from Utils.moteur_filtrage import *
 from Views.SchemaViewer import SchemaViewer
 from Views.SidebarView import SideBarView
 from Views.ImportView import ImportView
@@ -104,7 +106,7 @@ class MainWindow(QMainWindow):
         self.config_view.configNumberSignal.connect(self.import_view.set_max_file_count)
         self.filterview.filters_applied.connect(self.appliquer_filtre_aux_fichiers)
 
-        self.menu.ImportButton.clicked.connect(lambda: self.switch_view(self.import_view))
+        self.menu.ImportButton.clicked.connect(lambda: self.switch_view(self.import_view,grey=True))
         self.menu.ConfigurationButton.clicked.connect(lambda: self.switch_view(self.config_view))
         self.menu.FiltresButton.clicked.connect(lambda: self.switch_view(self.filterview))
         self.menu.VisualizationButton.clicked.connect(lambda: self.switch_view(self.visualisation_view))
@@ -112,11 +114,34 @@ class MainWindow(QMainWindow):
 
 
         self.import_view.fichiers_importes.connect(self.filterview.mettre_a_jour_colonnes)
-        self.import_view.files_name_signal.connect(self.statistic_view.get_number_of_files)
+
         self.import_view.fichiers_importes.connect(self.statistic_view.get_number_of_Columns)
-        self.import_view.schemas_detectes.connect(self.statistic_view.recevoir_schemas)
-        self.statistic_view.signal_afficher_schema.connect(self.afficher_schema_viewer)
-        self.schema_viewer.retour_demande.connect(lambda: self.switch_view(self.statistic_view, grey=True))
+        self.import_view.fichiers_importes.connect(self.statistic_view.recevoir_schemas)
+
+        self.import_view.file_ndjson_signal.connect(self.statistic_view.update_null_column_card)
+        self.import_view.files_name_signal.connect(self.statistic_view.get_number_of_files)
+
+
+
+        self.import_view.files_name_signal.connect(self.statistic_view.size_imported)
+        self.import_view.apercu_dataframe.connect(self.statistic_view.afficher_apercu)
+
+    @Slot(list)
+    def appliquer_filtre_aux_fichiers(self, filtres):
+        fichiers = self.import_view.selected_files
+
+        if not fichiers:
+            show_message("Fichiers manquants", "Veuillez importer des fichiers avant d'appliquer un filtre.",
+                         parent=self)
+            return
+
+
+        start_time = time.time()
+        df = moteur_filtrage(fichiers, filtres)
+        print(f"⏱️ Temps total de moteur filtrage sans affichage : {time.time() - start_time:.3f} s")
+        self.visualisation_view.afficher_resultat(df)
+        self.stacked_widget.setCurrentWidget(self.visualisation_view)
+        print(f"⏱️ Temps total : {time.time() - start_time:.3f} s")
 
     def switch_view(self, widget, grey=False):
         self.stacked_widget.setCurrentWidget(widget)
@@ -142,41 +167,5 @@ class MainWindow(QMainWindow):
     def mouseReleaseEvent(self, event):
         self.old_pos = None
 
-    @Slot(list)
-    def appliquer_filtre_aux_fichiers(self, filtres):
-        fichiers = self.import_view.selected_files
 
-        if not fichiers:
-            show_message("Fichiers manquants", "Veuillez importer des fichiers avant d'appliquer un filtre.", parent=self)
-            return
 
-        fichiers_json = [f for f in fichiers if f.endswith(".json")]
-        fichiers_ndjson_existent = [f for f in fichiers_json if os.path.isfile(f.replace(".json", ".ndjson"))]
-        fichiers_ndjson_absents = [f for f in fichiers_json if not os.path.isfile(f.replace(".json", ".ndjson"))]
-
-        reconvertir = False
-        if fichiers_ndjson_existent:
-            reponse = QMessageBox.question(
-                self,
-                "NDJSON déjà existants",
-                f"{len(fichiers_ndjson_existent)} fichier(s) NDJSON existent déjà.\nVoulez-vous les reconvertir ?",
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
-            )
-            reconvertir = reponse == QMessageBox.StandardButton.Yes
-
-        fichiers_a_convertir = fichiers_ndjson_absents + (fichiers_ndjson_existent if reconvertir else [])
-        for f in fichiers_a_convertir:
-            array_json_vers_ndjson(f)
-
-        try:
-            result = rechercher_dans_plusieurs_fichiers(fichiers, filtres)
-            df = result.collect()
-            self.visualisation_view.afficher_resultat(df)
-            self.stacked_widget.setCurrentWidget(self.visualisation_view)
-        except Exception as e:
-            show_message("Erreur de filtrage", str(e), icon=QMessageBox.Icon.Critical, parent=self)
-
-    @Slot(list)
-    def afficher_schema_viewer(self, schemas):
-        self.schema_viewer.update_schemas(schemas)
-        self.switch_view(self.schema_viewer)

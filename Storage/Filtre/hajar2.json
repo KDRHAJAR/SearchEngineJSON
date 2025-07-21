@@ -1,9 +1,9 @@
 [
     {
         "lien": "And",
-        "nom": "country",
+        "nom": "system",
         "operation": "eq",
-        "valeur": "USA",
+        "valeur": "Portal",
         "on_off": "On"
     }
 ]

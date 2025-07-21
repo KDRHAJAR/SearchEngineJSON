@@ -1,3 +1,5 @@
+import json
+
 from PySide6.QtWidgets import QStyledItemDelegate, QComboBox, QLineEdit
 from PySide6.QtCore import QEvent, QRect, QRegularExpression, Signal
 from PySide6.QtGui import QIcon, Qt, QRegularExpressionValidator
@@ -64,6 +66,24 @@ class FilterTableDelegate(QStyledItemDelegate):
                 combo = QComboBox(parent)
                 combo.addItems(On_Off)
                 return combo
+
+    def displayText(self, value, locale):
+        if isinstance(value, str):
+            value = value.strip()
+            try:
+                parsed = json.loads(value)
+                if isinstance(parsed, list):
+                    return f"[{len(parsed)} éléments]"
+                elif isinstance(parsed, dict):
+                    return f"{{{len(parsed)} clés}}"
+            except Exception:
+                pass
+
+            if len(value) > 60:
+                return value[:57] + "..."
+            return value
+        return str(value)
+
 
 
 

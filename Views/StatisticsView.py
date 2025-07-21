@@ -1,222 +1,663 @@
+import tempfile
+
+
 from PySide6.QtWidgets import (
     QWidget, QLabel, QListWidget, QListWidgetItem, QTableWidget, QTableWidgetItem,
-    QFrame, QVBoxLayout, QHBoxLayout, QGridLayout, QSizePolicy
+    QFrame, QVBoxLayout, QHBoxLayout, QGridLayout, QSizePolicy, QMessageBox, QDialog, QHeaderView, QComboBox,
+    QPushButton
 )
-from PySide6.QtGui import QPixmap
+from PySide6.QtGui import QPixmap, QColor
 from PySide6.QtCore import Qt, Signal
 import os
+from typing import List
 
 from Config.CheminIcons import image_path
+from Utils.ColumnSelectionDialog import ColumnSelectionDialog
 from Utils.Create_Button import cree_button
-from Utils.Create_subtitle import create_subtitle
-from Utils.Create_title import create_title
+
 from Utils.Load_Qss import load_qss
-from Views.SchemaViewer import SchemaViewer
+from Utils.SchemaViewerPopup import SchemaViewerPopup
+import polars as pl
+
+from Utils.StatsTools.NullColumnsPopup import NullColumnsPopup
+from Utils.moteur_filtrage import convertir_json_vers_ndjson_streaming
 
 
-class Card(QFrame):
-    def __init__(self):
+class ModernCard(QFrame):
+    def __init__(self, hover_effect=True):
         super().__init__()
-        self.setObjectName("card")
+        self.hover_effect = hover_effect
+        self.setObjectName("modern_card")
+        self.setFrameShape(QFrame.Shape.NoFrame)
+        self.setFrameShadow(QFrame.Shadow.Plain)
+
+
+class InfoCard(ModernCard):
+    def __init__(self, title: str, value, icon_path: str = None, color: str = "blue"):
+        super().__init__(hover_effect=True)
         self.setStyleSheet("background-color: white;")
-        self.setFrameShape(QFrame.Shape.StyledPanel)
-        self.setFrameShadow(QFrame.Shadow.Raised)
+        self.color = color
+        self.setFixedHeight(120)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.setup_ui(title, value, icon_path)
+
+    def setup_ui(self, title: str, value, icon_path: str):
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(8)
+
+        # Header avec icône — encapsulé dans un QWidget
+        header_widget = QWidget()
+        header_layout = QHBoxLayout(header_widget)
+        header_layout.setContentsMargins(0, 0, 0, 0)
+        header_layout.setSpacing(8)
+
+        title_label = QLabel(title)
+        title_label.setObjectName("info_card_title")
+        header_layout.addWidget(title_label)
+
+        if icon_path:
+            icon_label = QLabel()
+            pixmap = QPixmap(os.path.join(image_path, icon_path)).scaled(
+                20, 20, Qt.KeepAspectRatio, Qt.SmoothTransformation
+            )
+            icon_label.setPixmap(pixmap)
+            icon_label.setObjectName(f"icon_{self.color}")
+            header_layout.addWidget(icon_label)
+
+        header_layout.addStretch()
+
+        layout.addWidget(header_widget)
+
+        # Valeur principale
+        if isinstance(value, str):
+            value_label = QLabel(value)
+        else:
+            value_label = value
+
+        value_label.setObjectName("info_card_value")
+        layout.addWidget(value_label)
+
+        # Ligne de couleur en bas
+        color_line = QFrame()
+        color_line.setFixedHeight(3)
+        color_line.setObjectName(f"color_line_{self.color}")
+        layout.addWidget(color_line)
 
 
 class StatisticsView(QWidget):
     signal_afficher_schema = Signal(list)
+
     def __init__(self):
         super().__init__()
+        self.apercu_widget = None
         self.setStyleSheet(load_qss("Statistics.qss"))
 
         self.number_of_files_label = None
         self.number_of_columns_label = None
+        self.null_column_card = None
         self.schemas = []
         self.setUpUi()
 
     def setUpUi(self):
         layout = QGridLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(10)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(20)
 
-        #  Sidebar à gauche - Colonne 0
         self.rightpart = self.create_sidebar_widget()
         self.rightpart.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
         layout.addWidget(self.rightpart, 0, 0)
 
-        # 🟨 Contenu principal à droite - Colonne 1
         self.right_container = self.create_right_container()
         self.right_container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         layout.addWidget(self.right_container, 0, 1)
 
-
         layout.setColumnStretch(0, 1)
-        layout.setColumnStretch(1, 4)
+        layout.setColumnStretch(1, 3)
 
     def create_sidebar_widget(self):
         sidebar = QWidget()
-        sidebar.setFixedWidth(270)  # Réduit la largeur de la colonne de gauche
+
+        sidebar.setFixedWidth(300)
         layout = QVBoxLayout(sidebar)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(10)
+        layout.setSpacing(20)
 
         layout.addWidget(self.create_title_card())
         layout.addWidget(self.create_schema_card())
-        layout.addWidget(self.create_null_column_card())
+        self.null_column_card = self.create_null_column_card([])
+        layout.addWidget(self.null_column_card)
+        layout.addStretch()
 
         return sidebar
 
     def create_right_container(self):
         container = QWidget()
         layout = QGridLayout(container)
-        layout.setSpacing(10)
+        layout.setSpacing(20)
         layout.setContentsMargins(0, 0, 0, 0)
+
+        # Labels pour les statistiques
         self.number_of_files_label = QLabel("0")
         self.number_of_columns_label = QLabel("0")
-        # Ligne 0 : Cartes info
-        layout.addWidget(self.create_info_card("Number Of files",  self.number_of_files_label, "infofiles.png", 30), 0, 0)
-        layout.addWidget(self.create_info_card("Number Of Lines", "0", "lineinfo.png", 30), 0, 1)
-        layout.addWidget(self.create_info_card("Number Of Columns", self.number_of_columns_label, None, 0), 0, 2)
-        layout.addWidget(self.create_info_card("Another Info", "XXX", None, 0), 0, 3)
+        self.size_of_files_label = QLabel("0")
+        self.number_of_lines_label = QLabel("0")
+        self.percent_lignes_label = QLabel("0 %")
+        self.percent_lignes_label.setObjectName("percent_label_red_large")  # ou un autre style
 
-        # Ligne 1 : Table
-        layout.addWidget(self.create_table_card(), 1, 0, 1, 4)
+        # Cartes d'information avec couleurs différentes
+        layout.addWidget(InfoCard("Nombre de fichiers", self.number_of_files_label, "infofiles.png", "blue"), 0, 0)
+        layout.addWidget(InfoCard("Nombre de lignes", self.number_of_lines_label, "lineinfo.png", "red"), 0, 1)
+        layout.addWidget(InfoCard("Nombre de colonnes", self.number_of_columns_label, "colonne.png", "orange"), 0, 2)
+        layout.addWidget(InfoCard("Taille des fichiers", self.size_of_files_label, "size.png", "green"), 0, 3)
 
-        # Ligne 2 : Bas
+        # Aperçu des données
+        self.apercu_widget = QLabel("Aucune donnée à afficher.")
+        self.apercu_widget.setAlignment(Qt.AlignCenter)
+        self.apercu_widget.setObjectName("no_data_center")
+        layout.addWidget(self.apercu_widget, 1, 0, 1, 4)
+
+        # Cartes d'analyse
         layout.addWidget(self.create_analysis_card(), 2, 0, 1, 2)
         layout.addWidget(self.create_duplicates_card(), 2, 2, 1, 2)
 
         return container
 
     def create_title_card(self):
-        card = Card()
+        card = ModernCard(hover_effect=False)
+        card.setStyleSheet("background-color: white;")
         layout = QVBoxLayout(card)
-        layout.setSpacing(5)
+        layout.setContentsMargins(24, 20, 24, 20)
+        layout.setSpacing(12)
 
-        layout.addWidget(create_title("Statistics"))
-        layout.addWidget(create_subtitle("Analyse"))
+        # Titre principal
+        title = QLabel("Statistiques")
+        title.setObjectName("main_title")
+        layout.addWidget(title)
 
-        pixmap = QPixmap(os.path.join(image_path, "Statistiqueimage.png")).scaled(
-            75, 75, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-        image_label = QLabel()
-        image_label.setPixmap(pixmap)
-        image_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
-        layout.addWidget(image_label)
+        # Sous-titre
+        subtitle = QLabel("Analyse des données")
+        subtitle.setObjectName("subtitle")
+        layout.addWidget(subtitle)
+
+        # Image avec style amélioré
+        if os.path.exists(os.path.join(image_path, "Statistiqueimage.png")):
+            pixmap = QPixmap(os.path.join(image_path, "Statistiqueimage.png")).scaled(
+                80, 80, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+            image_label = QLabel()
+            image_label.setPixmap(pixmap)
+            image_label.setAlignment(Qt.AlignCenter)
+            image_label.setObjectName("image_container")
+            layout.addWidget(image_label)
 
         return card
 
     def create_schema_card(self):
-        card = Card()
+        card = ModernCard()
         layout = QVBoxLayout(card)
-        layout.setSpacing(8)
-        layout.addWidget(QLabel("Les schémas des fichiers"))
-        bouton = cree_button("Visualiser le schéma", "loop.svg", 150, 20)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(12)
+
+        title = QLabel("Schémas des fichiers")
+        title.setStyleSheet("background-color: white;")
+        title.setObjectName("card_title")
+        layout.addWidget(title)
+
+        # Bouton stylisé
+        bouton = cree_button("Visualiser le schéma", "loop.svg", 200, 25)
+        bouton.setObjectName("btn_blue")
         bouton.clicked.connect(self.ouvrir_schema_viewer)
         layout.addWidget(bouton)
+
         return card
 
-    def create_null_column_card(self):
-        card = Card()
+    def create_null_column_card(self, stats: List[tuple[str, float]]):
+        card = ModernCard()
         layout = QVBoxLayout(card)
-        layout.setSpacing(8)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(12)
 
-        layout.addWidget(QLabel("Colonne nulle"))
-        labelpercent = QLabel("56 %")
-        labelpercent.setObjectName("percent_label")
-        layout.addWidget(labelpercent)
+        title = QLabel("Colonnes incomplètes")
+        title.setStyleSheet("background-color: white;")
+        title.setObjectName("card_title")
+        layout.addWidget(title)
 
-        list_null = QListWidget()
-
-        for _ in range(5):
-            QListWidgetItem("Colonne 1", list_null)
-        layout.addWidget(list_null)
-
-        layout.addWidget(cree_button("Table des colonnes", "display.svg", 160, 25))
-        return card
-
-    def create_info_card(self, title: str, value, image: str, taille: int):
-        card = Card()
-        card.setObjectName("card")
-        card.setFixedHeight(100)
-        card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-
-        card_layout = QVBoxLayout(card)
-        card_layout.setSpacing(5)
-        card_layout.setContentsMargins(10, 10, 10, 10)
-
-        # Titre
-        title_label = QLabel(title)
-        title_label.setStyleSheet("color: grey; font-size: 13px;")
-        card_layout.addWidget(title_label)
-
-        # Si value est une chaîne, on le transforme en QLabel
-        if isinstance(value, str):
-            value_label = QLabel(value)
+        if not stats:
+            no_data_label = QLabel("Aucune donnée disponible.")
+            no_data_label.setStyleSheet("background-color: white;")
+            no_data_label.setObjectName("no_data_label")
+            layout.addWidget(no_data_label)
         else:
-            value_label = value  # QLabel déjà fourni
+            # Statistique moyenne
+            moyenne_nulls = round(100 - sum(taux for _, taux in stats) / len(stats), 2)
+            percent_label = QLabel(f"{moyenne_nulls}% de valeurs nulles en moyenne")
+            percent_label.setObjectName("percent_label_red")
+            layout.addWidget(percent_label)
 
-        value_label.setStyleSheet("font-weight: bold; font-size: 14px;")
-        card_layout.addWidget(value_label)
+            # Liste des colonnes
+            list_null = QListWidget()
+            list_null.setFixedHeight(160)
 
-        # Ajout de l'image si elle existe
-        if image:
-            pixmap = QPixmap(os.path.join(image_path, image)).scaled(
-                taille, taille, Qt.KeepAspectRatio, Qt.SmoothTransformation
-            )
-            image_label = QLabel()
-            image_label.setPixmap(pixmap)
+            colonnes_nulles = sorted(
+                [(col, taux) for col, taux in stats if taux < 100],
+                key=lambda x: x[1]
+            )[:7]
 
-            icon_layout = QHBoxLayout()
-            icon_layout.addStretch()
-            icon_layout.addWidget(image_label)
-            card_layout.addLayout(icon_layout)
+            if colonnes_nulles:
+                for col, taux in colonnes_nulles:
+                    pourcentage_null = round(100 - taux, 2)
+                    item = QListWidgetItem(f"{col}: {pourcentage_null}% nulles")
+                    item.setToolTip(f"Colonne: {col}\nValeurs nulles: {pourcentage_null}%")
+                    list_null.addItem(item)
+            else:
+                item = QListWidgetItem("Aucune colonne incomplète")
+                item.setForeground(QColor("#27ae60"))
+                list_null.addItem(item)
+
+            layout.addWidget(list_null)
+
+        # Bouton d'action
+        bouton = cree_button("Table des colonnes", "display.svg", 200, 25)
+        bouton.setObjectName("btn_orange")
+        bouton.clicked.connect(lambda: self.ouvrir_table_colonnes(stats))
+        layout.addWidget(bouton)
 
         return card
-
-    def create_table_card(self):
-        table = QTableWidget(10, 5)
-        table.setHorizontalHeaderLabels(["Line", "COL 1", "COL2", "COL3", "COL4"])
-        for i in range(4):
-            for j in range(4):
-                table.setItem(i, j, QTableWidgetItem(f"Value {i+1}-{j+1}"))
-        table.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        return table
 
     def create_analysis_card(self):
-        card = Card()
+        card = ModernCard()
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(10, 10, 10, 10)
-        layout.addWidget(QLabel("Analyse lignes"))
-        percent = QLabel("56 %")
-        percent.setObjectName("percent_label")
-        layout.addWidget(percent)
-        layout.addWidget(cree_button("Voir les lignes", "line.svg", 140, 20))
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(12)
+
+        title = QLabel("Selectionner des colonnes")
+        title.setStyleSheet("background-color: white;")
+        title.setObjectName("card_title")
+        layout.addWidget(title)
+
+
+
+        bouton = cree_button("Voir ", "line.svg", 160, 25)
+        bouton.clicked.connect(self.popup_selection_colonnes_depuis_schema)
+        bouton.setObjectName("btn_green")
+        layout.addWidget(bouton)
+
         return card
+
+    def popup_selection_colonnes_depuis_schema(self):
+        if not self.schemas:
+            QMessageBox.warning(self, "Avertissement", "Aucun schéma disponible. Importez d'abord les fichiers.")
+            return
+
+        # Correction ici : on suppose que self.schemas est une liste de chaînes (noms de colonnes)
+        colonnes = list(set(self.schemas))
+
+        dialog = ColumnSelectionDialog(colonnes, colonnes[:5])
+
+        if dialog.exec():
+            colonnes_choisies = dialog.selected_columns
+            if colonnes_choisies:
+                self.afficher_apercu_par_colonnes(colonnes_choisies)
+
+    def afficher_apercu_par_colonnes(self, colonnes):
+        if not hasattr(self, 'apercu_dataframe') or self.apercu_dataframe is None:
+            QMessageBox.warning(self, "Erreur", "Aucune donnée chargée pour l'aperçu.")
+            return
+
+        try:
+            df = self.apercu_dataframe
+            if not isinstance(df, pl.DataFrame):
+                QMessageBox.critical(self, "Erreur", "Les données ne sont pas un DataFrame Polars valide.")
+                return
+
+            colonnes_valides = [col for col in colonnes if col in df.columns]
+            if not colonnes_valides:
+                QMessageBox.information(self, "Colonnes non valides",
+                                        "Aucune des colonnes sélectionnées n'existe dans les données.")
+                return
+
+            df_filtré = df.select(colonnes_valides)
+            self.afficher_apercu(df_filtré)
+
+        except Exception as e:
+            print(f"Erreur lors de l'affichage d'aperçu filtré : {e}")
+
+
+
+    def mettre_a_jour_colonnes_visibles(self, colonnes: list[str]):
+        if not hasattr(self, 'apercu_dataframe'):
+            QMessageBox.warning(self, "Erreur", "Aucune donnée de base disponible.")
+            return
+
+        try:
+            df = self.apercu_dataframe
+
+            # On filtre les colonnes sélectionnées
+            df_filtré = df.select([col for col in colonnes if col in df.columns])
+
+            self.afficher_apercu(df_filtré)
+
+        except Exception as e:
+            print(f"Erreur lors de la mise à jour de l’aperçu : {e}")
+
 
     def create_duplicates_card(self):
-        card = Card()
+        card = ModernCard()
         layout = QVBoxLayout(card)
-        layout.setContentsMargins(10, 10, 10, 10)
-        layout.addWidget(QLabel("Colonnes en double"))
-        label = QLabel("22% - 3 détectées")
-        label.setObjectName("percent_label")
-        layout.addWidget(label)
-        layout.addWidget(cree_button("Voir les doublons", "duplica.svg", 140, 20))
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(12)
+
+        title = QLabel("Valeurs en double")
+        title.setStyleSheet("background-color: white;")
+        title.setObjectName("card_title")
+        layout.addWidget(title)
+
+        self.percent_doublons_label = QLabel("0 %")
+        self.percent_doublons_label.setObjectName("percent_label_red_large")
+        layout.addWidget(self.percent_doublons_label)
+
+        bouton = cree_button("Voir les doublons", "duplica.svg", 160, 25)
+        bouton.clicked.connect(self.afficher_popup_doublons)
+        bouton.setObjectName("btn_red")
+        layout.addWidget(bouton)
+
         return card
 
-    def get_number_of_files(self, file_list: list):
-        """Met à jour dynamiquement le nombre de fichiers dans la carte"""
+    def get_number_of_files(self, file_list: List[str]):
         if self.number_of_files_label:
             self.number_of_files_label.setText(str(len(file_list)))
 
-    def get_number_of_Columns(self, column_list: list):
-        """Met à jour dynamiquement le nombre de colonnes dans la carte"""
+    def get_number_of_Columns(self, column_list: List[str]):
         if self.number_of_columns_label:
             self.number_of_columns_label.setText(str(len(set(column_list))))
 
     def recevoir_schemas(self, schemas: list):
         self.schemas = schemas
+        print(f"Schémas reçus : {self.schemas}")
 
     def ouvrir_schema_viewer(self):
-        self.signal_afficher_schema.emit(self.schemas)
+        if not self.schemas:
+            QMessageBox.warning(
+                self, "Schéma indisponible",
+                "Veuillez importer des fichiers pour afficher les schémas."
+            )
+            return
+
+        liste_colonnes = self.schemas
+        popup = SchemaViewerPopup(liste_colonnes, self)
+        popup.exec()
+
+    def size_imported(self, file_paths: List[str]):
+        total_bytes = sum(os.path.getsize(f) for f in file_paths if os.path.exists(f))
+
+        if total_bytes < 1024:
+            size_str = f"{total_bytes} o"
+        elif total_bytes < 1024 ** 2:
+            size_str = f"{total_bytes / 1024:.2f} Ko"
+        elif total_bytes < 1024 ** 3:
+            size_str = f"{total_bytes / 1024 ** 2:.2f} Mo"
+        else:
+            size_str = f"{total_bytes / 1024 ** 3:.2f} Go"
+
+        if self.size_of_files_label:
+            self.size_of_files_label.setText(size_str)
+
+    def afficher_apercu(self, df):
+        self.apercu_dataframe = df
+      # <-- Important pour permettre la sélection plus tard
+
+        layout = self.right_container.layout()
+
+        if self.apercu_widget is not None:
+            self.apercu_widget.setParent(None)
+
+        self.apercu_widget = self.create_apercu_table(df)
+        layout.addWidget(self.apercu_widget, 1, 0, 1, 4)
+
+        self.number_of_lines_label.setText(str(len(df)))
+        self.number_of_lines_label.setText(f"{min(100, len(df))}")
+
+        pourcentage_null_lignes = self.calculer_pourcentage_lignes_incompletes(df)
+        self.percent_lignes_label.setText(f"{pourcentage_null_lignes} %")
+
+        pourcentage_doublons, colonnes_doublons = self.detecter_colonnes_dupliquees(df)
+        self.percent_doublons_label.setText(f"{pourcentage_doublons}% - {len(colonnes_doublons)} détectées")
+
+    def create_apercu_table(self, df):
+
+
+        # Tente de convertir en DataFrame si ce n'est pas déjà
+        if isinstance(df, list):
+            try:
+                df = pl.from_dicts(df)
+            except Exception:
+                label = QLabel("Erreur de conversion des données.")
+                label.setAlignment(Qt.AlignCenter)
+                label.setObjectName("no_data_center")
+                return label
+        elif not isinstance(df, pl.DataFrame):
+            label = QLabel("Type de données non supporté pour l'aperçu.")
+            label.setAlignment(Qt.AlignCenter)
+            label.setObjectName("no_data_center")
+            return label
+
+        if df.is_empty():
+            label = QLabel("Aucune donnée à afficher.")
+            label.setAlignment(Qt.AlignCenter)
+            label.setObjectName("no_data_center")
+            return label
+
+        try:
+            df = df.to_pandas()
+        except Exception:
+            label = QLabel("Impossible de convertir les données pour affichage.")
+            label.setAlignment(Qt.AlignCenter)
+            label.setObjectName("no_data_center")
+            return label
+
+        nb_rows = min(100, len(df))
+        nb_cols = min(10, len(df.columns))
+
+        table = QTableWidget(nb_rows, nb_cols)
+        table.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        table.setAlternatingRowColors(True)
+
+        column_names = df.columns[:nb_cols].tolist()
+        table.setHorizontalHeaderLabels(column_names)
+
+        for row in range(nb_rows):
+            for col in range(nb_cols):
+                value = str(df.iloc[row, col])
+                item = QTableWidgetItem(value)
+                item.setFlags(item.flags() & ~Qt.ItemIsEditable)
+                table.setItem(row, col, item)
+
+        # Configuration de la table
+        table.horizontalHeader().setStretchLastSection(True)
+        table.verticalHeader().setVisible(False)
+        table.setShowGrid(True)
+        table.setGridStyle(Qt.SolidLine)
+
+        return table
+
+    def update_null_column_card(self, fichiers: List[str]):
+        if not fichiers:
+            print("Aucun fichier fourni.")
+            return
+
+        # Limiter à 10 fichiers NDJSON
+        fichiers_ndjson = fichiers[:10]
+
+        try:
+            # Scanner et collecter jusqu'à 1000 lignes
+            df = pl.scan_ndjson(fichiers_ndjson).head(1000).collect()
+        except Exception as e:
+            print(f"Erreur lors de la lecture des fichiers NDJSON : {e}")
+            return
+
+        # Calcul des statistiques de complétion
+        stats = []
+        total_rows = df.height
+
+        for col in df.columns:
+            non_nulls = df[col].is_not_null().sum()
+            taux = round((non_nulls / total_rows) * 100, 2)
+            stats.append((col, taux))
+
+        # Trier par taux croissant
+        stats.sort(key=lambda x: x[1])
+
+        if not stats:
+            print("Aucune statistique trouvée.")
+            return
+
+        # Supprimer l'ancienne carte si elle existe
+        if hasattr(self, 'null_column_card') and self.null_column_card:
+            self.null_column_card.setParent(None)
+            self.null_column_card = None
+
+        # Créer et insérer la nouvelle carte
+        self.null_column_card = self.create_null_column_card(stats)
+
+        layout = self.rightpart.layout()
+        if layout:
+            layout.insertWidget(2, self.null_column_card)
+        else:
+            print("Erreur : layout de rightpart introuvable.")
+
+    def ouvrir_table_colonnes(self, stats: list[tuple[str, float]]):
+        popup = NullColumnsPopup(stats, self)
+        popup.exec()
+
+    def calculer_pourcentage_lignes_incompletes(self, df) -> float:
+        try:
+            # Assure-toi qu'on a bien un DataFrame Polars
+            if not isinstance(df, pl.DataFrame):
+                if hasattr(df, "to_pandas"):  # LazyFrame
+                    df = df.collect()
+                else:  # pandas
+                    df = pl.from_pandas(df)
+
+            if df.height == 0:
+                return 0.0
+
+            # Création des masques pour détecter les valeurs nulles ou vides
+            masques = [
+                (pl.col(col).is_null() | pl.col(col).cast(pl.Utf8).str.strip_chars().eq(""))
+                for col in df.columns
+            ]
+
+            lignes_incompletes = df.select(pl.any_horizontal(masques)).to_series()
+            pourcentage = round((lignes_incompletes.sum() / df.height) * 100, 2)
+            return pourcentage
+
+        except Exception as e:
+            print(f"Erreur dans calcul des lignes incomplètes : {e}")
+            return 0.0
+
+    def detecter_colonnes_dupliquees(self, df) -> tuple[float, list]:
+        try:
+            colonnes = df.columns
+        except Exception:
+            return 0.0, []
+
+        from collections import Counter
+        counts = Counter(colonnes)
+        doublons = [col for col, count in counts.items() if count > 1]
+
+        if len(colonnes) > 0:
+            pourcentage = round((len(doublons) / len(colonnes)) * 100, 2)
+        else:
+            pourcentage = 0.0
+
+        return pourcentage, doublons
+
+    def afficher_popup_doublons(self):
+        if not hasattr(self, 'apercu_dataframe') or self.apercu_dataframe is None:
+            QMessageBox.warning(self, "Erreur", "Aucune donnée chargée.")
+            return
+
+        try:
+            df = self.apercu_dataframe
+            if not isinstance(df, pl.DataFrame):
+                QMessageBox.critical(self, "Erreur", "Les données ne sont pas un DataFrame valide.")
+                return
+
+            colonnes_doublons = []
+
+            for col in df.columns:
+                try:
+                    series = df[col]
+                    if series.dtype in (pl.List, pl.Struct, pl.Object):
+                        continue
+
+                    counts_df = series.value_counts().filter(pl.col("count") > 1)
+                    if counts_df.height > 0:
+                        colonnes_doublons.append(col)
+
+                except Exception as e:
+                    print(f"Erreur pour la colonne {col} : {e}")
+
+            if not colonnes_doublons:
+                QMessageBox.information(self, "Aucun doublon", "Aucune colonne avec des doublons détectés.")
+                return
+
+            # Étape 1 : Sélection de la colonne
+            dialog_select = QDialog(self)
+            dialog_select.setWindowTitle("Choisir une colonne")
+            layout_select = QVBoxLayout(dialog_select)
+            layout_select.addWidget(QLabel("Sélectionnez une colonne contenant des doublons :"))
+
+            combo = QComboBox()
+            combo.addItems(colonnes_doublons)
+            layout_select.addWidget(combo)
+
+            btn_ok = QPushButton("Afficher les doublons")
+            layout_select.addWidget(btn_ok)
+            btn_ok.clicked.connect(dialog_select.accept)
+
+            if not dialog_select.exec():
+                return  # Annulé
+
+            colonne_choisie = combo.currentText()
+
+            # Étape 2 : Affichage des doublons pour cette colonne
+            try:
+                result_df = df[colonne_choisie].value_counts().filter(pl.col("count") > 1).sort("count",
+                                                                                                descending=True)
+                valeurs = [(row[0], row[1]) for row in result_df.iter_rows()]
+
+                popup = QDialog(self)
+                popup.setWindowTitle(f"Doublons - {colonne_choisie}")
+                popup.setMinimumSize(600, 400)
+                layout = QVBoxLayout(popup)
+
+                label = QLabel(f"<b>Colonne :</b> {colonne_choisie}")
+                label.setWordWrap(True)
+                layout.addWidget(label)
+
+                table = QTableWidget(len(valeurs), 2)
+                table.setHorizontalHeaderLabels(["Valeur", "Occurrences"])
+                table.verticalHeader().setVisible(False)
+                table.setEditTriggers(QTableWidget.NoEditTriggers)
+                table.setAlternatingRowColors(True)
+
+                for i, (val, count) in enumerate(valeurs):
+                    valeur_str = str(val) if val is not None else "(null)"
+                    table.setItem(i, 0, QTableWidgetItem(valeur_str))
+                    table.setItem(i, 1, QTableWidgetItem(str(count)))
+
+                table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+                layout.addWidget(table)
+
+                popup.exec()
+
+            except Exception as e:
+                QMessageBox.critical(self, "Erreur", f"Erreur pour la colonne sélectionnée : {e}")
+
+        except Exception as e:
+            QMessageBox.critical(self, "Erreur", f"Erreur lors de l'affichage des doublons :\n{e}")
+
+
+
 

@@ -251,7 +251,8 @@ class FilterView(QWidget):
                 "valeur": self.model.data(self.model.index(row, 3)),
                 "on_off": self.model.data(self.model.index(row, 4)),
             }
-            filters.append(filtre)
+            if filtre["on_off"]=="On":
+              filters.append(filtre)
 
         self.filters_applied.emit(filters)
 
