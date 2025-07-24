@@ -116,7 +116,7 @@ class MainWindow(QMainWindow):
         self.import_view.fichiers_importes.connect(self.filterview.mettre_a_jour_colonnes)
 
         self.import_view.fichiers_importes.connect(self.statistic_view.get_number_of_Columns)
-        self.import_view.fichiers_importes.connect(self.statistic_view.recevoir_schemas)
+        self.import_view.schemas_detectes.connect(self.statistic_view.recevoir_schemas)
 
         self.import_view.file_ndjson_signal.connect(self.statistic_view.update_null_column_card)
         self.import_view.files_name_signal.connect(self.statistic_view.get_number_of_files)

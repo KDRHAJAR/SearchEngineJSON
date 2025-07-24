@@ -33,8 +33,8 @@ def test_save_valid_data(monkeypatch, get_vue, qtbot, tmp_path):
     with open(save_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    assert data["size_max_file"] == "123"
-    assert data["number_max_files"] == "456"
+    assert data["size_max_file"] == 123
+    assert data["number_max_files"] == 456
     os.remove(save_path)
 
 def test_save_empty_fields(monkeypatch, get_vue, qtbot):

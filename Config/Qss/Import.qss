@@ -72,9 +72,8 @@ QPushButton#browse_button:pressed {
     background-color: #e2e8f0;
 }
 
-/* Bouton d'import */
 QPushButton#import_button {
-    background-color: #3b82f6;
+    background-color: #3b82f6;     /* Bleu */
     color: #ffffff;
     border: none;
     border-radius: 8px;

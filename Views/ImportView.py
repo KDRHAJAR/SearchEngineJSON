@@ -22,9 +22,10 @@ from Utils.moteur_filtrage import convertir_json_vers_ndjson_streaming
 
 class ImportView(QWidget):
     fichiers_importes = Signal(list)
+
     file_ndjson_signal=Signal(list)
     files_name_signal = Signal(list)
-    schemas_detectes = Signal(list)
+    schemas_detectes = Signal(dict)
     apercu_dataframe = Signal(object)
 
     def __init__(self):
@@ -134,6 +135,7 @@ class ImportView(QWidget):
     def create_import_section(self):
         """Crée la section d'import responsive"""
         import_card = QFrame()
+        import_card.setStyleSheet("background-color: white;")
         import_card.setObjectName("import_card")
         import_card.setFrameStyle(QFrame.Shape.Box)
 
@@ -245,6 +247,8 @@ class ImportView(QWidget):
         # Bouton import
         self.import_button = cree_button("Import", "", import_width, button_height)
         self.import_button.setObjectName("import_button")
+        self.import_button.setStyleSheet("background-color: #3b82f6; color: white;")
+
         self.import_button.clicked.connect(self.ImportFiles)
 
         # Ajout des boutons selon le mode
@@ -631,18 +635,22 @@ class ImportView(QWidget):
 
     def emit_signaux_import(self, ndjson_files):
         try:
-            schemas = detect_global_schema(ndjson_files)
+            schemas = detect_global_schema(ndjson_files)  # Dictionnaire {nom_colonne: type_str}
+
+            # ✅ Vérifie que c’est bien un dictionnaire
+            if not isinstance(schemas, dict):
+                raise ValueError("Le schéma détecté n'est pas un dictionnaire valide.")
 
             colonnes = list(schemas.keys())
 
-
+            # ✅ Émission des signaux
             self.fichiers_importes.emit(colonnes)
             self.file_ndjson_signal.emit(ndjson_files)
             self.files_name_signal.emit(self.selected_files)
             self.schemas_detectes.emit(schemas)
 
         except Exception as e:
-            print(f"Error detecting schemas: {e}")
+            print(f"[Erreur] Échec de détection des schémas : {e}")
 
     def generer_apercu_depuis_fichiers(self, ndjson_dir):
         """Génère un aperçu à partir du dossier contenant les fichiers NDJSON"""

@@ -1,17 +1,19 @@
-import tempfile
+
 
 
 from PySide6.QtWidgets import (
-    QWidget, QLabel, QListWidget, QListWidgetItem, QTableWidget, QTableWidgetItem,
+    QWidget, QLabel, QTableWidget, QTableWidgetItem,
     QFrame, QVBoxLayout, QHBoxLayout, QGridLayout, QSizePolicy, QMessageBox, QDialog, QHeaderView, QComboBox,
-    QPushButton
+    QPushButton, QTextEdit, QTableView
 )
 from PySide6.QtGui import QPixmap, QColor
 from PySide6.QtCore import Qt, Signal
 import os
-from typing import List
+from typing import List, Counter
 
 from Config.CheminIcons import image_path
+from Delegate.ComplexFieldDelegate import ComplexFieldDelegate
+from Models.FilteredData import FilteredData
 from Utils.ColumnSelectionDialog import ColumnSelectionDialog
 from Utils.Create_Button import cree_button
 
@@ -21,6 +23,7 @@ import polars as pl
 
 from Utils.StatsTools.NullColumnsPopup import NullColumnsPopup
 from Utils.moteur_filtrage import convertir_json_vers_ndjson_streaming
+from Views.VisualisationView import safe_json_convert
 
 
 class ModernCard(QFrame):
@@ -112,8 +115,10 @@ class StatisticsView(QWidget):
         self.right_container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         layout.addWidget(self.right_container, 0, 1)
 
+
         layout.setColumnStretch(0, 1)
         layout.setColumnStretch(1, 3)
+
 
     def create_sidebar_widget(self):
         sidebar = QWidget()
@@ -125,10 +130,12 @@ class StatisticsView(QWidget):
 
         layout.addWidget(self.create_title_card())
         layout.addWidget(self.create_schema_card())
+
         self.null_column_card = self.create_null_column_card([])
         layout.addWidget(self.null_column_card)
         layout.addStretch()
-
+        layout.addWidget(self.create_analysis_card())
+        layout.addWidget(self.create_duplicates_card())
         return sidebar
 
     def create_right_container(self):
@@ -157,9 +164,7 @@ class StatisticsView(QWidget):
         self.apercu_widget.setObjectName("no_data_center")
         layout.addWidget(self.apercu_widget, 1, 0, 1, 4)
 
-        # Cartes d'analyse
-        layout.addWidget(self.create_analysis_card(), 2, 0, 1, 2)
-        layout.addWidget(self.create_duplicates_card(), 2, 2, 1, 2)
+
 
         return container
 
@@ -234,33 +239,28 @@ class StatisticsView(QWidget):
             percent_label.setObjectName("percent_label_red")
             layout.addWidget(percent_label)
 
-            # Liste des colonnes
-            list_null = QListWidget()
-            list_null.setFixedHeight(160)
-
-            colonnes_nulles = sorted(
-                [(col, taux) for col, taux in stats if taux < 100],
-                key=lambda x: x[1]
-            )[:7]
-
-            if colonnes_nulles:
-                for col, taux in colonnes_nulles:
-                    pourcentage_null = round(100 - taux, 2)
-                    item = QListWidgetItem(f"{col}: {pourcentage_null}% nulles")
-                    item.setToolTip(f"Colonne: {col}\nValeurs nulles: {pourcentage_null}%")
-                    list_null.addItem(item)
-            else:
-                item = QListWidgetItem("Aucune colonne incomplète")
-                item.setForeground(QColor("#27ae60"))
-                list_null.addItem(item)
-
-            layout.addWidget(list_null)
 
         # Bouton d'action
         bouton = cree_button("Table des colonnes", "display.svg", 200, 25)
         bouton.setObjectName("btn_orange")
         bouton.clicked.connect(lambda: self.ouvrir_table_colonnes(stats))
         layout.addWidget(bouton)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         return card
 
@@ -277,7 +277,7 @@ class StatisticsView(QWidget):
 
 
 
-        bouton = cree_button("Voir ", "line.svg", 160, 25)
+        bouton = cree_button("Voir ", "line.svg", 200, 25)
         bouton.clicked.connect(self.popup_selection_colonnes_depuis_schema)
         bouton.setObjectName("btn_green")
         layout.addWidget(bouton)
@@ -289,8 +289,8 @@ class StatisticsView(QWidget):
             QMessageBox.warning(self, "Avertissement", "Aucun schéma disponible. Importez d'abord les fichiers.")
             return
 
-        # Correction ici : on suppose que self.schemas est une liste de chaînes (noms de colonnes)
-        colonnes = list(set(self.schemas))
+        # Correction : self.schemas est un dictionnaire, on prend les clés (noms des colonnes)
+        colonnes = list(self.schemas.keys())
 
         dialog = ColumnSelectionDialog(colonnes, colonnes[:5])
 
@@ -299,17 +299,21 @@ class StatisticsView(QWidget):
             if colonnes_choisies:
                 self.afficher_apercu_par_colonnes(colonnes_choisies)
 
+
+
     def afficher_apercu_par_colonnes(self, colonnes):
         if not hasattr(self, 'apercu_dataframe') or self.apercu_dataframe is None:
             QMessageBox.warning(self, "Erreur", "Aucune donnée chargée pour l'aperçu.")
             return
 
         try:
+
             df = self.apercu_dataframe
             if not isinstance(df, pl.DataFrame):
                 QMessageBox.critical(self, "Erreur", "Les données ne sont pas un DataFrame Polars valide.")
                 return
 
+            # Filtrer uniquement les colonnes valides
             colonnes_valides = [col for col in colonnes if col in df.columns]
             if not colonnes_valides:
                 QMessageBox.information(self, "Colonnes non valides",
@@ -317,12 +321,21 @@ class StatisticsView(QWidget):
                 return
 
             df_filtré = df.select(colonnes_valides)
+
+            # Conversion des colonnes complexes en chaînes lisibles
+            for col in colonnes_valides:
+                try:
+                    df_filtré = df_filtré.with_columns(
+                        pl.col(col).map_elements(safe_json_convert, return_dtype=pl.Utf8).alias(col)
+                    )
+                except Exception as e:
+                    print(f"Erreur conversion colonne {col} : {e}")
+
+            # Affichage de l'aperçu filtré
             self.afficher_apercu(df_filtré)
 
         except Exception as e:
             print(f"Erreur lors de l'affichage d'aperçu filtré : {e}")
-
-
 
     def mettre_a_jour_colonnes_visibles(self, colonnes: list[str]):
         if not hasattr(self, 'apercu_dataframe'):
@@ -356,7 +369,8 @@ class StatisticsView(QWidget):
         self.percent_doublons_label.setObjectName("percent_label_red_large")
         layout.addWidget(self.percent_doublons_label)
 
-        bouton = cree_button("Voir les doublons", "duplica.svg", 160, 25)
+
+        bouton = cree_button("Voir les doublons", "duplica.svg", 200, 25)
         bouton.clicked.connect(self.afficher_popup_doublons)
         bouton.setObjectName("btn_red")
         layout.addWidget(bouton)
@@ -371,8 +385,14 @@ class StatisticsView(QWidget):
         if self.number_of_columns_label:
             self.number_of_columns_label.setText(str(len(set(column_list))))
 
-    def recevoir_schemas(self, schemas: list):
-        self.schemas = schemas
+    def recevoir_schemas(self, schemas: dict):
+        if hasattr(schemas, 'to_dict'):
+            # Si c'est un Schema Polars, on convertit
+            self.schemas = schemas.to_dict()
+        elif isinstance(schemas, dict):
+            self.schemas = schemas
+        else:
+            self.schemas = {}
         print(f"Schémas reçus : {self.schemas}")
 
     def ouvrir_schema_viewer(self):
@@ -383,8 +403,9 @@ class StatisticsView(QWidget):
             )
             return
 
-        liste_colonnes = self.schemas
-        popup = SchemaViewerPopup(liste_colonnes, self)
+        # Correction : on passe les schémas sous forme de paires (colonne, type)
+
+        popup = SchemaViewerPopup(self.schemas, self)
         popup.exec()
 
     def size_imported(self, file_paths: List[str]):
@@ -403,8 +424,17 @@ class StatisticsView(QWidget):
             self.size_of_files_label.setText(size_str)
 
     def afficher_apercu(self, df):
+        # Convertir toutes les colonnes en chaînes lisibles
+        for col in df.columns:
+            try:
+                df= df.with_columns(
+                    pl.col(col).map_elements(safe_json_convert, return_dtype=pl.Utf8).alias(col)
+                )
+            except Exception as e:
+                print(f"Erreur conversion colonne {col} : {e}")
+
+
         self.apercu_dataframe = df
-      # <-- Important pour permettre la sélection plus tard
 
         layout = self.right_container.layout()
 
@@ -423,61 +453,42 @@ class StatisticsView(QWidget):
         pourcentage_doublons, colonnes_doublons = self.detecter_colonnes_dupliquees(df)
         self.percent_doublons_label.setText(f"{pourcentage_doublons}% - {len(colonnes_doublons)} détectées")
 
+
+
     def create_apercu_table(self, df):
-
-
-        # Tente de convertir en DataFrame si ce n'est pas déjà
         if isinstance(df, list):
             try:
                 df = pl.from_dicts(df)
             except Exception:
-                label = QLabel("Erreur de conversion des données.")
-                label.setAlignment(Qt.AlignCenter)
-                label.setObjectName("no_data_center")
-                return label
-        elif not isinstance(df, pl.DataFrame):
-            label = QLabel("Type de données non supporté pour l'aperçu.")
-            label.setAlignment(Qt.AlignCenter)
-            label.setObjectName("no_data_center")
-            return label
+                return QLabel("Erreur de conversion des données.")
 
-        if df.is_empty():
+        if not isinstance(df, pl.DataFrame) or df.is_empty():
             label = QLabel("Aucune donnée à afficher.")
             label.setAlignment(Qt.AlignCenter)
             label.setObjectName("no_data_center")
             return label
 
-        try:
-            df = df.to_pandas()
-        except Exception:
-            label = QLabel("Impossible de convertir les données pour affichage.")
-            label.setAlignment(Qt.AlignCenter)
-            label.setObjectName("no_data_center")
-            return label
+        table = QTableView()
+        table.setItemDelegate(ComplexFieldDelegate())
+        self.model = FilteredData(df)
+        table.setModel(self.model)
+        table.setItemDelegate(ComplexFieldDelegate())
 
-        nb_rows = min(100, len(df))
-        nb_cols = min(10, len(df.columns))
-
-        table = QTableWidget(nb_rows, nb_cols)
-        table.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        table.setWordWrap(False)
         table.setAlternatingRowColors(True)
-
-        column_names = df.columns[:nb_cols].tolist()
-        table.setHorizontalHeaderLabels(column_names)
-
-        for row in range(nb_rows):
-            for col in range(nb_cols):
-                value = str(df.iloc[row, col])
-                item = QTableWidgetItem(value)
-                item.setFlags(item.flags() & ~Qt.ItemIsEditable)
-                table.setItem(row, col, item)
-
-        # Configuration de la table
+        table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
         table.horizontalHeader().setStretchLastSection(True)
-        table.verticalHeader().setVisible(False)
-        table.setShowGrid(True)
-        table.setGridStyle(Qt.SolidLine)
+        table.resizeColumnsToContents()
+        table.resizeRowsToContents()
 
+        # double-clic pour voir valeur complète
+        table.doubleClicked.connect(
+            lambda index: self.afficher_cellule_complete(
+                str(self.model._df.get_column(self.model._df.columns[index.column()])[index.row()])
+            )
+        )
+
+        self.table = table
         return table
 
     def update_null_column_card(self, fichiers: List[str]):
@@ -561,7 +572,7 @@ class StatisticsView(QWidget):
         except Exception:
             return 0.0, []
 
-        from collections import Counter
+
         counts = Counter(colonnes)
         doublons = [col for col, count in counts.items() if count > 1]
 
@@ -658,6 +669,15 @@ class StatisticsView(QWidget):
         except Exception as e:
             QMessageBox.critical(self, "Erreur", f"Erreur lors de l'affichage des doublons :\n{e}")
 
+    def afficher_cellule_complete(self, valeur: str):
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Contenu complet")
+        layout = QVBoxLayout(dialog)
 
+        text_edit = QTextEdit()
+        text_edit.setReadOnly(True)
+        text_edit.setPlainText(valeur)
+        layout.addWidget(text_edit)
 
-
+        dialog.resize(600, 300)
+        dialog.exec()

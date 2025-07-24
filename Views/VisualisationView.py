@@ -17,19 +17,52 @@ from Utils.Load_Qss import load_qss
 from Utils.Show_Message import show_message
 from Utils.decode_json_columns import decode_json_columns
 
+import json
+import polars as pl
+import json
+import polars as pl
 
 def safe_json_convert(val):
-    """Convertit tout objet complexe en JSON lisible pour l'affichage."""
+    """Convertit un objet complexe ou Polars (List/Struct) en chaîne lisible."""
     try:
-        if isinstance(val, (dict, list, tuple)):
-            return json.dumps(val, ensure_ascii=False)
-        elif hasattr(val, 'to_list'):
+        if val is None:
+            return "None"
+
+        if isinstance(val, pl.Series):
             return json.dumps(val.to_list(), ensure_ascii=False)
-        elif hasattr(val, '__iter__') and not isinstance(val, str):
+
+        if isinstance(val, dict):
+            return json.dumps({k: safe_json_convert(v) for k, v in val.items()}, ensure_ascii=False)
+
+        if isinstance(val, list):
+            return json.dumps([safe_json_convert(v) for v in val], ensure_ascii=False)
+
+        if hasattr(val, "struct_field_names"):
+            return json.dumps({k: safe_json_convert(getattr(val, k)) for k in val.struct_field_names()}, ensure_ascii=False)
+
+        if hasattr(val, "to_list"):
+            return json.dumps(val.to_list(), ensure_ascii=False)
+
+        if hasattr(val, "__iter__") and not isinstance(val, str):
             return json.dumps(list(val), ensure_ascii=False)
+
         return str(val)
+
     except Exception as e:
         return f"<erreur: {e}>"
+
+def nettoyer_dataframe(df: pl.DataFrame) -> pl.DataFrame:
+    """Applique safe_json_convert à chaque cellule du DataFrame pour affichage dans QTableView."""
+    for col in df.columns:
+        try:
+            if df[col].dtype in (pl.Struct, pl.List):
+                df = df.with_columns(pl.col(col).apply(safe_json_convert).alias(col))
+            else:
+                df = df.with_columns(pl.col(col).map_elements(safe_json_convert).alias(col))
+        except Exception as e:
+            print(f"Erreur dans la conversion de {col} : {e}")
+    return df
+
 
 
 class VisualisationView(QWidget):
@@ -375,7 +408,7 @@ class VisualisationView(QWidget):
         for col in df.columns:
             try:
                 df = df.with_columns(
-                    pl.col(col).map_elements(safe_json_convert).alias(col)
+                    pl.col(col).map_elements(safe_json_convert, return_dtype=pl.Utf8).alias(col)
                 )
             except Exception as e:
                 print(f"Erreur conversion colonne {col} : {e}")

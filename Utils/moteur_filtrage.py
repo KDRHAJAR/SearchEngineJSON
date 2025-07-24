@@ -295,7 +295,7 @@ def moteur_filtrage(files: list[str], filtres: list[dict]):
         ignore_errors=True,
         schema=schema
     )
-
+    print(lz.filter(expr).explain())
     return lz.filter(expr).head(100).collect(
         type_coercion=True,
         engine="streaming",
