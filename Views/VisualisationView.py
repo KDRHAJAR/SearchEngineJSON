@@ -106,6 +106,7 @@ class VisualisationView(QWidget):
     def create_header_section(self):
         """Crée la section d'en-tête avec titre et sous-titre"""
         header_container = QWidget()
+        header_container.setStyleSheet("background-color: white;")
         header_layout = QVBoxLayout()
         header_layout.setContentsMargins(0, 0, 0, 0)
         header_layout.setSpacing(8)
@@ -178,6 +179,7 @@ class VisualisationView(QWidget):
 
         # Titre des stats
         stats_title = QLabel("Statistiques")
+        stats_container.setStyleSheet("background-color: white;")
         stats_title.setStyleSheet("""
             QLabel {
                 color: #495057;

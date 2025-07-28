@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>rapport_tests.xml</title>
+    <style type="text/css">
+        body {
+    background-color: white;
+    padding-bottom: 20em;
+    margin: 0;
+    min-height: 15cm;
+}
+
+h1, h2, h3, h4, h5, h6, h7 {
+    font-family: sans-serif;
+}
+
+h1 {
+    background-color: #007acc;
+    color: white;
+    padding: 3mm;
+    margin-top: 0;
+    margin-bottom: 1mm;
+}
+
+.footer {
+    font-style: italic;
+    font-size: small;
+    text-align: right;
+    padding: 1em;
+}
+
+.testsuite {
+    padding-bottom: 2em;
+    margin-left: 1em;
+}
+
+.proplist {
+    width: 100%;
+    margin-bottom: 2em;
+    border-collapse: collapse;
+    border: 1px solid grey;
+}
+
+.proplist th {
+    background-color: silver;
+    width: 5em;
+    padding: 2px;
+    padding-right: 1em;
+    text-align: left;
+}
+
+.proplist td {
+    padding: 2px;
+    word-break: break-all;
+}
+
+.index-table {
+    width: 90%;
+    margin-left: 1em;
+}
+
+.index-table td {
+    vertical-align: top;
+    max-width: 200px;
+    word-wrap: break-word;
+}
+
+.failure-index {
+
+}
+
+.toc {
+    margin-bottom: 2em;
+    font-family: monospace;
+}
+
+.stdio, pre {
+    min-height: 1em;
+    background-color: #1e1e1e;
+    color: silver;
+    padding: 0.5em;
+}
+.tdpre {
+    background-color: #1e1e1e;
+}
+
+.test {
+    margin-left: 0.5cm;
+}
+
+.toc {
+    list-style: none;
+}
+
+.toc li.outcome {
+    list-style: none;
+}
+
+.toc li.outcome::before {
+    content: "\2022";
+    color: black;
+    font-weight: bold;
+    display: inline-block;
+    width: 1.27em;
+    margin-left: -1.27em;
+    font-size: 1.2em;
+}
+
+.toc li.outcome-failed {
+    background-color: lightcoral;
+}
+
+.toc li.outcome-failed::before {
+    color: red;
+}
+
+.toc li.outcome-passed::before {
+    color: green;
+}
+
+.toc li.outcome-skipped::before {
+    color: orange;
+}
+
+.testcases .outcome {
+    border-left: 1em;
+    padding: 2px;
+}
+
+.testcases .outcome-failed {
+    border-left: 1em solid lightcoral;
+}
+
+
+.outcome-passed {
+    border-left: 1em solid lightgreen;
+}
+
+.outcome-skipped {
+    border-left: 1em dotted silver;
+}
+
+.testcases .outcome-passed {
+    border-left: 1em solid lightgreen;
+}
+
+.testcases .outcome-skipped {
+    border-left: 1em solid #FED8B1;
+}
+
+.stats-table {
+}
+
+.stats-table td {
+    min-width: 4em;
+    text-align: right;
+}
+
+.stats-table .failed {
+    background-color: lightcoral;
+}
+
+.stats-table .passed {
+    background-color: lightgreen;
+}
+
+.matrix-table {
+    table-layout: fixed;
+    border-spacing: 0;
+    width: available;
+    margin-left: 1em;
+}
+
+.matrix-table td {
+    vertical-align: center;
+}
+
+.matrix-table td:last-child {
+    width: 0;
+}
+
+.matrix-table tr:hover {
+    background-color: yellow;
+}
+
+.matrix-axis-name {
+    white-space: nowrap;
+    padding-right: 0.5em;
+    border-left: 1px solid black;
+    border-top: 1px solid black;
+    text-align: right;
+}
+
+.matrix-axis-line {
+    border-left: 1px solid black;
+    width: 0.5em;
+}
+
+.matrix-classname {
+    text-align: left;
+    width: 100%;
+    border-top: 2px solid grey;
+    border-bottom: 1px solid silver;
+}
+
+.matrix-casename {
+    text-align: left;
+    font-weight: normal;
+    font-style: italic;
+    padding-left: 1em;
+    border-bottom: 1px solid silver;
+}
+
+.matrix-result {
+    display: block;
+    width: 1em;
+    text-align: center;
+    padding: 1mm;
+    margin: 0;
+}
+
+.matrix-result-combined {
+    white-space: nowrap;
+    padding-right: 0.2em;
+    text-align: right;
+}
+
+.matrix-result-failed {
+    background-color: lightcoral;
+}
+
+.matrix-result-passed {
+    background-color: lightgreen;
+}
+
+.matrix-result-skipped {
+    background-color: lightyellow;
+}
+
+.matrix-even {
+    background-color: lightgray;
+}
+    </style>
+</head>
+<body>
+    
+<h1>
+    Test Report : rapport_tests.xml
+</h1>
+
+
+<a id="toc"></a>
+<table class="index-table">
+    <tr>
+        <td>
+            <ul class="toc">
+            
+                
+                <li>Test.Configuration.test_sauvegarde
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#57510713-9ea6-468e-a117-3dbd82634aea">test_save_valid_data</a></li>
+                    
+                    <li class="outcome outcome-failed"><a href="#8811ff8e-9dd2-4450-a24a-275b9c35d274">test_save_empty_fields</a></li>
+                    
+                    <li class="outcome outcome-failed"><a href="#88834cae-4e20-4660-a7af-22631f943125">test_save_and_reload</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Configuration.test_upload_config_echec
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#e954188e-766d-45c9-b512-f3d046362183">test_upload_invalid_config</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Configuration.test_upload_valid_config
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#b862e20b-652f-41a9-a616-09d0b88b5e2b">test_upload_config_success</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Filter.test_apply_filtre
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#397b275b-0490-4c68-8053-49005bfd83f1">test_on_apply_clicked_empty_model_filter</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#45cec308-13b2-458a-8756-8f235df988e4">test_apply_clicked_after_file_import</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Filter.test_import_valid_filter_file
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#0cbfec4b-9bf2-4fbc-ac2a-fc00ec4963b9">test_import_valid_filter_file</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Filter.test_invalid_data_entry_blocked
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#3b1c3c5a-09e3-48e7-ba03-b2e55096ae47">test_invalid_input_blocked_by_validator</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Filter.test_save_filter
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#682fa2d1-7977-4bb2-a2a8-d3dc3e35feca">test_save_filter_when_file_does_not_exist</a></li>
+                    
+                    <li class="outcome outcome-failed"><a href="#0396ce37-2c70-43a7-bd81-1e5318f27e81">test_save_filter_when_file_exists</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Filter.test_save_invalid_data
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#b5e7b145-7f94-4745-8bf7-73f163aad7aa">test_save_invalid_data</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_1_nombre_valide_emet_signal
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#598d0f82-2d78-4e70-8cdb-3e8e6901700c">test_nombre_valide_emet_signal[1]</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#b862a4b2-1909-4948-9251-77fa4756bf0c">test_nombre_valide_emet_signal[2000]</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_2_nombre_0
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#f360299b-be55-4ad5-8ca2-8cd0c451fbc9">test_nombre_0</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_3_taille_valide_emet_signal
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#fe9e39fa-be01-4058-bcb8-5c1f68c28f50">test_taille_valide_emet_signal[1]</a></li>
+                    
+                    <li class="outcome outcome-passed"><a href="#484dda3a-2569-429e-9af1-49092501ce34">test_taille_valide_emet_signal[1000]</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_4_taille_1001
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#65754013-4106-4fda-8a6e-93d98a35bb96">test_taille_1001</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_5_import_fichier_valide
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#f3c8618d-8c97-419e-9312-2ee1c9112084">test_import_fichier_valide_45mb</a></li>
+                    
+                    <li class="outcome outcome-failed"><a href="#41d0de03-73a5-42e0-b310-96719a83aeef">test_import_taille_depassee</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Import.test_6_import_taille_depassee
+                <ul>
+                    
+                    <li class="outcome outcome-failed"><a href="#024d9f4a-ba0e-4441-83f2-d4d0dd58e5f2">test_import_taille_depassee</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Non_fonctionnel.Test_Demarage
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#d72e60e5-9199-4771-ba7c-70787fb1b358">test_startup_speed</a></li>
+                    
+                </ul>
+                </li>
+                
+                <li>Test.Non_fonctionnel.Test_Memory
+                <ul>
+                    
+                    <li class="outcome outcome-passed"><a href="#784bf48f-9fa2-4e90-8653-39971316e7e0">test_memory_usage_on_startup</a></li>
+                    
+                </ul>
+                </li>
+                
+            
+            </ul>
+        </td>
+        <td class="failure-index">
+            <ul class="toc">
+            
+                
+                    
+                    
+                    <li><a href="#57510713-9ea6-468e-a117-3dbd82634aea">[F] Test.Configuration.test_sauvegarde : test_save_valid_data</a></li>
+                    
+                    
+                    
+                    <li><a href="#8811ff8e-9dd2-4450-a24a-275b9c35d274">[F] Test.Configuration.test_sauvegarde : test_save_empty_fields</a></li>
+                    
+                    
+                    
+                    <li><a href="#88834cae-4e20-4660-a7af-22631f943125">[F] Test.Configuration.test_sauvegarde : test_save_and_reload</a></li>
+                    
+                    
+                
+                    
+                    
+                    <li><a href="#e954188e-766d-45c9-b512-f3d046362183">[F] Test.Configuration.test_upload_config_echec : test_upload_invalid_config</a></li>
+                    
+                    
+                
+                    
+                    
+                    <li><a href="#b862e20b-652f-41a9-a616-09d0b88b5e2b">[F] Test.Configuration.test_upload_valid_config : test_upload_config_success</a></li>
+                    
+                    
+                
+                    
+                    
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    <li><a href="#3b1c3c5a-09e3-48e7-ba03-b2e55096ae47">[F] Test.Filter.test_invalid_data_entry_blocked : test_invalid_input_blocked_by_validator</a></li>
+                    
+                    
+                
+                    
+                    
+                    <li><a href="#682fa2d1-7977-4bb2-a2a8-d3dc3e35feca">[F] Test.Filter.test_save_filter : test_save_filter_when_file_does_not_exist</a></li>
+                    
+                    
+                    
+                    <li><a href="#0396ce37-2c70-43a7-bd81-1e5318f27e81">[F] Test.Filter.test_save_filter : test_save_filter_when_file_exists</a></li>
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                    
+                    
+                
+                    
+                    
+                    <li><a href="#f360299b-be55-4ad5-8ca2-8cd0c451fbc9">[F] Test.Import.test_2_nombre_0 : test_nombre_0</a></li>
+                    
+                    
+                
+                    
+                    
+                    
+                    
+                    
+                
+                    
+                    
+                    <li><a href="#65754013-4106-4fda-8a6e-93d98a35bb96">[F] Test.Import.test_4_taille_1001 : test_taille_1001</a></li>
+                    
+                    
+                
+                    
+                    
+                    
+                    
+                    <li><a href="#41d0de03-73a5-42e0-b310-96719a83aeef">[F] Test.Import.test_5_import_fichier_valide : test_import_taille_depassee</a></li>
+                    
+                    
+                
+                    
+                    
+                    <li><a href="#024d9f4a-ba0e-4441-83f2-d4d0dd58e5f2">[F] Test.Import.test_6_import_taille_depassee : test_import_taille_depassee</a></li>
+                    
+                    
+                
+                    
+                    
+                    
+                
+                    
+                    
+                    
+                
+            
+            </ul>
+        </td>
+    </tr>
+</table>
+
+
+
+    <div class="testsuite">
+        <h2>Test Suite: pytest</h2>
+        <a id="77887afd-c1fd-4351-b8fa-b5aaf65c3be5"></a>
+        
+        
+        <h3>Results</h3>
+        <table class="proplist">
+            <tr>
+                <th>Duration</th><td>15.25 sec</td>
+            </tr>
+            <tr>
+                <th>Tests</th><td>23</td>
+            </tr>
+            <tr>
+                <th>Failures</th><td>12</td>
+            </tr>
+        </table>
+
+        <div class="testclasses">
+            <h3>Tests</h3>
+            
+            <div class="testclass">
+                <h4>Test.Configuration.test_sauvegarde</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="57510713-9ea6-468e-a117-3dbd82634aea"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_valid_data</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>4.09 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>AssertionError: assert 123 == &#39;123&#39;</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AFF4E90&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9B096FC0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFC5A90&gt;
+tmp_path = WindowsPath(&#39;C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-69/test_save_valid_data0&#39;)
+
+    def test_save_valid_data(monkeypatch, get_vue, qtbot, tmp_path):
+        &#34;&#34;&#34;
+        Cas 1 : Entrer des valeurs valides et vérifier que le fichier est créé avec le bon contenu.
+        &#34;&#34;&#34;
+        config_view = get_vue(&#34;configuration&#34;)
+        qtbot.addWidget(config_view)
+    
+    
+        config_view.size_max_file.setText(&#34;123&#34;)
+        config_view.number_max_files.setText(&#34;456&#34;)
+    
+    
+        save_path = Path(&#34;../DataSet&#34;)  / &#34;config_saved.json&#34;
+        monkeypatch.setattr(QFileDialog, &#34;getSaveFileName&#34;, lambda *a, **kw: (str(save_path), &#34;&#34;))
+    
+    
+        config_view.save_config()
+    
+    
+        assert save_path.exists(), &#34;Le fichier de configuration n&#39;a pas été créé.&#34;
+    
+    
+        with open(save_path, &#34;r&#34;, encoding=&#34;utf-8&#34;) as f:
+            data = json.load(f)
+    
+&gt;       assert data[&#34;size_max_file&#34;] == &#34;123&#34;
+E       AssertionError: assert 123 == &#39;123&#39;
+
+Test\Configuration\test_sauvegarde.py:36: AssertionError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="8811ff8e-9dd2-4450-a24a-275b9c35d274"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_empty_fields</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.23 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>TypeError: test_save_empty_fields.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument &#39;icon&#39;</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AE1F230&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9DCECAE0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AF17750&gt;
+
+    def test_save_empty_fields(monkeypatch, get_vue, qtbot):
+        &#34;&#34;&#34;
+        Cas 2 : Laisser les champs vides et vérifier qu&#39;un message d&#39;erreur s&#39;affiche.
+        &#34;&#34;&#34;
+        config_view = get_vue(&#34;configuration&#34;)
+        qtbot.addWidget(config_view)
+    
+    
+        config_view.size_max_file.setText(&#34;&#34;)
+        config_view.number_max_files.setText(&#34;&#34;)
+    
+    
+        messages = []
+        def mock_show_message(title, text):
+            messages.append((title, text))
+    
+        monkeypatch.setattr(Views.ConfigurationView, &#34;show_message&#34;, mock_show_message)
+    
+    
+    
+&gt;       config_view.save_config()
+
+Test\Configuration\test_sauvegarde.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;Views.ConfigurationView.ConfigurationView(0x1bc9a33d0e0) at 0x000001BC9DCE0300&gt;
+
+    def save_config(self):
+        &#34;&#34;&#34;Version améliorée de la sauvegarde&#34;&#34;&#34;
+        size_text = self.size_max_file.text()
+        number_text = self.number_max_files.text()
+    
+        if not size_text or not number_text:
+&gt;           show_message(
+                title=&#34;Incomplete Configuration&#34;,
+                text=&#34;Please fill in all fields before saving.&#34;,
+                icon=QMessageBox.Icon.Warning,
+                parent=self
+            )
+E           TypeError: test_save_empty_fields.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument &#39;icon&#39;
+
+Views\ConfigurationView.py:440: TypeError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="88834cae-4e20-4660-a7af-22631f943125"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_and_reload</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>2.145 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>FileNotFoundError: [WinError 3] Le chemin d’accès spécifié est introuvable: &#39;C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_saved.json&#39;</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AF53890&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9DCECCC0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9DDA8050&gt;
+tmp_path = WindowsPath(&#39;C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-69/test_save_and_reload0&#39;)
+
+    def test_save_and_reload(monkeypatch, get_vue, qtbot, tmp_path):
+        &#34;&#34;&#34;
+        Cas 3 : Sauvegarder puis relire pour vérifier la cohérence des valeurs dans l&#39;UI.
+        &#34;&#34;&#34;
+        config_view = get_vue(&#34;configuration&#34;)
+        qtbot.addWidget(config_view)
+    
+    
+        config_view.size_max_file.setText(&#34;789&#34;)
+        config_view.number_max_files.setText(&#34;321&#34;)
+    
+    
+        save_path = Path(__file__).parent / &#34;DataSet&#34;  / &#34;config_saved.json&#34;
+        monkeypatch.setattr(QFileDialog, &#34;getSaveFileName&#34;, lambda *a, **kw: (str(save_path), &#34;&#34;))
+        config_view.save_config()
+    
+    
+        monkeypatch.setattr(QFileDialog, &#34;getOpenFileName&#34;, lambda *a, **kw: (str(save_path), &#34;&#34;))
+        config_view.upload_file()
+    
+    
+        assert config_view.size_max_file.text() == &#34;789&#34;
+        assert config_view.number_max_files.text() == &#34;321&#34;
+&gt;       os.remove(save_path)
+E       FileNotFoundError: [WinError 3] Le chemin d’accès spécifié est introuvable: &#39;C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_saved.json&#39;
+
+Test\Configuration\test_sauvegarde.py:89: FileNotFoundError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Configuration.test_upload_config_echec</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="e954188e-766d-45c9-b512-f3d046362183"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_upload_invalid_config</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.251 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>TypeError: test_upload_invalid_config.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument &#39;icon&#39;</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>self = &lt;Views.ConfigurationView.ConfigurationView(0x1bcb9619440) at 0x000001BC9DD72100&gt;
+
+    def upload_file(self):
+        &#34;&#34;&#34;Version améliorée du chargement de fichier avec émission de signaux&#34;&#34;&#34;
+        try:
+            contenu, fichier = open_json_file(self, &#34;Configuration&#34;)
+            if contenu is None:
+                return
+    
+            # Récupérer et valider les valeurs
+            size_raw = contenu.get(&#34;size_max_file&#34;, SIZE_MAX_FILE_DEFAULT)
+            number_raw = contenu.get(&#34;number_max_files&#34;, NUMBER_MAX_FILES_DEFAULT)
+    
+            size = int(size_raw)
+            number = int(number_raw)
+    
+            # Vérification des bornes
+            if not (1 &lt;= size &lt;= SIZE_MAX_FILE_LIMIT):
+&gt;               raise ValueError(f&#34;File size out of bounds: {size}&#34;)
+E               ValueError: File size out of bounds: 10000
+
+Views\ConfigurationView.py:408: ValueError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AF56F10&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9B097BA0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF5CD0&gt;
+
+    def test_upload_invalid_config(monkeypatch, get_vue, qtbot):
+    
+        data = {&#34;size_max_file&#34;: 10000, &#34;number_max_files&#34;: 456}
+    
+        invalid_file = Path(&#34;../DataSet&#34;) / &#34;bad_config.json&#34;
+        invalid_file.write_text(json.dumps(data), encoding=&#34;utf-8&#34;)
+    
+    
+        monkeypatch.setattr(QFileDialog, &#34;getOpenFileName&#34;, lambda *a, **kw: (str(invalid_file), &#34;&#34;))
+    
+        messages = []
+        def mock_show_message(title, text):
+            print(&#34;&gt;&gt; Message affiché :&#34;, title, text)
+            messages.append((title, text))
+    
+    
+        monkeypatch.setattr(Views.ConfigurationView, &#34;show_message&#34;, mock_show_message)
+    
+    
+        config_view = get_vue(&#34;configuration&#34;)
+        qtbot.addWidget(config_view)
+    
+    
+&gt;       config_view.upload_file()
+
+Test\Configuration\test_upload_config_echec.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;Views.ConfigurationView.ConfigurationView(0x1bcb9619440) at 0x000001BC9DD72100&gt;
+
+    def upload_file(self):
+        &#34;&#34;&#34;Version améliorée du chargement de fichier avec émission de signaux&#34;&#34;&#34;
+        try:
+            contenu, fichier = open_json_file(self, &#34;Configuration&#34;)
+            if contenu is None:
+                return
+    
+            # Récupérer et valider les valeurs
+            size_raw = contenu.get(&#34;size_max_file&#34;, SIZE_MAX_FILE_DEFAULT)
+            number_raw = contenu.get(&#34;number_max_files&#34;, NUMBER_MAX_FILES_DEFAULT)
+    
+            size = int(size_raw)
+            number = int(number_raw)
+    
+            # Vérification des bornes
+            if not (1 &lt;= size &lt;= SIZE_MAX_FILE_LIMIT):
+                raise ValueError(f&#34;File size out of bounds: {size}&#34;)
+            if not (1 &lt;= number &lt;= NUMBER_MAX_FILES_LIMIT):
+                raise ValueError(f&#34;Number of files out of bounds: {number}&#34;)
+    
+            # Mise à jour des champs
+            self.size_max_file.setText(str(size))
+            self.number_max_files.setText(str(number))
+    
+            # Émettre les signaux une fois les valeurs chargées
+            self.configSizeSignal.emit(size)
+            self.configNumberSignal.emit(number)
+    
+            show_message(
+                title=&#34;Configuration Loaded&#34;,
+                text=f&#34;Configuration successfully loaded from:\n{os.path.basename(fichier)}&#34;,
+                parent=self
+            )
+    
+        except Exception as e:
+&gt;           show_message(
+                title=&#34;Error&#34;,
+                text=f&#34;Error loading configuration file:\n{str(e)}&#34;,
+                icon=QMessageBox.Icon.Critical,
+                parent=self
+            )
+E           TypeError: test_upload_invalid_config.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument &#39;icon&#39;
+
+Views\ConfigurationView.py:427: TypeError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Configuration.test_upload_valid_config</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="b862e20b-652f-41a9-a616-09d0b88b5e2b"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_upload_config_success</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.006 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>FileNotFoundError: [Errno 2] No such file or directory: &#39;C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_valid.json&#39;</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AF567A0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9DCED800&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF6190&gt;
+tmp_path = WindowsPath(&#39;C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-69/test_upload_config_success0&#39;)
+
+    def test_upload_config_success(monkeypatch, get_vue, qtbot, tmp_path):
+    
+        data = {
+            &#34;size_max_file&#34;: 1000,     # valeur max autorisée (cohérente avec SIZE_MAX_FILE_LIMIT)
+            &#34;number_max_files&#34;: 456    # valeur arbitraire valide
+        }
+        test_file = Path(__file__).parent / &#34;DataSet&#34;  / &#34;config_valid.json&#34;
+&gt;       test_file.write_text(json.dumps(data), encoding=&#34;utf-8&#34;)
+
+Test\Configuration\test_upload_valid_config.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:555: in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+..\..\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py:651: in write_text
+    with self.open(mode=&#39;w&#39;, encoding=encoding, errors=errors, newline=newline) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath(&#39;C:/Users/h.kdidar/Onepoint/the_one_to_rule_them_all_v2/Test/Configuration/DataSet/config_valid.json&#39;), mode = &#39;w&#39;, buffering = -1, encoding = &#39;utf-8&#39;, errors = None, newline = None
+
+    def open(self, mode=&#39;r&#39;, buffering=-1, encoding=None,
+             errors=None, newline=None):
+        &#34;&#34;&#34;
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        &#34;&#34;&#34;
+        if &#34;b&#34; not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: &#39;C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_valid.json&#39;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:537: FileNotFoundError</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Filter.test_apply_filtre</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="397b275b-0490-4c68-8053-49005bfd83f1"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_on_apply_clicked_empty_model_filter</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.191 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="45cec308-13b2-458a-8756-8f235df988e4"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_apply_clicked_after_file_import</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>2.26 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Filter.test_import_valid_filter_file</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="0cbfec4b-9bf2-4fbc-ac2a-fc00ec4963b9"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_import_valid_filter_file</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.214 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Filter.test_invalid_data_entry_blocked</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="3b1c3c5a-09e3-48e7-ba03-b2e55096ae47"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_invalid_input_blocked_by_validator</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.213 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>AttributeError: &#39;PySide6.QtWidgets.QComboBox&#39; object has no attribute &#39;setText&#39;. Did you mean: &#39;itemText&#39;?</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AFF1750&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF1A50&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E4180&gt;
+
+    def test_invalid_input_blocked_by_validator(monkeypatch, qtbot, get_vue):
+        &#34;&#34;&#34;Test que le validateur empêche de saisir un nombre dans &#39;Nom&#39;.&#34;&#34;&#34;
+    
+        filter_view = get_vue(&#34;filter&#34;)
+        qtbot.addWidget(filter_view)
+    
+    
+        filter_view.model._data = [[&#34;AND&#34;, &#34;&#34;, &#34;Equal&#34;, &#34;Clarins&#34;, &#34;On&#34;]]
+        filter_view.model.layoutChanged.emit()
+    
+    
+        index_nom = filter_view.model.index(0, 1)
+    
+    
+        delegate = filter_view.table.itemDelegate(index_nom)
+    
+        editor = delegate.createEditor(filter_view, None, index_nom)
+    
+        qtbot.addWidget(editor)
+    
+    
+&gt;       editor.setText(&#34;12345&#34;)
+E       AttributeError: &#39;PySide6.QtWidgets.QComboBox&#39; object has no attribute &#39;setText&#39;. Did you mean: &#39;itemText&#39;?
+
+Test\Filter\test_invalid_data_entry_blocked.py:28: AttributeError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Filter.test_save_filter</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="682fa2d1-7977-4bb2-a2a8-d3dc3e35feca"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_filter_when_file_does_not_exist</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.215 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>AssertionError: Le fichier n&#39;a pas été créé.
+assert False
+ +  where False = exists()
+ +    where exists = WindowsPath(&#39;../DataSet/filter_saved_test1.json&#39;).exists</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9B06EE40&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF2150&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E4680&gt;
+
+    def test_save_filter_when_file_does_not_exist(monkeypatch, qtbot, get_vue):
+        &#34;&#34;&#34;Test sauvegarde quand le fichier n&#39;existe pas.&#34;&#34;&#34;
+    
+        # Monkeypatch pour désactiver show_message et QMessageBox.information
+        monkeypatch.setattr(Views.FilterView, &#34;show_message&#34;, lambda *args, **kwargs: None)
+        monkeypatch.setattr(Utils.Save_Data, &#34;show_message&#34;, lambda *args, **kwargs: None)
+        monkeypatch.setattr(QMessageBox, &#34;information&#34;, lambda *args, **kwargs: None)
+    
+        filter_view = get_vue(&#34;filter&#34;)
+        qtbot.addWidget(filter_view)
+    
+    
+        filter_view.model._data = [
+            [&#34;AND&#34;, &#34;Brand&#34;, &#34;Equal&#34;, &#34;Clarins&#34;, &#34;On&#34;],
+            [&#34;OR&#34;, &#34;Category&#34;, &#34;Contains&#34;, &#34;Beauty&#34;, &#34;Off&#34;]
+        ]
+        filter_view.model.layoutChanged.emit()
+    
+        save_path = Path(&#34;../DataSet&#34;) / &#34;filter_saved_test1.json&#34;
+    
+        # assurer que le fichier n&#39;existe pas au début
+        if save_path.exists():
+            os.remove(save_path)
+    
+        monkeypatch.setattr(QFileDialog, &#34;getSaveFileName&#34;, lambda *args, **kwargs: (str(save_path), &#34;&#34;))
+    
+        filter_view.save()
+    
+&gt;       assert save_path.exists(), &#34;Le fichier n&#39;a pas été créé.&#34;
+E       AssertionError: Le fichier n&#39;a pas été créé.
+E       assert False
+E        +  where False = exists()
+E        +    where exists = WindowsPath(&#39;../DataSet/filter_saved_test1.json&#39;).exists
+
+Test\Filter\test_save_filter.py:40: AssertionError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="0396ce37-2c70-43a7-bd81-1e5318f27e81"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_filter_when_file_exists</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.201 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>assert 0 == 2
+ +  where 0 = len([])</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9B06F5C0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9B06F6B0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E4860&gt;
+
+    def test_save_filter_when_file_exists(monkeypatch, qtbot, get_vue):
+        &#34;&#34;&#34;Test sauvegarde quand le fichier existe déjà.&#34;&#34;&#34;
+    
+        # Monkeypatch pour désactiver show_message, QMessageBox.information
+        monkeypatch.setattr(Views.FilterView, &#34;show_message&#34;, lambda *args, **kwargs: None)
+        monkeypatch.setattr(Utils.Save_Data, &#34;show_message&#34;, lambda *args, **kwargs: None)
+        monkeypatch.setattr(QMessageBox, &#34;information&#34;, lambda *args, **kwargs: None)
+    
+        # Monkeypatch QMessageBox question pour simuler que l&#39;utilisateur clique &#34;Yes&#34;
+        monkeypatch.setattr(QMessageBox, &#34;question&#34;, lambda *args, **kwargs: QMessageBox.StandardButton.Yes)
+    
+        filter_view = get_vue(&#34;filter&#34;)
+        qtbot.addWidget(filter_view)
+    
+        # Données de test
+        filter_view.model._data = [
+            [&#34;AND&#34;, &#34;Brand&#34;, &#34;Equal&#34;, &#34;Clarins&#34;, &#34;On&#34;],
+            [&#34;OR&#34;, &#34;Category&#34;, &#34;Contains&#34;, &#34;Beauty&#34;, &#34;Off&#34;]
+        ]
+        filter_view.model.layoutChanged.emit()
+    
+        save_path = Path(&#34;../DataSet&#34;) / &#34;filter_saved_test2.json&#34;
+    
+        # Créer le fichier avant la sauvegarde pour simuler qu&#39;il existe déjà
+        save_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(save_path, &#34;w&#34;, encoding=&#34;utf-8&#34;) as f:
+            json.dump([], f)
+    
+        monkeypatch.setattr(QFileDialog, &#34;getSaveFileName&#34;, lambda *args, **kwargs: (str(save_path), &#34;&#34;))
+    
+        filter_view.save()
+    
+        assert save_path.exists(), &#34;Le fichier n&#39;a pas été sauvegardé après confirmation.&#34;
+    
+        with open(save_path, &#34;r&#34;, encoding=&#34;utf-8&#34;) as f:
+            data = json.load(f)
+    
+&gt;       assert len(data) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+Test\Filter\test_save_filter.py:86: AssertionError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Filter.test_save_invalid_data</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="b5e7b145-7f94-4745-8bf7-73f163aad7aa"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_save_invalid_data</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.221 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_1_nombre_valide_emet_signal</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="598d0f82-2d78-4e70-8cdb-3e8e6901700c"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_nombre_valide_emet_signal[1]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.199 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="b862a4b2-1909-4948-9251-77fa4756bf0c"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_nombre_valide_emet_signal[2000]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.219 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_2_nombre_0</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="f360299b-be55-4ad5-8ca2-8cd0c451fbc9"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_nombre_0</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.204 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>AssertionError: expected call not found.
+Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Nombre invalide&#39;, &#39;Le nombre maximal de fichiers doit être entre 1 et 2000.&#39;)
+  Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Invalid Input&#39;, &#39;Number of files must be between 1 and 4000.&#39;)
+
+pytest introspection follows:
+
+Args:
+assert (&lt;Views.Confi... 1 and 4000.&#39;) == (&lt;Views.Confi...e 1 et 2000.&#39;)
+  
+  At index 1 diff: &#39;Invalid Input&#39; != &#39;Nombre invalide&#39;
+  Use -v to get more diff</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>self = &lt;MagicMock name=&#39;warning&#39; id=&#39;1910091138784&#39;&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Nombre invalide&#39;, &#39;Le nombre maximal de fichiers doit être entre 1 et 2000.&#39;)
+kwargs = {}, expected = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Nombre invalide&#39;, &#39;Le nombre maximal de fichiers doit être entre 1 et 2000.&#39;)
+actual = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Invalid Input&#39;, &#39;Number of files must be between 1 and 4000.&#39;)
+_error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;._error_message at 0x000001BCBA4E7060&gt;, cause = None
+
+    def assert_called_with(self, /, *args, **kwargs):
+        &#34;&#34;&#34;assert that the last call was made with the specified arguments.
+    
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock.&#34;&#34;&#34;
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = &#39;not called.&#39;
+            error_message = (&#39;expected call not found.\nExpected: %s\n  Actual: %s&#39;
+                    % (expected, actual))
+            raise AssertionError(error_message)
+    
+        def _error_message():
+            msg = self._format_mock_failure_message(args, kwargs)
+            return msg
+        expected = self._call_matcher(_Call((args, kwargs), two=True))
+        actual = self._call_matcher(self.call_args)
+        if actual != expected:
+            cause = expected if isinstance(expected, Exception) else None
+&gt;           raise AssertionError(_error_message()) from cause
+E           AssertionError: expected call not found.
+E           Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Nombre invalide&#39;, &#39;Le nombre maximal de fichiers doit être entre 1 et 2000.&#39;)
+E             Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Invalid Input&#39;, &#39;Number of files must be between 1 and 4000.&#39;)
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py:977: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;MagicMock name=&#39;warning&#39; id=&#39;1910091138784&#39;&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Nombre invalide&#39;, &#39;Le nombre maximal de fichiers doit être entre 1 et 2000.&#39;)
+kwargs = {}
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        &#34;&#34;&#34;assert that the mock was called exactly once and that that call was
+        with the specified arguments.&#34;&#34;&#34;
+        if not self.call_count == 1:
+            msg = (&#34;Expected &#39;%s&#39; to be called once. Called %s times.%s&#34;
+                   % (self._mock_name or &#39;mock&#39;,
+                      self.call_count,
+                      self._calls_repr()))
+            raise AssertionError(msg)
+&gt;       return self.assert_called_with(*args, **kwargs)
+E       AssertionError: expected call not found.
+E       Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Nombre invalide&#39;, &#39;Le nombre maximal de fichiers doit être entre 1 et 2000.&#39;)
+E         Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Invalid Input&#39;, &#39;Number of files must be between 1 and 4000.&#39;)
+E       
+E       pytest introspection follows:
+E       
+E       Args:
+E       assert (&lt;Views.Confi... 1 and 4000.&#39;) == (&lt;Views.Confi...e 1 et 2000.&#39;)
+E         
+E         At index 1 diff: &#39;Invalid Input&#39; != &#39;Nombre invalide&#39;
+E         Use -v to get more diff
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py:989: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x000001BCBA4DC2F0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E67A0&gt;
+capture_number_signal = ([], &lt;function capture_number_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E6840&gt;), capture_size_signal = ([], &lt;function capture_size_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E68E0&gt;)
+
+&gt;   ???
+E   AssertionError: expected call not found.
+E   Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Nombre invalide&#39;, &#39;Le nombre maximal de fichiers doit être entre 1 et 2000.&#39;)
+E     Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, &#39;Invalid Input&#39;, &#39;Number of files must be between 1 and 4000.&#39;)
+E   
+E   pytest introspection follows:
+E   
+E   Args:
+E   assert (&lt;Views.Confi... 1 and 4000.&#39;) == (&lt;Views.Confi...e 1 et 2000.&#39;)
+E     
+E     At index 1 diff: &#39;Invalid Input&#39; != &#39;Nombre invalide&#39;
+E     Use -v to get more diff
+
+C:\Users\h.kdidar\Onepoint\Projet_Réel\Test\Import\test_2_nombre_0.py:33: AssertionError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_3_taille_valide_emet_signal</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="fe9e39fa-be01-4058-bcb8-5c1f68c28f50"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_taille_valide_emet_signal[1]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.217 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="484dda3a-2569-429e-9af1-49092501ce34"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_taille_valide_emet_signal[1000]</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.255 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_4_taille_1001</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="65754013-4106-4fda-8a6e-93d98a35bb96"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_taille_1001</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.195 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>AssertionError: expected call not found.
+Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Taille invalide&#39;, &#39;La taille maximale doit être entre 1 et 1000 Mo.&#39;)
+  Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Invalid Input&#39;, &#39;File size must be between 1 and 1000 MB.&#39;)
+
+pytest introspection follows:
+
+Args:
+assert (&lt;Views.Confi...and 1000 MB.&#39;) == (&lt;Views.Confi... et 1000 Mo.&#39;)
+  
+  At index 1 diff: &#39;Invalid Input&#39; != &#39;Taille invalide&#39;
+  Use -v to get more diff</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>self = &lt;MagicMock name=&#39;warning&#39; id=&#39;1909565715328&#39;&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Taille invalide&#39;, &#39;La taille maximale doit être entre 1 et 1000 Mo.&#39;), kwargs = {}
+expected = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Taille invalide&#39;, &#39;La taille maximale doit être entre 1 et 1000 Mo.&#39;)
+actual = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Invalid Input&#39;, &#39;File size must be between 1 and 1000 MB.&#39;)
+_error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;._error_message at 0x000001BCBA620220&gt;, cause = None
+
+    def assert_called_with(self, /, *args, **kwargs):
+        &#34;&#34;&#34;assert that the last call was made with the specified arguments.
+    
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock.&#34;&#34;&#34;
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = &#39;not called.&#39;
+            error_message = (&#39;expected call not found.\nExpected: %s\n  Actual: %s&#39;
+                    % (expected, actual))
+            raise AssertionError(error_message)
+    
+        def _error_message():
+            msg = self._format_mock_failure_message(args, kwargs)
+            return msg
+        expected = self._call_matcher(_Call((args, kwargs), two=True))
+        actual = self._call_matcher(self.call_args)
+        if actual != expected:
+            cause = expected if isinstance(expected, Exception) else None
+&gt;           raise AssertionError(_error_message()) from cause
+E           AssertionError: expected call not found.
+E           Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Taille invalide&#39;, &#39;La taille maximale doit être entre 1 et 1000 Mo.&#39;)
+E             Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Invalid Input&#39;, &#39;File size must be between 1 and 1000 MB.&#39;)
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py:977: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;MagicMock name=&#39;warning&#39; id=&#39;1909565715328&#39;&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Taille invalide&#39;, &#39;La taille maximale doit être entre 1 et 1000 Mo.&#39;), kwargs = {}
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        &#34;&#34;&#34;assert that the mock was called exactly once and that that call was
+        with the specified arguments.&#34;&#34;&#34;
+        if not self.call_count == 1:
+            msg = (&#34;Expected &#39;%s&#39; to be called once. Called %s times.%s&#34;
+                   % (self._mock_name or &#39;mock&#39;,
+                      self.call_count,
+                      self._calls_repr()))
+            raise AssertionError(msg)
+&gt;       return self.assert_called_with(*args, **kwargs)
+E       AssertionError: expected call not found.
+E       Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Taille invalide&#39;, &#39;La taille maximale doit être entre 1 et 1000 Mo.&#39;)
+E         Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Invalid Input&#39;, &#39;File size must be between 1 and 1000 MB.&#39;)
+E       
+E       pytest introspection follows:
+E       
+E       Args:
+E       assert (&lt;Views.Confi...and 1000 MB.&#39;) == (&lt;Views.Confi... et 1000 Mo.&#39;)
+E         
+E         At index 1 diff: &#39;Invalid Input&#39; != &#39;Taille invalide&#39;
+E         Use -v to get more diff
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py:989: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x000001BC9DDAAC10&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E7060&gt;
+capture_number_signal = ([], &lt;function capture_number_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E6FC0&gt;), capture_size_signal = ([], &lt;function capture_size_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E4860&gt;)
+
+&gt;   ???
+E   AssertionError: expected call not found.
+E   Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Taille invalide&#39;, &#39;La taille maximale doit être entre 1 et 1000 Mo.&#39;)
+E     Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, &#39;Invalid Input&#39;, &#39;File size must be between 1 and 1000 MB.&#39;)
+E   
+E   pytest introspection follows:
+E   
+E   Args:
+E   assert (&lt;Views.Confi...and 1000 MB.&#39;) == (&lt;Views.Confi... et 1000 Mo.&#39;)
+E     
+E     At index 1 diff: &#39;Invalid Input&#39; != &#39;Taille invalide&#39;
+E     Use -v to get more diff
+
+C:\Users\h.kdidar\Onepoint\Projet_Réel\Test\Import\test_4_taille_1001.py:30: AssertionError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_5_import_fichier_valide</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="f3c8618d-8c97-419e-9312-2ee1c9112084"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_import_fichier_valide_45mb</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>1.757 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="41d0de03-73a5-42e0-b310-96719a83aeef"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_import_taille_depassee</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.274 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>AssertionError: assert &#39;Aucun fichier ne respecte la taille permise.&#39; in &#39;No files meet the size requirements.&#39;</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BCB9249D30&gt;, monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BCBA62FA00&gt;
+
+&gt;   ???
+E   AssertionError: assert &#39;Aucun fichier ne respecte la taille permise.&#39; in &#39;No files meet the size requirements.&#39;
+
+C:\Users\h.kdidar\Onepoint\Projet_Réel\Test\Import\test_5_import_fichier_valide.py:103: AssertionError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Import.test_6_import_taille_depassee</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-failed">
+                        <a id="024d9f4a-ba0e-4441-83f2-d4d0dd58e5f2"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_import_taille_depassee</b></td></tr>
+                            <tr><th>Outcome:</th><td>Failed</td></tr>
+                            <tr><th>Duration:</th><td>0.273 sec</td></tr>
+                        
+                            <tr><th>Failed</th><td>AssertionError: assert &#39;Aucun fichier ne respecte la taille permise.&#39; in &#39;No files meet the size requirements.&#39;</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        <pre>qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BCB924A200&gt;, monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AEE6F90&gt;
+
+&gt;   ???
+E   AssertionError: assert &#39;Aucun fichier ne respecte la taille permise.&#39; in &#39;No files meet the size requirements.&#39;
+
+C:\Users\h.kdidar\Onepoint\Projet_Réel\Test\Import\test_6_import_taille_depassee.py:48: AssertionError
+------------------------------------------------------------------------------------------------------ Captured Qt messages -------------------------------------------------------------------------------------------------------
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</pre>
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Non_fonctionnel.Test_Demarage</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="d72e60e5-9199-4771-ba7c-70787fb1b358"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_startup_speed</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.179 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+            <div class="testclass">
+                <h4>Test.Non_fonctionnel.Test_Memory</h4>
+                <div class="testcases">
+                
+                    <div class="test outcome outcome-passed">
+                        <a id="784bf48f-9fa2-4e90-8653-39971316e7e0"></a>
+                        <table class="proplist">
+                            <tr><th>Test case:</th><td><b>test_memory_usage_on_startup</b></td></tr>
+                            <tr><th>Outcome:</th><td>Passed</td></tr>
+                            <tr><th>Duration:</th><td>0.179 sec</td></tr>
+                        
+                        
+                        </table>
+
+                        
+                        
+
+                        
+                        
+                        
+                    </div>
+                
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+
+
+
+<p class="footer">
+    Generated by junit2html
+</p>
+</body>
+</html>

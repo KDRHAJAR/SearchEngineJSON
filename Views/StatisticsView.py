@@ -1,10 +1,7 @@
-
-
-
 from PySide6.QtWidgets import (
     QWidget, QLabel, QTableWidget, QTableWidgetItem,
     QFrame, QVBoxLayout, QHBoxLayout, QGridLayout, QSizePolicy, QMessageBox, QDialog, QHeaderView, QComboBox,
-    QPushButton, QTextEdit, QTableView
+    QPushButton, QTextEdit, QTableView, QScrollArea
 )
 from PySide6.QtGui import QPixmap, QColor
 from PySide6.QtCore import Qt, Signal
@@ -22,7 +19,7 @@ from Utils.SchemaViewerPopup import SchemaViewerPopup
 import polars as pl
 
 from Utils.StatsTools.NullColumnsPopup import NullColumnsPopup
-from Utils.moteur_filtrage import convertir_json_vers_ndjson_streaming
+
 from Views.VisualisationView import safe_json_convert
 
 
@@ -40,7 +37,8 @@ class InfoCard(ModernCard):
         super().__init__(hover_effect=True)
         self.setStyleSheet("background-color: white;")
         self.color = color
-        self.setFixedHeight(120)
+        self.setMinimumHeight(100)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setup_ui(title, value, icon_path)
 
@@ -103,10 +101,12 @@ class StatisticsView(QWidget):
         self.setUpUi()
 
     def setUpUi(self):
-        layout = QGridLayout(self)
+        # Création du layout principal de type QGridLayout
+        layout = QGridLayout()
         layout.setContentsMargins(20, 20, 20, 20)
         layout.setSpacing(20)
 
+        # Création des deux parties principales
         self.rightpart = self.create_sidebar_widget()
         self.rightpart.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
         layout.addWidget(self.rightpart, 0, 0)
@@ -115,15 +115,27 @@ class StatisticsView(QWidget):
         self.right_container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         layout.addWidget(self.right_container, 0, 1)
 
-
+        # Définir les proportions de la grille
         layout.setColumnStretch(0, 1)
         layout.setColumnStretch(1, 3)
 
+        # Emballer dans un widget intermédiaire pour la scroll area
+        main_widget = QWidget()
+        main_widget.setLayout(layout)
+
+        scroll_area = QScrollArea()
+        scroll_area.setWidgetResizable(True)
+        scroll_area.setWidget(main_widget)
+
+        # Ajouter la scroll_area au layout final du widget principal
+        main_layout = QVBoxLayout(self)
+        main_layout.addWidget(scroll_area)
+        self.setLayout(main_layout)
 
     def create_sidebar_widget(self):
         sidebar = QWidget()
+        sidebar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
-        sidebar.setFixedWidth(300)
         layout = QVBoxLayout(sidebar)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(20)
@@ -133,10 +145,12 @@ class StatisticsView(QWidget):
 
         self.null_column_card = self.create_null_column_card([])
         layout.addWidget(self.null_column_card)
+
         layout.addStretch()
         layout.addWidget(self.create_analysis_card())
         layout.addWidget(self.create_duplicates_card())
-        return sidebar
+
+        return sidebar  
 
     def create_right_container(self):
         container = QWidget()
@@ -240,7 +254,7 @@ class StatisticsView(QWidget):
             layout.addWidget(percent_label)
 
 
-        # Bouton d'action
+
         bouton = cree_button("Table des colonnes", "display.svg", 200, 25)
         bouton.setObjectName("btn_orange")
         bouton.clicked.connect(lambda: self.ouvrir_table_colonnes(stats))
