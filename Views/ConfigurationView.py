@@ -352,7 +352,9 @@ class ConfigurationView(QWidget):
         Version améliorée avec validation en temps réel.
         """
         size_text = self.size_max_file.text()
+        print(f"debut de emettre size_texte est {size_text}")
         number_text = self.number_max_files.text()
+        print(f"debut de emettre Numbermax est {number_text}")
 
         try:
             size = int(size_text) if size_text else SIZE_MAX_FILE_DEFAULT

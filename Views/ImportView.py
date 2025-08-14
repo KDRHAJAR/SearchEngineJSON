@@ -1,4 +1,3 @@
-import tempfile
 import os
 from pathlib import Path
 from PySide6.QtWidgets import (
@@ -7,7 +6,7 @@ from PySide6.QtWidgets import (
       QScrollArea
 )
 
-from PySide6.QtCore import QSize, Qt, Slot, Signal, QTimer
+from PySide6.QtCore import QSize, Qt, Slot, Signal, QTimer, QThreadPool
 from PySide6.QtGui import  QResizeEvent
 from Config.ConfigurationConf.config import SIZE_MAX_FILE_DEFAULT, NUMBER_MAX_FILES_DEFAULT
 from Models.ImportModel import ImportModel
@@ -17,7 +16,7 @@ from Utils.Create_title import create_title
 from Utils.Detect_Columns import detect_global_schema
 from Utils.Load_Qss import load_qss
 import polars as pl
-from Utils.moteur_filtrage import convertir_json_vers_ndjson_streaming
+from Worker.ImportWorkerSignals import ImportWorker
 
 
 class ImportView(QWidget):
@@ -49,9 +48,7 @@ class ImportView(QWidget):
         self.resize_timer.timeout.connect(self.update_layout_for_size)
 
     def setup_ui(self):
-
         self.scroll_area = QScrollArea()
-
         self.scroll_area.setWidgetResizable(True)
         self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
@@ -75,7 +72,6 @@ class ImportView(QWidget):
         """Configure le layout du contenu avec gestion responsive"""
         self.main_content_layout.setSpacing(0)
 
-        # Marges adaptatives
         self.update_margins()
 
         # En-tête
@@ -306,10 +302,12 @@ class ImportView(QWidget):
 
         return info_widget
 
+
     def update_info_labels(self, size_label, count_label):
         """Met à jour les labels d'information"""
-        size_limit = self._valeurs_config[1]
-        count_limit = self._valeurs_config[0]
+
+        size_limit = self._valeurs_config[0]
+        count_limit = self._valeurs_config[1]
         #je doit pas oubliker de remplacer par les icones
         size_label.setText(f"📁 Max file size: {size_limit} MB")
         size_label.setStyleSheet("background-color: white;")
@@ -451,14 +449,14 @@ class ImportView(QWidget):
     @Slot(int)
     def set_max_file_size(self, maxsize):
         """Met à jour la taille maximale des fichiers"""
-        self._valeurs_config = (self._valeurs_config[0], maxsize)
+        self._valeurs_config = (maxsize,self._valeurs_config[1])
         if hasattr(self, 'size_info'):
             self.update_info_labels(self.size_info, self.count_info)
 
     @Slot(int)
     def set_max_file_count(self, maxcount):
         """Met à jour le nombre maximal de fichiers"""
-        self._valeurs_config = (maxcount, self._valeurs_config[1])
+        self._valeurs_config = (self._valeurs_config[0],maxcount)
         if hasattr(self, 'count_info'):
             self.update_info_labels(self.size_info, self.count_info)
 
@@ -473,7 +471,7 @@ class ImportView(QWidget):
 
         if fichiers:
             try:
-                nombre_max, taille_max_mo = self._valeurs_config
+                taille_max_mo, nombre_max  = self._valeurs_config
             except ValueError:
                 QMessageBox.critical(self, "Error", "Invalid configuration.")
                 return
@@ -520,57 +518,32 @@ class ImportView(QWidget):
                 )
 
     def ImportFiles(self):
-        """Importe les fichiers sélectionnés"""
         if not self.selected_files:
             QMessageBox.warning(self, "Warning", "Please select at least one file.")
             return
 
-        fichiers_valides = self.filtrer_fichiers_valides()
+        taille_max_mo,nombre_max = self._valeurs_config
 
-        if not fichiers_valides:
-            QMessageBox.warning(
-                self,
-                "No files accepted",
-                "No files meet the size requirements."
-            )
-            return
+        self.threadpool = QThreadPool.globalInstance()
+        worker = ImportWorker(self.selected_files, nombre_max, taille_max_mo)
 
-        try:
-
-            # Création du dossier temporaire pour NDJSON
-            temp_ndjson_dir = Path(tempfile.gettempdir()) / "ndjson_temp"
-            temp_ndjson_dir.mkdir(parents=True, exist_ok=True)
-
-            ndjson_files = []
-
-            for i, json_file in enumerate(fichiers_valides[:10]):
-                ndjson_path = temp_ndjson_dir / f"converted_{i}.ndjson"
-
-                success = convertir_json_vers_ndjson_streaming(json_file, str(ndjson_path))
-
-                if success:
-                    ndjson_files.append(str(ndjson_path))
-
+        def handle_finished(colonnes, ndjson_files, fichiers_valides, schemas, apercu):
             self.afficher_dans_table(fichiers_valides)
+            self.fichiers_importes.emit(colonnes)
+            self.file_ndjson_signal.emit(ndjson_files)
+            self.files_name_signal.emit(fichiers_valides)
+            self.schemas_detectes.emit(schemas)
+            self.apercu_dataframe.emit(apercu)
 
-            self.emit_signaux_import(ndjson_files)
+            QMessageBox.information(self, "Import successful", f"Successfully imported {len(fichiers_valides)} files.")
 
+        def handle_error(error_msg):
+            QMessageBox.critical(self, "Import error", f"An error occurred during import:\n{error_msg}")
 
-            self.generer_apercu_depuis_fichiers(temp_ndjson_dir)
+        worker.signals.finished.connect(handle_finished)
+        worker.signals.error.connect(handle_error)
 
-            # Message de succès
-            QMessageBox.information(
-                self,
-                "Import successful",
-                f"Successfully imported {len(fichiers_valides)} files."
-            )
-
-        except Exception as e:
-            QMessageBox.critical(
-                self,
-                "Import error",
-                f"An error occurred during import:\n{str(e)}"
-            )
+        self.threadpool.start(worker)
 
     def filtrer_fichiers_valides(self):
         """Filtre les fichiers selon les critères de configuration"""

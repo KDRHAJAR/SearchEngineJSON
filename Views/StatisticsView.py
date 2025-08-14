@@ -3,7 +3,7 @@ from PySide6.QtWidgets import (
     QFrame, QVBoxLayout, QHBoxLayout, QGridLayout, QSizePolicy, QMessageBox, QDialog, QHeaderView, QComboBox,
     QPushButton, QTextEdit, QTableView, QScrollArea
 )
-from PySide6.QtGui import QPixmap, QColor
+from PySide6.QtGui import QPixmap
 from PySide6.QtCore import Qt, Signal
 import os
 from typing import List, Counter

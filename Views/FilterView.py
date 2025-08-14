@@ -19,12 +19,17 @@ class FilterView(QWidget):
     filters_applied = Signal(list)
     def __init__(self):
         super().__init__()
+
         self.current_loaded_file=None
         self.stylesheet =load_qss("Filter.qss")
         self.setStyleSheet("background-color: white;")
         self.setupUi()
 
     def setupUi(self):
+        self._phase = "idle"
+        self._conv_total = 0
+        self._conv_done = 0
+
         main_layout = QVBoxLayout()
         main_layout.setContentsMargins(10, 0, 50, 0)
         self.setLayout(main_layout)
@@ -90,10 +95,10 @@ class FilterView(QWidget):
 
 
         # Bouton "Apply" aligné à gauche
-        apply_button = cree_button("Apply", "filterApply.svg", 118, 24)
-        apply_button.clicked.connect(self.on_apply_clicked)
+        self.apply_button = cree_button("Apply", "filterApply.svg", 118, 24)
+        self.apply_button.clicked.connect(self.on_apply_clicked)
 
-        layout.addWidget(apply_button)
+        layout.addWidget(self.apply_button)
 
         layout.addStretch()  # pousse les boutons suivants à droite
 
@@ -137,10 +142,11 @@ class FilterView(QWidget):
 
 
         self.progress_bar = CustomProgressBar()
-        self.progress_bar.setValue(80)
+        self.progress_bar.setValue(0)
         self.progress_bar.setFixedHeight(15)
         self.progress_bar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-
+        self.progress_bar.setFormat("Prêt…")  # + texte initial
+        self.progress_bar.clicked.connect(self._on_progress_clicked)  # + rendre cliquable
         layout.addWidget(self.progress_bar)
         container.setFixedHeight(40)  # hauteur totale du bloc
 
@@ -260,3 +266,60 @@ class FilterView(QWidget):
     def mettre_a_jour_colonnes(self, colonnes):
         self.model.set_available_columns(colonnes)
 
+
+    def progress_reset(self, text="Prêt…"):
+        self._phase = "idle"
+        self._conv_total = 0
+        self._conv_done = 0
+        self.progress_bar.set_indeterminate(False)
+        self.progress_bar.setValue(0)
+        self.progress_bar.setFormat(text)
+
+    def progress_start_conversion(self, total_files: int):
+        self._phase = "conversion"
+        self._conv_total = max(1, int(total_files))
+        self._conv_done = 0
+        self.progress_bar.set_indeterminate(False)
+        self.progress_bar.setValue(0)
+        self.progress_bar.setFormat(f"Conversion… 0/{self._conv_total}")
+
+    def progress_tick_conversion(self):
+        if self._phase != "conversion":
+            return
+        self._conv_done = min(self._conv_total, self._conv_done + 1)
+        percent = int(self._conv_done * 100 / self._conv_total)
+        self.progress_bar.setValue(percent)
+        self.progress_bar.setFormat(f"Conversion… {self._conv_done}/{self._conv_total}")
+
+    def progress_set_indeterminate(self, text="En cours…"):
+        self._phase = "filtrage"
+        self.progress_bar.setFormat(text)  # d'abord le texte
+        self.progress_bar.set_indeterminate(True)  # ensuite indéterminé (value=-1)
+
+    def progress_finish_success(self):
+        self._phase = "visualisation"
+        self.progress_bar.set_indeterminate(False)
+        self.progress_bar.setValue(100)
+        self.progress_bar.setFormat("Terminé 100%")
+
+    def progress_finish_error(self, msg: str):
+        self._phase = "error"
+        self.progress_bar.set_indeterminate(False)
+        self.progress_bar.setValue(0)
+        self.progress_bar.setFormat("Erreur")
+        show_message("Erreur", msg, QMessageBox.Icon.Critical)
+
+    def _on_progress_clicked(self):
+        phase_txt = {
+            "idle": "En attente",
+            "conversion": "Conversion JSON→NDJSON",
+            "filtrage": "Filtrage Polars",
+            "visualisation": "Visualisation des résultats",
+            "error": "Erreur"
+        }.get(self._phase, self._phase)
+
+        extra = ""
+        if self._phase == "conversion" and self._conv_total:
+            extra = f"\nFichiers convertis : {self._conv_done}/{self._conv_total}"
+
+        QMessageBox.information(self, "État du traitement", f"Phase actuelle : {phase_txt}{extra}")

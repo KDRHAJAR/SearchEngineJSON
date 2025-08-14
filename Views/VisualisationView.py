@@ -1,11 +1,8 @@
-import json
-import polars as pl
+
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QTableView, QFileDialog,
     QLabel, QHBoxLayout, QFrame, QScrollArea, QSizePolicy
 )
-
-
 from Delegate.ComplexFieldDelegate import ComplexFieldDelegate
 from Models.FilteredData import FilteredData
 from Utils.ColumnSelectionDialog import ColumnSelectionDialog
@@ -17,8 +14,6 @@ from Utils.Load_Qss import load_qss
 from Utils.Show_Message import show_message
 from Utils.decode_json_columns import decode_json_columns
 
-import json
-import polars as pl
 import json
 import polars as pl
 

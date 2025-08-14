@@ -1,19 +1,13 @@
-
 from pathlib import Path
 from collections import deque
+from time import sleep
 from typing import Any
-from polars.datatypes import Struct, List
-from PySide6.QtWidgets import QMessageBox
-
 import json
+import polars as pl
+from polars.datatypes import Struct, List
+
 
 def convertir_json_vers_ndjson_streaming(source: str, destination: str):
-    """
-    Convertit un fichier JSON en NDJSON, en écrivant un objet JSON par ligne.
-
-    :param source: Chemin du fichier source JSON
-    :param destination: Chemin du fichier de sortie NDJSON
-    """
     try:
         with open(source, "r", encoding="utf-8") as json_file:
             try:
@@ -22,7 +16,6 @@ def convertir_json_vers_ndjson_streaming(source: str, destination: str):
                 print(f"Erreur de décodage JSON dans {source} : {e}")
                 return False
 
-        # Encapsule si c’est un seul objet
         if isinstance(data, dict):
             data = [data]
         elif not isinstance(data, list):
@@ -41,8 +34,6 @@ def convertir_json_vers_ndjson_streaming(source: str, destination: str):
 
     except Exception as e:
         print(f"Erreur lors de la conversion de {source} : {e}")
-
-
 
 
 def bfs_find_all_occurrences(schema: dict, target: str) -> list[list[tuple[str, Any]]]:
@@ -93,7 +84,7 @@ def build_eval_expression(path, operation, valeur):
 
     if operation == "eq":
         expr = f'{expr} == {valeur}'
-    elif operation == "neq":
+    elif operation == "not eq":
         expr = f'{expr} != {valeur}'
     elif operation == "gt":
         expr = f'{expr} > {valeur}'
@@ -163,23 +154,11 @@ def build_inner_as_string(path, operation, valeur):
     return expr
 
 
-def ask_user_confirmation(message: str) -> bool:
-    msg_box = QMessageBox()
-    msg_box.setText(message)
-    msg_box.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
-    return msg_box.exec() == QMessageBox.Yes
-
-
 def format_path(path: list[tuple[str, Any]]) -> str:
     return ".".join([key for key, _ in path])
 
-import polars as pl
-from PySide6.QtWidgets import QInputDialog
 
 def build_combined_expression(expressions: list[tuple[str, str]]) -> str:
-    """
-    Combine les expressions logiques fournies sous forme [(lien, expression_str), ...]
-    """
     if not expressions:
         raise ValueError("Aucune expression à combiner.")
 
@@ -197,97 +176,44 @@ def build_combined_expression(expressions: list[tuple[str, str]]) -> str:
     return final_expr
 
 
-
-def moteur_filtrage(files: list[str], filtres: list[dict]):
+def moteur_filtrage(files: list[str], filtres: list[dict], schema_override=None, expr=None):
     ndjson_files = []
-    to_convert = []
-    already_converted = []
-
     for file in files:
         ndjson_path = Path(file).with_suffix('.ndjson')
-        if ndjson_path.exists():
-            already_converted.append((file, str(ndjson_path)))
-        else:
-            to_convert.append(file)
-
-    if not already_converted and not to_convert:
-        raise ValueError("Aucun fichier fourni.")
-
-    if already_converted:
-        if ask_user_confirmation("Des fichiers NDJSON existent déjà. Voulez-vous les réutiliser ?"):
-            ndjson_files.extend([nd for _, nd in already_converted])
-            for file in to_convert:
-                ndjson_path = Path(file).with_suffix('.ndjson')
-                convertir_json_vers_ndjson_streaming(file, ndjson_path)
-                ndjson_files.append(str(ndjson_path))
-        else:
-            all_files = [src for src, _ in already_converted] + to_convert
-            for file in all_files:
-                ndjson_path = Path(file).with_suffix('.ndjson')
-                convertir_json_vers_ndjson_streaming(file, ndjson_path)
-                ndjson_files.append(str(ndjson_path))
-    else:
-        for file in to_convert:
-            ndjson_path = Path(file).with_suffix('.ndjson')
+        if not ndjson_path.exists():
             convertir_json_vers_ndjson_streaming(file, ndjson_path)
-            ndjson_files.append(str(ndjson_path))
+        ndjson_files.append(str(ndjson_path))
 
     if not ndjson_files:
-        raise ValueError("Aucun fichier NDJSON valide n'a pu être chargé.")
+        raise ValueError("Aucun fichier NDJSON valide.")
 
-    # Chargement du schéma utilisateur
-    schema=pl.read_ndjson(ndjson_files[0]).schema
+    schema = schema_override or pl.read_ndjson(ndjson_files[0]).schema
 
+    if expr is None:
+        expressions = []
 
-    expressions = []
+        for filtre in filtres:
+            cible = filtre.get("nom", "").strip()
+            operation = filtre.get("operation", "").strip()
+            valeur = filtre.get("valeur", "")
+            lien = filtre.get("lien", "AND").strip().upper()
 
-    for filtre in filtres:
-        cible = filtre.get("nom", "").strip()
-        operation = filtre.get("operation", "").strip()
-        valeur = filtre.get("valeur", "")
-        lien = filtre.get("lien", "AND").strip().upper()
+            chemins = bfs_find_all_occurrences(schema, cible)
+            chemins_uniques = list({format_path(p): p for p in chemins}.values())
 
-        chemins = bfs_find_all_occurrences(schema, cible)
-        chemins_uniques = list({format_path(p): p for p in chemins}.values())
+            if not chemins_uniques:
+                raise ValueError(f"Colonne inconnue : {cible} (non trouvée dans le schéma)")
 
-        if not chemins_uniques:
-            if ask_user_confirmation(f"La colonne '{cible}' est introuvable. L'ajouter manuellement ?"):
-                schema[cible] = pl.String
-                chemins = bfs_find_all_occurrences(schema, cible)
-                chemins_uniques = list({format_path(p): p for p in chemins}.values())
-                if not chemins_uniques:
-                    raise ValueError(f"Impossible d'ajouter manuellement la colonne '{cible}'")
-            else:
-                raise ValueError(f"Colonne inconnue : {cible}")
+            chemin_selectionne = chemins_uniques[0]  # pour usage direct ou prévalidé dans MainWindow
+            expr_str = build_inner_as_string(chemin_selectionne, operation, valeur)
+            expressions.append((lien, expr_str))
 
-        if len(chemins_uniques) > 1:
-            chemins_affichables = [format_path(p) for p in chemins_uniques]
-            chemin_choisi, ok = QInputDialog.getItem(
-                None,
-                "Sélection du champ",
-                f"Plusieurs chemins trouvés pour '{cible}'. Lequel souhaitez-vous utiliser ?",
-                chemins_affichables,
-                0,
-                False
-            )
-            if not ok or not chemin_choisi:
-                raise ValueError(f"Aucun chemin sélectionné pour '{cible}'")
-            chemin_selectionne = chemins_uniques[chemins_affichables.index(chemin_choisi)]
-        else:
-            chemin_selectionne = chemins_uniques[0]
+        try:
+            expr_code = build_combined_expression(expressions)
+            expr = eval(expr_code)
+        except Exception as e:
+            raise ValueError(f"Erreur lors de la combinaison des expressions : {e}")
 
-        # Expression polars string pour ce chemin
-        expr_str = build_inner_as_string(chemin_selectionne, operation, valeur)
-        expressions.append((lien, expr_str))
-
-    try:
-        # Combine les expressions polars
-        expr_code = build_combined_expression(expressions)
-        expr = eval(expr_code)
-    except Exception as e:
-        raise ValueError(f"Erreur lors de la combinaison des expressions : {e}")
-
-    # Application avec Polars
     lz = pl.scan_ndjson(
         ndjson_files,
         batch_size=100000,
@@ -295,6 +221,7 @@ def moteur_filtrage(files: list[str], filtres: list[dict]):
         ignore_errors=True,
         schema=schema
     )
+    sleep(3)
     print(lz.filter(expr).explain())
     return lz.filter(expr).head(100).collect(
         type_coercion=True,

@@ -1,148 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="23" time="15.250" timestamp="2025-07-21T16:18:33.310324+02:00" hostname="LFR2MMW1B3"><testcase classname="Test.Configuration.test_sauvegarde" name="test_save_valid_data" time="4.090"><failure message="AssertionError: assert 123 == '123'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AFF4E90&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9B096FC0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFC5A90&gt;
-tmp_path = WindowsPath('C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-69/test_save_valid_data0')
-
-    def test_save_valid_data(monkeypatch, get_vue, qtbot, tmp_path):
-        """
-        Cas 1 : Entrer des valeurs valides et vérifier que le fichier est créé avec le bon contenu.
-        """
-        config_view = get_vue("configuration")
-        qtbot.addWidget(config_view)
-    
-    
-        config_view.size_max_file.setText("123")
-        config_view.number_max_files.setText("456")
-    
-    
-        save_path = Path("../DataSet")  / "config_saved.json"
-        monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **kw: (str(save_path), ""))
-    
-    
-        config_view.save_config()
-    
-    
-        assert save_path.exists(), "Le fichier de configuration n'a pas été créé."
-    
-    
-        with open(save_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-    
-&gt;       assert data["size_max_file"] == "123"
-E       AssertionError: assert 123 == '123'
-
-Test\Configuration\test_sauvegarde.py:36: AssertionError
------------------------------------------------------------------------------------------------------- Captured Qt messages -------------------------------------------------------------------------------------------------------
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Configuration.test_sauvegarde" name="test_save_empty_fields" time="0.230"><failure message="TypeError: test_save_empty_fields.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument 'icon'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AE1F230&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9DCECAE0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AF17750&gt;
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="23" time="15.882" timestamp="2025-07-28T16:12:30.695534+02:00" hostname="LFR2MMW1B3"><testcase classname="Test.Configuration.test_sauvegarde" name="test_save_valid_data" time="5.189" /><testcase classname="Test.Configuration.test_sauvegarde" name="test_save_empty_fields" time="0.219"><failure message="TypeError: test_save_empty_fields.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument 'icon'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94F08FC0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CB97C4C540&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CB94E26E90&gt;
 
     def test_save_empty_fields(monkeypatch, get_vue, qtbot):
         """
@@ -169,7 +25,7 @@ QtWarningMsg: Unknown property transform</failure></testcase><testcase classname
 Test\Configuration\test_sauvegarde.py:60: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = &lt;Views.ConfigurationView.ConfigurationView(0x1bc9a33d0e0) at 0x000001BC9DCE0300&gt;
+self = &lt;Views.ConfigurationView.ConfigurationView(0x1cb94170f60) at 0x000001CB97C5A580&gt;
 
     def save_config(self):
         """Version améliorée de la sauvegarde"""
@@ -200,42 +56,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -253,6 +73,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -277,15 +126,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -298,8 +138,19 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Configuration.test_sauvegarde" name="test_save_and_reload" time="2.145"><failure message="FileNotFoundError: [WinError 3] Le chemin d’accès spécifié est introuvable: 'C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_saved.json'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AF53890&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9DCECCC0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9DDA8050&gt;
-tmp_path = WindowsPath('C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-69/test_save_and_reload0')
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Configuration.test_sauvegarde" name="test_save_and_reload" time="1.924"><failure message="FileNotFoundError: [WinError 3] Le chemin d’accès spécifié est introuvable: 'C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_saved.json'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94EE15B0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CB97C4CAE0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CB94E27750&gt;
+tmp_path = WindowsPath('C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-75/test_save_and_reload0')
 
     def test_save_and_reload(monkeypatch, get_vue, qtbot, tmp_path):
         """
@@ -342,42 +193,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -395,6 +210,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -419,15 +263,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -440,7 +275,18 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Configuration.test_upload_config_echec" name="test_upload_invalid_config" time="0.251"><failure message="TypeError: test_upload_invalid_config.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument 'icon'">self = &lt;Views.ConfigurationView.ConfigurationView(0x1bcb9619440) at 0x000001BC9DD72100&gt;
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Configuration.test_upload_config_echec" name="test_upload_invalid_config" time="0.214"><failure message="TypeError: test_upload_invalid_config.&lt;locals&gt;.mock_show_message() got an unexpected keyword argument 'icon'">self = &lt;Views.ConfigurationView.ConfigurationView(0x1cbb25fa1b0) at 0x000001CB94FBFB80&gt;
 
     def upload_file(self):
         """Version améliorée du chargement de fichier avec émission de signaux"""
@@ -465,7 +311,7 @@ Views\ConfigurationView.py:408: ValueError
 
 During handling of the above exception, another exception occurred:
 
-monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AF56F10&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9B097BA0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF5CD0&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94E6AAD0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CB97C4C7C0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CB94F09BA0&gt;
 
     def test_upload_invalid_config(monkeypatch, get_vue, qtbot):
     
@@ -495,7 +341,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AF56F10&g
 Test\Configuration\test_upload_config_echec.py:32: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = &lt;Views.ConfigurationView.ConfigurationView(0x1bcb9619440) at 0x000001BC9DD72100&gt;
+self = &lt;Views.ConfigurationView.ConfigurationView(0x1cbb25fa1b0) at 0x000001CB94FBFB80&gt;
 
     def upload_file(self):
         """Version améliorée du chargement de fichier avec émission de signaux"""
@@ -555,42 +401,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -608,6 +418,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -632,15 +471,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -653,8 +483,19 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Configuration.test_upload_valid_config" name="test_upload_config_success" time="0.006"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_valid.json'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AF567A0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BC9DCED800&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF6190&gt;
-tmp_path = WindowsPath('C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-69/test_upload_config_success0')
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Configuration.test_upload_valid_config" name="test_upload_config_success" time="0.004"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_valid.json'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94E6A250&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CB97C4D620&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CB94F0A3F0&gt;
+tmp_path = WindowsPath('C:/Users/h.kdidar/AppData/Local/Temp/pytest-of-h.kdidar/pytest-75/test_upload_config_success0')
 
     def test_upload_config_success(monkeypatch, get_vue, qtbot, tmp_path):
     
@@ -686,7 +527,7 @@ self = WindowsPath('C:/Users/h.kdidar/Onepoint/the_one_to_rule_them_all_v2/Test/
 &gt;       return io.open(self, mode, buffering, encoding, errors, newline)
 E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\h.kdidar\\Onepoint\\the_one_to_rule_them_all_v2\\Test\\Configuration\\DataSet\\config_valid.json'
 
-..\..\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:537: FileNotFoundError</failure></testcase><testcase classname="Test.Filter.test_apply_filtre" name="test_on_apply_clicked_empty_model_filter" time="0.191" /><testcase classname="Test.Filter.test_apply_filtre" name="test_apply_clicked_after_file_import" time="2.260" /><testcase classname="Test.Filter.test_import_valid_filter_file" name="test_import_valid_filter_file" time="0.214" /><testcase classname="Test.Filter.test_invalid_data_entry_blocked" name="test_invalid_input_blocked_by_validator" time="0.213"><failure message="AttributeError: 'PySide6.QtWidgets.QComboBox' object has no attribute 'setText'. Did you mean: 'itemText'?">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AFF1750&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF1A50&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E4180&gt;
+..\..\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py:537: FileNotFoundError</failure></testcase><testcase classname="Test.Filter.test_apply_filtre" name="test_on_apply_clicked_empty_model_filter" time="0.218" /><testcase classname="Test.Filter.test_apply_filtre" name="test_apply_clicked_after_file_import" time="2.640" /><testcase classname="Test.Filter.test_import_valid_filter_file" name="test_import_valid_filter_file" time="0.207" /><testcase classname="Test.Filter.test_invalid_data_entry_blocked" name="test_invalid_input_blocked_by_validator" time="0.212"><failure message="AttributeError: 'PySide6.QtWidgets.QComboBox' object has no attribute 'setText'. Did you mean: 'itemText'?">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94F02650&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CB94F02750&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CBB3459D00&gt;
 
     def test_invalid_input_blocked_by_validator(monkeypatch, qtbot, get_vue):
         """Test que le validateur empêche de saisir un nombre dans 'Nom'."""
@@ -727,42 +568,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -780,6 +585,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -804,15 +638,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -825,7 +650,18 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Filter.test_save_filter" name="test_save_filter_when_file_does_not_exist" time="0.215"><failure message="AssertionError: Le fichier n'a pas été créé.&#10;assert False&#10; +  where False = exists()&#10; +    where exists = WindowsPath('../DataSet/filter_saved_test1.json').exists">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9B06EE40&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9AFF2150&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E4680&gt;
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Filter.test_save_filter" name="test_save_filter_when_file_does_not_exist" time="0.230"><failure message="AssertionError: Le fichier n'a pas été créé.&#10;assert False&#10; +  where False = exists()&#10; +    where exists = WindowsPath('../DataSet/filter_saved_test1.json').exists">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94F737A0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CB94F02B50&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CBB345A520&gt;
 
     def test_save_filter_when_file_does_not_exist(monkeypatch, qtbot, get_vue):
         """Test sauvegarde quand le fichier n'existe pas."""
@@ -876,42 +712,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -929,6 +729,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -953,15 +782,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -974,7 +794,18 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Filter.test_save_filter" name="test_save_filter_when_file_exists" time="0.201"><failure message="assert 0 == 2&#10; +  where 0 = len([])">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9B06F5C0&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BC9B06F6B0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E4860&gt;
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Filter.test_save_filter" name="test_save_filter_when_file_exists" time="0.222"><failure message="assert 0 == 2&#10; +  where 0 = len([])">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94F73F20&gt;, qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CBB217C050&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CBB345A700&gt;
 
     def test_save_filter_when_file_exists(monkeypatch, qtbot, get_vue):
         """Test sauvegarde quand le fichier existe déjà."""
@@ -1032,42 +863,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -1085,6 +880,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1109,15 +933,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1130,10 +945,21 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Filter.test_save_invalid_data" name="test_save_invalid_data" time="0.221" /><testcase classname="Test.Import.test_1_nombre_valide_emet_signal" name="test_nombre_valide_emet_signal[1]" time="0.199" /><testcase classname="Test.Import.test_1_nombre_valide_emet_signal" name="test_nombre_valide_emet_signal[2000]" time="0.219" /><testcase classname="Test.Import.test_2_nombre_0" name="test_nombre_0" time="0.204"><failure message="AssertionError: expected call not found.&#10;Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')&#10;  Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')&#10;&#10;pytest introspection follows:&#10;&#10;Args:&#10;assert (&lt;Views.Confi... 1 and 4000.') == (&lt;Views.Confi...e 1 et 2000.')&#10;  &#10;  At index 1 diff: 'Invalid Input' != 'Nombre invalide'&#10;  Use -v to get more diff">self = &lt;MagicMock name='warning' id='1910091138784'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
-kwargs = {}, expected = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
-actual = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
-_error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;._error_message at 0x000001BCBA4E7060&gt;, cause = None
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Filter.test_save_invalid_data" name="test_save_invalid_data" time="0.210" /><testcase classname="Test.Import.test_1_nombre_valide_emet_signal" name="test_nombre_valide_emet_signal[1]" time="0.209" /><testcase classname="Test.Import.test_1_nombre_valide_emet_signal" name="test_nombre_valide_emet_signal[2000]" time="0.220" /><testcase classname="Test.Import.test_2_nombre_0" name="test_nombre_0" time="0.206"><failure message="AssertionError: expected call not found.&#10;Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')&#10;  Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')&#10;&#10;pytest introspection follows:&#10;&#10;Args:&#10;assert (&lt;Views.Confi... 1 and 4000.') == (&lt;Views.Confi...e 1 et 2000.')&#10;  &#10;  At index 1 diff: 'Invalid Input' != 'Nombre invalide'&#10;  Use -v to get more diff">self = &lt;MagicMock name='warning' id='1974397799456'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
+kwargs = {}, expected = call(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
+actual = call(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
+_error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;._error_message at 0x000001CBB21E94E0&gt;, cause = None
 
     def assert_called_with(self, /, *args, **kwargs):
         """assert that the last call was made with the specified arguments.
@@ -1156,14 +982,14 @@ _error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;.
             cause = expected if isinstance(expected, Exception) else None
 &gt;           raise AssertionError(_error_message()) from cause
 E           AssertionError: expected call not found.
-E           Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
-E             Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
+E           Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
+E             Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
 
 ..\..\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py:977: AssertionError
 
 During handling of the above exception, another exception occurred:
 
-self = &lt;MagicMock name='warning' id='1910091138784'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
+self = &lt;MagicMock name='warning' id='1974397799456'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
 kwargs = {}
 
     def assert_called_once_with(self, /, *args, **kwargs):
@@ -1177,8 +1003,8 @@ kwargs = {}
             raise AssertionError(msg)
 &gt;       return self.assert_called_with(*args, **kwargs)
 E       AssertionError: expected call not found.
-E       Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
-E         Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
+E       Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
+E         Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
 E       
 E       pytest introspection follows:
 E       
@@ -1192,13 +1018,13 @@ E         Use -v to get more diff
 
 During handling of the above exception, another exception occurred:
 
-mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x000001BCBA4DC2F0&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E67A0&gt;
-capture_number_signal = ([], &lt;function capture_number_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E6840&gt;), capture_size_signal = ([], &lt;function capture_size_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E68E0&gt;)
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x000001CBB3478830&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CBB21E8C20&gt;
+capture_number_signal = ([], &lt;function capture_number_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001CBB21E8CC0&gt;), capture_size_signal = ([], &lt;function capture_size_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001CBB21E8D60&gt;)
 
 &gt;   ???
 E   AssertionError: expected call not found.
-E   Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
-E     Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbcf49830) at 0x000001BCBA40AA00&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
+E   Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Nombre invalide', 'Le nombre maximal de fichiers doit être entre 1 et 2000.')
+E     Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb6047db0) at 0x000001CBB341FC80&gt;, 'Invalid Input', 'Number of files must be between 1 and 4000.')
 E   
 E   pytest introspection follows:
 E   
@@ -1223,42 +1049,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -1276,6 +1066,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1300,15 +1119,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1321,10 +1131,21 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Import.test_3_taille_valide_emet_signal" name="test_taille_valide_emet_signal[1]" time="0.217" /><testcase classname="Test.Import.test_3_taille_valide_emet_signal" name="test_taille_valide_emet_signal[1000]" time="0.255" /><testcase classname="Test.Import.test_4_taille_1001" name="test_taille_1001" time="0.195"><failure message="AssertionError: expected call not found.&#10;Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')&#10;  Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')&#10;&#10;pytest introspection follows:&#10;&#10;Args:&#10;assert (&lt;Views.Confi...and 1000 MB.') == (&lt;Views.Confi... et 1000 Mo.')&#10;  &#10;  At index 1 diff: 'Invalid Input' != 'Taille invalide'&#10;  Use -v to get more diff">self = &lt;MagicMock name='warning' id='1909565715328'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.'), kwargs = {}
-expected = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
-actual = call(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
-_error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;._error_message at 0x000001BCBA620220&gt;, cause = None
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Import.test_3_taille_valide_emet_signal" name="test_taille_valide_emet_signal[1]" time="0.204" /><testcase classname="Test.Import.test_3_taille_valide_emet_signal" name="test_taille_valide_emet_signal[1000]" time="0.209" /><testcase classname="Test.Import.test_4_taille_1001" name="test_taille_1001" time="0.217"><failure message="AssertionError: expected call not found.&#10;Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')&#10;  Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')&#10;&#10;pytest introspection follows:&#10;&#10;Args:&#10;assert (&lt;Views.Confi...and 1000 MB.') == (&lt;Views.Confi... et 1000 Mo.')&#10;  &#10;  At index 1 diff: 'Invalid Input' != 'Taille invalide'&#10;  Use -v to get more diff">self = &lt;MagicMock name='warning' id='1974397800800'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.'), kwargs = {}
+expected = call(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
+actual = call(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
+_error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;._error_message at 0x000001CBB21EA480&gt;, cause = None
 
     def assert_called_with(self, /, *args, **kwargs):
         """assert that the last call was made with the specified arguments.
@@ -1347,14 +1168,14 @@ _error_message = &lt;function NonCallableMock.assert_called_with.&lt;locals&gt;.
             cause = expected if isinstance(expected, Exception) else None
 &gt;           raise AssertionError(_error_message()) from cause
 E           AssertionError: expected call not found.
-E           Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
-E             Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
+E           Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
+E             Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
 
 ..\..\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py:977: AssertionError
 
 During handling of the above exception, another exception occurred:
 
-self = &lt;MagicMock name='warning' id='1909565715328'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.'), kwargs = {}
+self = &lt;MagicMock name='warning' id='1974397800800'&gt;, args = (&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.'), kwargs = {}
 
     def assert_called_once_with(self, /, *args, **kwargs):
         """assert that the mock was called exactly once and that that call was
@@ -1367,8 +1188,8 @@ self = &lt;MagicMock name='warning' id='1909565715328'&gt;, args = (&lt;Views.Co
             raise AssertionError(msg)
 &gt;       return self.assert_called_with(*args, **kwargs)
 E       AssertionError: expected call not found.
-E       Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
-E         Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
+E       Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
+E         Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
 E       
 E       pytest introspection follows:
 E       
@@ -1382,13 +1203,13 @@ E         Use -v to get more diff
 
 During handling of the above exception, another exception occurred:
 
-mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x000001BC9DDAAC10&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001BCBA4E7060&gt;
-capture_number_signal = ([], &lt;function capture_number_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E6FC0&gt;), capture_size_signal = ([], &lt;function capture_size_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001BCBA4E4860&gt;)
+mocker = &lt;pytest_mock.plugin.MockerFixture object at 0x000001CBB339E710&gt;, get_vue = &lt;function get_vue.&lt;locals&gt;._get_vue at 0x000001CBB21E9260&gt;
+capture_number_signal = ([], &lt;function capture_number_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001CBB21E93A0&gt;), capture_size_signal = ([], &lt;function capture_size_signal.&lt;locals&gt;.&lt;lambda&gt; at 0x000001CBB21E9300&gt;)
 
 &gt;   ???
 E   AssertionError: expected call not found.
-E   Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
-E     Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1bcbe3a1f70) at 0x000001BC9B0AD8C0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
+E   Expected: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Taille invalide', 'La taille maximale doit être entre 1 et 1000 Mo.')
+E     Actual: warning(&lt;Views.ConfigurationView.ConfigurationView(0x1cbb7207bb0) at 0x000001CBB21B0DC0&gt;, 'Invalid Input', 'File size must be between 1 and 1000 MB.')
 E   
 E   pytest introspection follows:
 E   
@@ -1413,42 +1234,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -1466,6 +1251,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1490,15 +1304,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1511,7 +1316,18 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Import.test_5_import_fichier_valide" name="test_import_fichier_valide_45mb" time="1.757" /><testcase classname="Test.Import.test_5_import_fichier_valide" name="test_import_taille_depassee" time="0.274"><failure message="AssertionError: assert 'Aucun fichier ne respecte la taille permise.' in 'No files meet the size requirements.'">qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BCB9249D30&gt;, monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BCBA62FA00&gt;
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Import.test_5_import_fichier_valide" name="test_import_fichier_valide_45mb" time="1.317" /><testcase classname="Test.Import.test_5_import_fichier_valide" name="test_import_taille_depassee" time="0.287"><failure message="AssertionError: assert 'Aucun fichier ne respecte la taille permise.' in 'No files meet the size requirements.'">qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CBB2161F40&gt;, monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CBB35886D0&gt;
 
 &gt;   ???
 E   AssertionError: assert 'Aucun fichier ne respecte la taille permise.' in 'No files meet the size requirements.'
@@ -1531,42 +1347,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -1584,6 +1364,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1608,15 +1417,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1629,7 +1429,18 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Import.test_6_import_taille_depassee" name="test_import_taille_depassee" time="0.273"><failure message="AssertionError: assert 'Aucun fichier ne respecte la taille permise.' in 'No files meet the size requirements.'">qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001BCB924A200&gt;, monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BC9AEE6F90&gt;
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Import.test_6_import_taille_depassee" name="test_import_taille_depassee" time="0.287"><failure message="AssertionError: assert 'Aucun fichier ne respecte la taille permise.' in 'No files meet the size requirements.'">qtbot = &lt;pytestqt.qtbot.QtBot object at 0x000001CBB2162410&gt;, monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CB94E0B050&gt;
 
 &gt;   ???
 E   AssertionError: assert 'Aucun fichier ne respecte la taille permise.' in 'No files meet the size requirements.'
@@ -1649,42 +1460,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
@@ -1702,6 +1477,35 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1726,15 +1530,6 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
-QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property transform
 QtWarningMsg: Unknown property box-shadow
@@ -1747,4 +1542,15 @@ QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property box-shadow
 QtWarningMsg: Unknown property transform
-QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Non_fonctionnel.Test_Demarage" name="test_startup_speed" time="0.179" /><testcase classname="Test.Non_fonctionnel.Test_Memory" name="test_memory_usage_on_startup" time="0.179" /></testsuite></testsuites>
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property box-shadow
+QtWarningMsg: Unknown property transform
+QtWarningMsg: Unknown property transform</failure></testcase><testcase classname="Test.Non_fonctionnel.Test_Demarage" name="test_startup_speed" time="0.179" /><testcase classname="Test.Non_fonctionnel.Test_Memory" name="test_memory_usage_on_startup" time="0.180" /></testsuite></testsuites>
