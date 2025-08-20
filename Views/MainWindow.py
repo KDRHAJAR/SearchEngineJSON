@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 from PySide6.QtCore import Qt, Slot
@@ -133,6 +134,7 @@ class MainWindow(QMainWindow):
 
     @Slot(list)
     def appliquer_filtre_aux_fichiers(self, filtres):
+
         fichiers = self.import_view.selected_files
         if not fichiers:
             show_message("Fichiers manquants", "Veuillez importer des fichiers avant d'appliquer un filtre.", parent=self)
@@ -186,6 +188,7 @@ class MainWindow(QMainWindow):
         conv.signals.error.connect(_cleanup_conv)
 
         self.thread_pool.start(conv)
+
 
     def _apres_conversion_lancer_filtrage(self, ndjson_files, schema, filtres):
         if not ndjson_files:

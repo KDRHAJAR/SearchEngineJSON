@@ -30,6 +30,27 @@ class ImportView(QWidget):
     def __init__(self):
         super().__init__()
 
+        self.model = None
+        self.table = None
+        self.threadpool = None
+        self.count_info = None
+        self.size_info = None
+        self.import_button = None
+        self.browse_button = None
+        self.field = None
+        self.buttons_container = None
+        self.input_container_layout = None
+        self.input_container_widget = None
+        self.desc_label = None
+        self.card_layout = None
+        self.results_section = None
+        self.import_section = None
+        self.content_container = None
+        self.subtitle_label = None
+        self.title_label = None
+        self.scroll_area = None
+        self.main_content_layout = None
+        self.content_widget = None
         self.selected_files = None
         self._valeurs_config = (SIZE_MAX_FILE_DEFAULT, NUMBER_MAX_FILES_DEFAULT)
         self._is_mobile_layout = False
@@ -181,7 +202,7 @@ class ImportView(QWidget):
         self.desc_label.setWordWrap(True)
         form_layout.addWidget(self.desc_label)
 
-        # Conteneur pour le champ et les boutons - devient vertical sur mobile
+        # Conteneur pour le champ et les boutons devient vertical sur mobile
         self.input_container_widget = QWidget()
         if self.width() < 768:
             self.input_container_layout = QVBoxLayout(self.input_container_widget)
@@ -218,7 +239,7 @@ class ImportView(QWidget):
 
         # Tailles adaptatives pour les boutons
         width = self.width()
-        if width < 768:  # Mobile - boutons plus petits
+        if width < 768:  # Mobile boutons plus petits
             button_height = 40
             browse_width = 100
             import_width = 80
@@ -308,7 +329,7 @@ class ImportView(QWidget):
 
         size_limit = self._valeurs_config[0]
         count_limit = self._valeurs_config[1]
-        #je doit pas oubliker de remplacer par les icones
+        #je dois pas oublier de remplacer par les icones
         size_label.setText(f"📁 Max file size: {size_limit} MB")
         size_label.setStyleSheet("background-color: white;")
         count_label.setText(f"📊 Max files: {count_limit}")
@@ -514,8 +535,7 @@ class ImportView(QWidget):
                     self,
                     "Files filtered",
                     f"Selected: {len(fichiers_valides)} files\n"
-                    f"Rejected (too large): {rejected_text}"
-                )
+                    f"Rejected (too large): {rejected_text}")
 
     def ImportFiles(self):
         if not self.selected_files:

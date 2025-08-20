@@ -20,6 +20,13 @@ class FilterView(QWidget):
     def __init__(self):
         super().__init__()
 
+        self.progress_bar = None
+        self.apply_button = None
+        self.model = None
+        self.table = None
+        self._conv_done = None
+        self._conv_total = None
+        self._phase = None
         self.current_loaded_file=None
         self.stylesheet =load_qss("Filter.qss")
         self.setStyleSheet("background-color: white;")

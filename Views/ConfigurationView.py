@@ -6,7 +6,6 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QIntValidator
 from PySide6.QtCore import QSize, Qt, Signal
 import os
-
 from Config.ConfigurationConf.config import *
 from Utils.Create_Button import cree_button
 from Utils.Create_subtitle import create_subtitle
@@ -23,6 +22,19 @@ class ConfigurationView(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.form_layout = None
+        self.size_max_file = None
+        self.number_card = None
+        self.content_card = None
+        self.section_title = None
+        self.number_max_files = None
+        self.buttons_layout = None
+        self.size_card = None
+        self.subtitle = None
+        self.card_layout = None
+        self.title = None
+        self.header_layout = None
+        self.content_layout = None
         self.style_sheet = load_qss("Configuration.qss")
         self.title_style = load_qss("Title.qss")
         self.current_width = None
@@ -195,9 +207,12 @@ class ConfigurationView(QWidget):
 
         # Layout de la carte avec marges adaptatives
         card_layout = QVBoxLayout(card)
+
         margins = (15, 15, 15, 15) if self.is_mobile_layout else (20, 20, 20, 20)
         spacing = 10 if self.is_mobile_layout else 12
+
         card_layout.setContentsMargins(*margins)
+
         card_layout.setSpacing(spacing)
 
         # Titre du champ
@@ -462,10 +477,10 @@ class ConfigurationView(QWidget):
 
             Save_data(self, config_data)
 
-        except ValueError as e:
+        except ValueError :
             show_message(
                 title="Invalid Configuration",
-                text="Please check that all values are within the allowed ranges.",
+                text=f"Please check that all values are within the allowed ranges.",
                 icon=QMessageBox.Icon.Warning,
                 parent=self
             )

@@ -12,6 +12,11 @@ from Utils.Load_Qss import load_qss
 class SideBarView(QWidget):
     def __init__(self):
         super().__init__()
+        self.FiltresButton = None
+        self.VisualizationButton = None
+        self.StatisticsButton = None
+        self.ImportButton = None
+        self.ConfigurationButton = None
         self.setStyleSheet("background-color: white;")
         self.style_sheet = load_qss("Sidebar.qss")
         self.setStyleSheet(self.style_sheet)

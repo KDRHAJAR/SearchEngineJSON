@@ -1,3 +1,5 @@
+import time
+
 from PySide6.QtCore import QObject, Signal, QRunnable
 from Utils.moteur_filtrage import moteur_filtrage
 
@@ -16,12 +18,15 @@ class FiltrageWorker(QRunnable):
 
     def run(self):
         try:
+            timestart = time.time()
+
             df = moteur_filtrage(
                 self.ndjson_files,
                 self.filtres,
                 schema_override=self.schema_override,
                 expr=self.expr,                     # <-- passer à moteur_filtrage
             )
+            print(f"le temps d'execution est :{time.time() - timestart}")
             self.signals.finished.emit(df)
         except Exception as e:
             self.signals.error.emit(str(e))

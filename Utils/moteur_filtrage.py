@@ -202,6 +202,7 @@ def moteur_filtrage(files: list[str], filtres: list[dict], schema_override=None,
             chemins_uniques = list({format_path(p): p for p in chemins}.values())
 
             if not chemins_uniques:
+
                 raise ValueError(f"Colonne inconnue : {cible} (non trouvée dans le schéma)")
 
             chemin_selectionne = chemins_uniques[0]  # pour usage direct ou prévalidé dans MainWindow
